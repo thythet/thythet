@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Printer Info",
+  "short_name": "Printer Info",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#00465a",
+  "background_color": "#00465a",
+  "icons": [
+    { "src": "icons/ocean-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/ocean-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/ocean-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
