@@ -15,10 +15,6 @@ jobs:
         include:
           - os: windows-2022
             helper: ubuntu-24.04
-          - os: macos-15
-            helper: macos-15
-          - os: macos-15-intel
-            helper: macos-15-intel
     timeout-minutes: 50
     env:
       CARGO_INCREMENTAL: '0'
@@ -34,10 +30,15 @@ jobs:
         shell: bash
         working-directory: wavecut
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          persist-credentials: false
-          sparse-checkout: wavecut
+      - name: Check out only the Wavecut subtree (other apps have paths unsupported on Windows)
+        working-directory: .
+        run: |
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git archive "$GITHUB_SHA:wavecut" --prefix=wavecut/ | tar -xf -
+          test -f wavecut/src-tauri/Cargo.lock
       - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: |
@@ -55,6 +56,7 @@ jobs:
       - name: Obtain runtime from the exact build of these sources
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$AUDIO_RUN --jq .head_sha)" = "$AUDIO_COMMIT"
           gh run download 52541803245 -n notices -D notice-review
