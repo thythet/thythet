@@ -1,0 +1,51 @@
+name: Wavecut in Tahoe84
+on:
+  push:
+    branches: [integration/wavecut-preview8,main]
+    paths: ['.github/workflows/wavecut-tahoe.yml','wavecut/web/tahoe.test.cjs','tahoe84/wavecut/**','tahoe84/index.html','tahoe84/assets/js/powerslidepro-downloads.js','tahoe84/sw.js']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /wavecut/
+            /tahoe84/index.html
+            /tahoe84/assets/js/
+            /tahoe84/wavecut/
+            /tahoe84/sw.js
+      - name: Prepare editor, audio fixtures and Chromium
+        run: |
+          cd wavecut
+          mkdir -p src-tauri/frontend
+          cp ../tahoe84/wavecut/effects.js src-tauri/frontend/
+          (cd src-tauri && node tests/cases.cjs)
+          cd web
+          ln -s ../../tahoe84/wavecut site
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('browser.test.cjs')
+          s = p.read_text().replace("const name=req.url==='/'?'index.html':req.url.slice(1);",
+              "if(!req.url.startsWith('/tahoe84/wavecut/'))return res.writeHead(404).end();\\n  const name=req.url.slice('/tahoe84/wavecut/'.length)||'index.html';")
+          s = s.replace("+port+'/');", "+port+'/tahoe84/wavecut/');")
+          assert s.count('/tahoe84/wavecut/') == 3
+          p.write_text(s)
+          PY
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Test the launcher, access, recording and software panel in an offline shell
+        run: |
+          python3 -m http.server 8754 -b 127.0.0.1 > "$RUNNER_TEMP/server.log" 2>&1 &
+          trap 'kill $!' EXIT
+          node wavecut/web/tahoe.test.cjs
+      - name: Test the editor, audio engine, both themes, Vocal Studio and offline reload
+        if: success() || failure()
+        working-directory: wavecut/web
+        run: timeout 200 node browser.test.cjs chromium

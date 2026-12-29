@@ -231,21 +231,25 @@ const WavecutWeb=(()=>{
       }
       case 'save':return download(m,(await pack(m)).bytes);
       case 'export':return exportAudio(m);
-      case 'recStart':require(!take,'Already recording.');take=LongAudio.recorder();return null;
+      case 'recStart':require(!take,'Already recording.');take=LongAudio.recorder();reportCapture();return null;
       case 'recBlock':{
         require(take&&(m.batch?m.data instanceof ArrayBuffer&&m.data.byteLength<=1152000:m.data.length<=87384),'Invalid recording block.');
         const chunk=m.batch?new Uint8Array(m.data):Uint8Array.from(atob(m.data),x=>x.charCodeAt(0));
         await take.append(chunk);return null;
       }
-      case 'recCancel':{const current=take;take=null;await current?.cancel();return null;}
+      case 'recCancel':{const current=take;take=null;reportCapture();await current?.cancel();return null;}
       case 'recFinish':{
         require(take,'No audio captured.');
-        const result=await take.finish();take=null;
+        const result=await take.finish();take=null;reportCapture();
         return result.blob?attach(result):register(result.bytes);
       }
       case 'cancel':generation++;active?.();return;
       default:throw Error('Unavailable in this browser build.');
     }
+  }
+  Object.defineProperty(window,'wavecutNeedsSave',{get:()=>!!(dirty||take||active)});
+  function reportCapture(){
+    if(parent!==window)parent.postMessage({type:'wavecut-recording',active:!!take},location.origin);
   }
   addEventListener('beforeunload',e=>{if(dirty||take||active){e.preventDefault();e.returnValue='';}});
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>notice('Offline cache unavailable.'));
