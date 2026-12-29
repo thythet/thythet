@@ -22,6 +22,7 @@ exclude:
   - "tahoe8[2]"
   - "tahoe8[3]"
   - "powerslidesupe[r]"
+  - "wavecu[t]"
   - ".github"
   - "Gemfile"
   - "Gemfile.lock"

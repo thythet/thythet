@@ -64,6 +64,41 @@ const BIBLE_ASSETS=[
   }
 ];
 const BIBLE_CHECKSUM="https://github.com/thythet/thythet/releases/download/bibleapp-v0.1.1/SHA256SUMS.txt";
+function wavecutPanel(discovered){
+ const heading=el('div','sw-platform-heading','Audio editing');
+ const app=el('section','sw-app'),icon=el('img','sw-logo'),info=el('div');
+ app.id='wavecut-software';icon.src='wavecut/logo.svg';icon.alt='';
+ info.append(el('div','sw-app-title','Wavecut'),el('div','sw-app-sub','Multitrack editor · Vocal Studio · Preview 8'));
+ function link(text,href,cls){
+   const a=el('a',cls,text);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
+ }
+ const web=link('Open web','wavecut/','sw-download');
+ web.setAttribute('aria-label','Open Wavecut web editor');
+ app.append(icon,info,web);
+ const panel=el('div');panel.append(heading,app);
+ const release='https://github.com/thythet/thythet/releases/';
+ const tag='wavecut-v1.3.0-preview8',base=release+'download/'+tag+'/';
+ const assets=[
+   ['ri-windows-fill','Windows 10 / 11','64-bit · Installer · MSI','Windows-x64.msi'],
+   ['ri-windows-fill','Windows 10 / 11','64-bit · Portable · ZIP','Windows-x64.zip'],
+   ['ri-apple-fill','macOS 15+ · Apple Silicon','M-series · DMG','macOS-arm64.dmg'],
+   ['ri-apple-fill','macOS 15+ · Intel','Intel processor · DMG','macOS-x86_64.dmg']
+ ];
+ discovered.then(list=>{
+ const published=list.find(item=>item.tag_name===tag);
+ const ready=name=>published?.assets?.some(file=>file.name===name&&file.state==='uploaded'&&file.size>0&&file.browser_download_url===base+name);
+ if(!ready('SHA256SUMS.txt')||!assets.every(a=>ready('Wavecut-1.3.0-preview8-'+a[3])))return;
+ for(const [icon,title,detail,suffix] of assets){
+   const name='Wavecut-1.3.0-preview8-'+suffix;
+   panel.append(bibleDownloadRow({icon,title,detail,name,url:base+name}));
+ }
+ const footer=el('div','sw-footer'),links=el('div','sw-links');
+ links.append(link('Verify SHA-256',base+'SHA256SUMS.txt'),link('Release & installation guide',release+'tag/'+tag));
+ footer.append(el('p',null,'Test builds · Windows unsigned · macOS ad hoc signed and unnotarized'),links);
+ panel.append(footer);
+ });
+ return panel;
+}
 function bibleDownloadRow(asset){
  const r=el('div','sw-platform'),i=el('span','sw-platform-icon');
  i.innerHTML='<i class="'+asset.icon+'" aria-hidden="true"></i>';
@@ -250,10 +285,11 @@ btn.addEventListener('click',()=>{
  const checksum=el('a',null,'Verify SHA-256');checksum.id='pspro-download-checksums';checksum.hidden=true;
  checksum.target='_blank';checksum.rel='noopener noreferrer';
  links.append(releases,checksum);footer.append(links);
- d.append(x,app,heading,win,arm,intel,proHelp,bibleHeading,bibleApp,bibleRows,bibleVerify,bibleHelp,superHeading,superApp,superRows,superFooter,superHelp,keyboardHeading,keyboardApp,keyboardHelp,fontHeading,fontApp,fontHelp,footer);
+ const discovered=discoverReleases();
+ d.append(x,app,heading,win,arm,intel,proHelp,bibleHeading,bibleApp,bibleRows,bibleVerify,bibleHelp,superHeading,superApp,superRows,superFooter,superHelp,wavecutPanel(discovered),keyboardHeading,keyboardApp,keyboardHelp,fontHeading,fontApp,fontHelp,footer);
  overlay.append(d);document.body.append(overlay);
  overlay.onclick=e=>{if(e.target===overlay)close();};
- x.focus();const discovered=discoverReleases();loadReleases(discovered);refreshBibleRelease(discovered,overlay,bibleRows,bibleVersionBadge,bibleVerify);refreshSuperRelease(overlay,superRows,superBadge,superVerify,superRelease);
+ x.focus();loadReleases(discovered);refreshBibleRelease(discovered,overlay,bibleRows,bibleVersionBadge,bibleVerify);refreshSuperRelease(overlay,superRows,superBadge,superVerify,superRelease);
 });
 document.addEventListener('keydown',e=>{if(overlay&&e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}});
 })();
