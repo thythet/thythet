@@ -33,11 +33,12 @@ jobs:
           from pathlib import Path
           p = Path('browser.test.cjs')
           s = p.read_text().replace("const name=req.url==='/'?'index.html':req.url.slice(1);",
-              "if(!req.url.startsWith('/tahoe84/wavecut/'))return res.writeHead(404).end();\\n  const name=req.url.slice('/tahoe84/wavecut/'.length)||'index.html';")
+              "if(!req.url.startsWith('/tahoe84/wavecut/'))return res.writeHead(404).end(); const name=req.url.slice('/tahoe84/wavecut/'.length)||'index.html';")
           s = s.replace("+port+'/');", "+port+'/tahoe84/wavecut/');")
           assert s.count('/tahoe84/wavecut/') == 3
           p.write_text(s)
           PY
+          node --check browser.test.cjs
           npm ci --ignore-scripts --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Test the launcher, access, recording and software panel in an offline shell
