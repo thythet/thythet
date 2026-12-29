@@ -1,0 +1,42 @@
+name: Import approved Wavecut Preview 8
+on:
+  push:
+    branches: [integration/wavecut-preview8]
+    paths: ['.github/workflows/import-wavecut-preview8.yml']
+permissions:
+  contents: write
+jobs:
+  copy:
+    if: github.repository == 'thythet/thythet'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: _config.yml
+          sparse-checkout-cone-mode: false
+      - name: Import immutable source and site trees without executing imported files
+        run: |
+          set -eu
+          test -z "$(git ls-tree HEAD -- wavecut tahoe84/wavecut)"
+          src=35c4959ef5a6b15bec2d9d52f0df92d86c52045f
+          web=52ba4d42486c4fdfd4cd8e69a0dc05dc86cc0146
+          git fetch --no-tags --depth=1 https://github.com/nimolweb/Audioeditor.git "$src" "$web"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/import.index"
+          git read-tree HEAD
+          git read-tree --prefix=wavecut/ "$src"
+          git read-tree --prefix=tahoe84/wavecut/ "$web"
+          git update-index --force-remove tahoe84/wavecut/.github/workflows/main.yml tahoe84/wavecut/.nojekyll
+          tree=$(git write-tree)
+          test "$(git rev-parse "$tree:wavecut")" = "$(git rev-parse "$src^{tree}")"
+          test "$(git ls-tree -r "$tree" -- tahoe84/wavecut/ | wc -l)" -eq 46
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit-tree "$tree" -p HEAD -m "Copy Wavecut Preview 8 sources and the published web build into Tahoe84" > "$RUNNER_TEMP/import.sha"
+      - name: Fast-forward only the integration branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git push origin "$(cat "$RUNNER_TEMP/import.sha"):refs/heads/integration/wavecut-preview8"
