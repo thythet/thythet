@@ -270,10 +270,10 @@ impl Editor {
                         }
                         self.store.apply_basic(&parts, b, &mix, ct)?
                     }
-                    #[cfg(target_os = "macos")]
+                    #[cfg(all(target_os = "macos", not(feature = "public-audio")))]
                     Effect::Advanced(wavecut_audio_core::AdvancedEffect::Speed { factor, preserve_pitch: true }) =>
                         crate::stretch::render(&mut self.store, &parts, self.scratch.path(), 1. / factor, 1., ct)?,
-                    #[cfg(target_os = "macos")]
+                    #[cfg(all(target_os = "macos", not(feature = "public-audio")))]
                     Effect::Advanced(wavecut_audio_core::AdvancedEffect::Pitch { semitones }) =>
                         crate::stretch::render(&mut self.store, &parts, self.scratch.path(), 1., 2f64.powf(semitones / 12.), ct)?,
                     Effect::Advanced(a) => {

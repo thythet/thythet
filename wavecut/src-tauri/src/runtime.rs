@@ -13,11 +13,11 @@ fn checked(dir: &Path, name: &str) -> AudioResult<PathBuf> {
         || !fs::symlink_metadata(&path).map_err(io_err)?.is_file() {
         return Err(AudioError::Io);
     }
-    #[cfg(all(target_os = "macos", target_arch = "x86_64", debug_assertions))]
-    const PINS: &str = include_str!("../target/debug/runtime/runtime.json");
-    #[cfg(all(target_os = "macos", target_arch = "x86_64", not(debug_assertions)))]
+    #[cfg(any(feature = "public-audio", all(target_os = "macos", target_arch = "x86_64", not(debug_assertions))))]
     const PINS: &str = include_str!("../target/release/runtime/runtime.json");
-    #[cfg(not(all(target_os = "macos", target_arch = "x86_64")))]
+    #[cfg(all(not(feature = "public-audio"), target_os = "macos", target_arch = "x86_64", debug_assertions))]
+    const PINS: &str = include_str!("../target/debug/runtime/runtime.json");
+    #[cfg(not(any(feature = "public-audio", all(target_os = "macos", target_arch = "x86_64"))))]
     const PINS: &str = include_str!("../runtime.json");
     let pins: serde_json::Value = serde_json::from_str(PINS)
         .map_err(|_| AudioError::Unsupported)?;

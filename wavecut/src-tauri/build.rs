@@ -6,6 +6,7 @@ fn main() {
         println!("cargo:rustc-link-search=native={}", dir.display());
         println!("cargo:rerun-if-changed=target/native/librnnoise.a");
         println!("cargo:rustc-link-lib=static=rnnoise");
+        #[cfg(not(feature = "public-audio"))]
         println!("cargo:rustc-link-lib=static=rubberband");
         println!("cargo:rustc-link-lib=framework=Accelerate");
         println!("cargo:rustc-link-lib=c++");

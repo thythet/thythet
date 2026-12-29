@@ -7,7 +7,7 @@ pub mod protocol;
 pub mod editor;
 #[cfg(any(windows, target_os = "macos"))]
 mod recovery;
-#[cfg(target_os = "macos")]
+#[cfg(all(target_os = "macos", not(feature = "public-audio")))]
 mod stretch;
 #[cfg(all(test, any(windows, target_os = "macos")))]
 mod quality;

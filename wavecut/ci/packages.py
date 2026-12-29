@@ -41,7 +41,10 @@ def copy_runtime(folder):
     runtime = folder / "runtime"
     runtime.mkdir(parents=True, exist_ok=True)
     pin_file = APP / "runtime.json"
-    if not WIN and ARCH == "x86_64":
+    public = os.environ.get("WAVECUT_PUBLIC") == "1"
+    if public:
+        pin_file = APP / "target/release/runtime/runtime.json"
+    elif not WIN and ARCH == "x86_64":
         pin_file = APP / "target/release/runtime/runtime.json"
         shutil.copy2(pin_file.with_name("Intel-sources.zip"), OUT/(NAME+"-Intel-sources.zip"))
     pins = json.loads(pin_file.read_text())
@@ -52,7 +55,7 @@ def copy_runtime(folder):
         assert digest(binary) == checksum
     licenses = folder / "licenses"
     shutil.copytree(ROOT / "licenses", licenses)
-    shutil.copy2(ROOT / "ci/THIRD-PARTY.md", licenses)
+    shutil.copy2(ROOT / ("ci/PUBLIC-NOTICES.md" if public else "ci/THIRD-PARTY.md"), licenses)
     shutil.copy2(pin_file, licenses)
     metadata = json.loads(subprocess.check_output(["cargo","metadata","--locked","--format-version","1",
         "--manifest-path",str(APP/"Cargo.toml")]))
@@ -61,6 +64,8 @@ def copy_runtime(folder):
     sbom = {"revision":os.environ.get("GITHUB_SHA"),"target":target,"cargoDependencyGraph":packages,
             "runtime":pins[target],"staticMacSources":{} if WIN else {
             "rnnoise":"2e3c812c62c32b3ac486c3cd4f4894e6f57d45fd","rubberband":"1d95888bec3ae0a17c0c4af791810d5a63f6bc35"}}
+    if public and not WIN:
+        sbom["staticMacSources"].pop("rubberband")
     (licenses / "dependencies.json").write_text(json.dumps(sbom,indent=2),encoding="utf8")
     print("PASS runtime integrity and dependency inventory",target,len(packages),flush=True)
 

@@ -19,7 +19,7 @@ def download(url):
         return response.read(100 * 1024 * 1024)
 
 
-def restore(profile):
+def restore(profile, only=None):
     arch = {"amd64": "x86_64", "arm64": "aarch64"}.get(platform.machine().lower(), platform.machine().lower())
     target = {"win32": "windows", "darwin": "macos"}[sys.platform] + "-" + arch
     dest = ROOT / "target" / profile / "runtime"
@@ -29,6 +29,8 @@ def restore(profile):
         return build(dest)
     files = json.loads((ROOT / "runtime.json").read_text())[target]
     for name, (wheel, archive_hash, member, digest) in files.items():
+        if only is not None and name != only:
+            continue
         path = dest / name
         if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             package, version = wheel.split("-")[:2]
@@ -60,14 +62,15 @@ def source(directory, repo, revision):
     return run
 
 
-def mac_libraries():
+def mac_libraries(link_stretcher=True):
     dest = ROOT / "target" / "native"
     dest.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as directory:
-        run = source(directory, "breakfastquay/rubberband", "1d95888bec3ae0a17c0c4af791810d5a63f6bc35")
-        run("clang++", "-std=c++17", "-O2", "-fPIC", "-c", "single/RubberBandSingle.cpp", "-o", "rubberband.o")
-        run("ar", "rcs", "librubberband.a", "rubberband.o")
-        (dest / "librubberband.a").write_bytes(Path(directory, "librubberband.a").read_bytes())
+    if link_stretcher:
+        with tempfile.TemporaryDirectory() as directory:
+            run = source(directory, "breakfastquay/rubberband", "1d95888bec3ae0a17c0c4af791810d5a63f6bc35")
+            run("clang++", "-std=c++17", "-O2", "-fPIC", "-c", "single/RubberBandSingle.cpp", "-o", "rubberband.o")
+            run("ar", "rcs", "librubberband.a", "rubberband.o")
+            (dest / "librubberband.a").write_bytes(Path(directory, "librubberband.a").read_bytes())
 
     with tempfile.TemporaryDirectory() as directory:
         run = source(directory, "xiph/rnnoise", "2e3c812c62c32b3ac486c3cd4f4894e6f57d45fd")
