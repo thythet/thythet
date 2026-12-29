@@ -1,0 +1,131 @@
+name: Wavecut offline browser
+on:
+  push:
+    branches: [development/v1.3.0]
+    paths: ['web/**','app/**','audio-core/**','src-tauri/src/effects.rs','src-tauri/capture.js','src-tauri/record-view.js','src-tauri/devices.js','src-tauri/restore.py','src-tauri/multitrack.*','src-tauri/export.js','src-tauri/vocal*','tests/vocal*','src-tauri/mix.js','src-tauri/regions.js','src-tauri/live.js','src-tauri/inspect.js','.github/workflows/web.yml','ci/seal.cjs','ci/recipient.pem']
+permissions:
+  contents: read
+jobs:
+  web:
+    if: github.repository == 'nimolweb/Audioeditor' && github.ref == 'refs/heads/development/v1.3.0'
+    runs-on: ubuntu-24.04
+    outputs:
+      assets: ${{ steps.fingerprint.outputs.assets }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Compile shared Rust audio engine
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --target wasm32-unknown-unknown --release --locked
+          node verify.cjs
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        id: native
+        with:
+          path: web/vendor
+          key: native-web-${{ hashFiles('web/deps.py','web/opus.c','web/native.cpp','src-tauri/restore.py') }}
+      - name: Compile local voice, time and Opus processors
+        if: steps.native.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends emscripten
+          python3 deps.py
+      - name: Check bundled WebAssembly
+        run: |
+          ls -lh vendor
+          node -e "if(!WebAssembly.validate(require('node:fs').readFileSync('vendor/native.wasm')))process.exit(1)"
+      - name: Stage and audit local editor
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 build.py
+          node --test ../tests/vocal.test.cjs ../tests/export.test.cjs ../tests/multitrack.test.cjs ../tests/regions.test.cjs
+          (cd ../src-tauri && python3 prepare.py && node tests/cases.cjs)
+          for js in site/*.js; do node --check "$js"; done
+          npm audit --omit=dev --audit-level=high
+      - name: Fingerprint the browser application
+        id: fingerprint
+        run: |
+          sha256sum site/sw.js
+          echo "assets=$(sha256sum site/sw.js | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          head -1 site/sw.js
+      - name: Share the compiled Rust module with Safari
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: web/target/wasm32-unknown-unknown/release/wavecut_web.wasm
+          key: engine-web-${{ steps.fingerprint.outputs.assets }}
+      - name: Install isolated browser engines
+        run: |
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Provide an audio output for browser playback
+        run: |
+          if ! command -v pulseaudio >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
+          fi
+          pulseaudio --start --exit-idle-time=-1
+          pactl list short sinks
+      - name: Chromium Firefox and WebKit acceptance
+        id: checks
+        run: timeout 300 node browser.test.cjs chromium firefox webkit
+      - name: Microsoft Edge acceptance
+        if: always() && steps.checks.outcome != 'skipped'
+        run: |
+          npx playwright install msedge
+          timeout 150 node browser.test.cjs msedge
+      - name: Verify long recording, preview, download and reopen
+        run: |
+          python3 -m http.server 8754 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/long-web.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          timeout 1000 node long.test.cjs
+      - name: Seal tested private preview
+        run: |
+          python3 -m zipfile -c packages/Wavecut-Preview8-Screens.zip vocals.png mic-only.png mic-detail.png export.png multitrack.png range.png live.png recording.png recording-mix.png
+          node ../ci/seal.cjs packages
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sealed-web
+          path: web/sealed/*.sealed
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+  safari:
+    needs: web
+    if: github.repository == 'nimolweb/Audioeditor' && github.ref == 'refs/heads/development/v1.3.0'
+    runs-on: macos-15-intel
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: web/vendor
+          fail-on-cache-miss: true
+          key: native-web-${{ hashFiles('web/deps.py','web/opus.c','web/native.cpp','src-tauri/restore.py') }}
+      - name: Restore the same compiled Rust module
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: web/target/wasm32-unknown-unknown/release/wavecut_web.wasm
+          key: engine-web-${{ needs.web.outputs.assets }}
+          fail-on-cache-miss: true
+      - name: Verify the packaged static assets on macOS
+        env:
+          EXPECTED: ${{ needs.web.outputs.assets }}
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 build.py
+          # sw.js embeds the hash of every browser asset in the offline cache.
+          echo "$EXPECTED  site/sw.js" | shasum -a 256 -c -
+      - name: Exercise actual Safari on loopback
+        run: |
+          sudo /usr/bin/safaridriver --enable
+          python3 safari.py

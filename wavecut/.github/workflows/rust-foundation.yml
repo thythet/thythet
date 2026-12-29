@@ -1,0 +1,157 @@
+name: Wavecut Rust audio foundation
+on:
+  push:
+    branches: [development/v1.3.0]
+permissions:
+  contents: read
+jobs:
+  golden:
+    if: github.repository == 'nimolweb/Audioeditor' && github.ref == 'refs/heads/development/v1.3.0'
+    runs-on: windows-2022
+    timeout-minutes: 15
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify certified engine
+        run: |
+          python ci/verify-baseline.py source
+          if ($LASTEXITCODE) { throw 'Source verification failed' }
+          git diff --exit-code 77fec9d8848ffd6a262786d26da040ce1f405d3e HEAD -- desktop/Engine.cs desktop/VoiceCleaner.cs
+          if ($LASTEXITCODE) { throw 'Certified engine changed' }
+      - name: Restore pinned FFmpeg for effect reference
+        run: |
+          & .\restore.ps1
+          if ($LASTEXITCODE) { throw 'Dependency restore failed' }
+          python ci/verify-baseline.py dependencies
+          if ($LASTEXITCODE) { throw 'Pinned dependency verification failed' }
+      - name: Generate fixtures using certified C# engine
+        run: |
+          New-Item -ItemType Directory -Force work | Out-Null
+          $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $compiler /nologo /optimize+ /platform:x64 /out:work\RustGolden.exe /reference:System.Web.Extensions.dll desktop\Engine.cs desktop\VoiceCleaner.cs tests\RustGolden.cs
+          if ($LASTEXITCODE) { throw 'Fixture compiler failed' }
+          & .\work\RustGolden.exe generate work\rust-golden
+          if ($LASTEXITCODE) { throw 'Fixture generation failed' }
+          & .\work\RustGolden.exe effects work\rust-golden
+          if ($LASTEXITCODE) { throw 'Effect fixture generation failed' }
+          & .\work\RustGolden.exe advanced work\rust-golden
+          if ($LASTEXITCODE) { throw 'Advanced effect fixture generation failed' }
+      - name: Test Rust foundation on Windows
+        run: |
+          cargo test --locked --offline --manifest-path audio-core/Cargo.toml
+          if ($LASTEXITCODE) { throw 'Rust tests failed' }
+      - name: Compare actual Windows golden fixture and Rust session
+        run: |
+          $env:WAVECUT_GOLDEN_DIR = (Resolve-Path work\rust-golden).Path
+          cargo test --locked --offline --manifest-path audio-core/Cargo.toml --test windows_golden -- --ignored
+          if ($LASTEXITCODE) { throw 'Golden comparison failed' }
+          & .\work\RustGolden.exe verify work\rust-golden
+          if ($LASTEXITCODE) { throw 'Reverse compatibility failed' }
+          cargo test --locked --offline --manifest-path audio-core/Cargo.toml --test windows_effects -- --ignored --nocapture
+          if ($LASTEXITCODE) { throw 'Effect golden comparison failed' }
+          $env:WAVECUT_FFMPEG = (Resolve-Path deps\ffmpeg.exe).Path
+          cargo test --locked --offline --manifest-path audio-core/Cargo.toml --test windows_advanced -- --ignored --nocapture
+          if ($LASTEXITCODE) { throw 'Advanced effect golden comparison failed' }
+      - name: Verify pinned RNNoise and generate Windows voice references
+        run: |
+          $dll = (Resolve-Path deps\rnnoise.dll).Path
+          $pin = '2ed431c1e2924d7f8c0e2b785d8f3a55a84b9cdda649b0e7a82392636244ec1d'
+          Copy-Item -LiteralPath $dll -Destination work\rnnoise.dll
+          if ((Get-FileHash work\rnnoise.dll -Algorithm SHA256).Hash -ne $pin) { throw 'RNNoise reference DLL mismatch' }
+          $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $compiler /nologo /optimize+ /platform:x64 /out:work\VoiceGolden.exe /reference:System.Web.Extensions.dll desktop\Engine.cs desktop\VoiceCleaner.cs tests\VoiceGolden.cs
+          if ($LASTEXITCODE) { throw 'Voice reference compiler failed' }
+          & .\work\VoiceGolden.exe work\voice-golden
+          if ($LASTEXITCODE) { throw 'Windows speech reference failed' }
+      - name: Compare Rust RNNoise against original speech on memory and disk
+        run: |
+          $env:WAVECUT_VOICE_DIR = (Resolve-Path work\voice-golden).Path
+          $build = cargo test --locked --offline --manifest-path native/rnnoise/Cargo.toml --test windows --no-run --message-format=json-render-diagnostics
+          if ($LASTEXITCODE) { throw 'Rust RNNoise build failed' }
+          $tests = @($build | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.reason -eq 'compiler-artifact' -and $_.target.name -eq 'windows' -and $_.executable })
+          if ($tests.Count -ne 1) { throw 'Expected one native test executable' }
+          $exe = $tests[0].executable
+          $pin = '2ed431c1e2924d7f8c0e2b785d8f3a55a84b9cdda649b0e7a82392636244ec1d'
+          $dest = Join-Path (Split-Path -Parent $exe) 'rnnoise.dll'
+          Copy-Item -LiteralPath deps\rnnoise.dll -Destination $dest
+          if ((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $pin) { throw 'RNNoise test DLL mismatch' }
+          & $exe --nocapture | Tee-Object -Variable evidence
+          if ($LASTEXITCODE) { throw 'Voice comparison failed' }
+          if (@($evidence -match 'PASS voice .* max_abs_error=').Count -ne 24) { throw 'Expected 24 voice comparisons' }
+          if (@($evidence -match 'PASS voice quality').Count -ne 2) { throw 'Expected speech measurements on both stores' }
+      - name: Compare seven local codecs in both directions and interrupt active FFmpeg
+        run: |
+          $env:WAVECUT_FFMPEG = (Resolve-Path deps\ffmpeg.exe).Path
+          $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $compiler /nologo /optimize+ /platform:x64 /out:work\CodecGolden.exe /reference:System.Web.Extensions.dll desktop\Engine.cs desktop\VoiceCleaner.cs tests\CodecGolden.cs
+          if ($LASTEXITCODE) { throw 'Codec fixture compilation failed' }
+          & .\work\CodecGolden.exe generate work\codec-golden
+          if ($LASTEXITCODE) { throw 'Original codec fixture generation failed' }
+          $env:WAVECUT_CODEC_DIR = (Resolve-Path work\codec-golden).Path
+          cargo test --locked --offline --manifest-path audio-core/Cargo.toml --lib active_ffmpeg_cancel_and_timeout -- --ignored --nocapture | Tee-Object -Variable active
+          if ($LASTEXITCODE -or @($active -match 'PASS ffmpeg active').Count -ne 2) { throw 'Active cancellation or timeout failed' }
+          cargo test --locked --offline --manifest-path audio-core/Cargo.toml --test windows_codecs -- --ignored --nocapture | Tee-Object -Variable codecs
+          if ($LASTEXITCODE -or @($codecs -match 'PASS codec parity').Count -ne 14) { throw 'Rust codec parity failed' }
+          & .\work\CodecGolden.exe verify work\codec-golden | Tee-Object -Variable reopened
+          if ($LASTEXITCODE -or @($reopened -match 'PASS codec C# reopens').Count -ne 14) { throw 'Original engine reopen failed' }
+      - name: Verify optimized Rust core with all Windows fixtures enabled
+        run: |
+          $env:WAVECUT_FFMPEG = (Resolve-Path deps\ffmpeg.exe).Path
+          $env:WAVECUT_CODEC_DIR = (Resolve-Path work\codec-golden).Path
+          $env:WAVECUT_GOLDEN_DIR = (Resolve-Path work\rust-golden).Path
+          cargo test --release --locked --offline --quiet --manifest-path audio-core/Cargo.toml -- --include-ignored | Tee-Object -Variable core
+          if ($LASTEXITCODE) { throw 'Optimized Rust core failed' }
+          $total = 0
+          foreach ($line in $core) {
+            if ($line -match '^test result: ok\. (\d+) passed; 0 failed; 0 ignored;') { $total += [int]$Matches[1] }
+          }
+          if ($total -lt 51 -or ($core -match '[1-9][0-9]* ignored;')) { throw "Unexpected optimized suite count $total" }
+          Write-Output "PASS optimized Windows core $total tests, zero ignored"
+          & .\work\RustGolden.exe verify work\rust-golden
+          if ($LASTEXITCODE) { throw 'Optimized session reopen failed' }
+          & .\work\CodecGolden.exe verify work\codec-golden | Out-Null
+          if ($LASTEXITCODE) { throw 'Optimized codec readback failed' }
+      - name: Verify optimized voice and complete cross-engine edit
+        run: |
+          $env:WAVECUT_FFMPEG = (Resolve-Path deps\ffmpeg.exe).Path
+          $env:WAVECUT_CODEC_DIR = (Resolve-Path work\codec-golden).Path
+          $env:WAVECUT_VOICE_DIR = (Resolve-Path work\voice-golden).Path
+          $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $compiler /nologo /optimize+ /platform:x64 /out:work\EngineGolden.exe /reference:System.Web.Extensions.dll desktop\Engine.cs desktop\VoiceCleaner.cs tests\EngineGolden.cs
+          if ($LASTEXITCODE) { throw 'Complete reference compiler failed' }
+          & .\work\EngineGolden.exe generate work\codec-golden
+          if ($LASTEXITCODE) { throw 'Complete reference generation failed' }
+          $build = cargo test --release --locked --offline --manifest-path native/rnnoise/Cargo.toml --test windows --test engine --no-run --message-format=json-render-diagnostics
+          if ($LASTEXITCODE) { throw 'Optimized voice build failed' }
+          $tests = @($build | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object { $_.reason -eq 'compiler-artifact' -and $_.executable })
+          $pin = '2ed431c1e2924d7f8c0e2b785d8f3a55a84b9cdda649b0e7a82392636244ec1d'
+          foreach ($suite in 'windows','engine') {
+            $item = @($tests | Where-Object { $_.target.name -eq $suite })
+            if ($item.Count -ne 1) { throw "Expected one executable for $suite" }
+            $exe = $item[0].executable
+            $dest = Join-Path (Split-Path -Parent $exe) 'rnnoise.dll'
+            Copy-Item -LiteralPath deps\rnnoise.dll -Destination $dest -Force
+            if ((Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $pin) { throw 'Optimized RNNoise DLL mismatch' }
+            $output = & $exe --nocapture
+            $exit = $LASTEXITCODE
+            if ($exit) { $output; throw "Optimized $suite failed" }
+            if ($suite -eq 'windows') {
+              if (@($output -match 'PASS voice .* max_abs_error=').Count -ne 24) { throw 'Missing optimized voice comparisons' }
+              Write-Output 'PASS optimized Windows voice 24 comparisons'
+            } else {
+              $output
+              if (@($output -match 'PASS pipeline Rust').Count -ne 2) { throw 'Missing end-to-end results' }
+            }
+          }
+          & .\work\EngineGolden.exe verify work\codec-golden
+          if ($LASTEXITCODE) { throw 'Complete original engine readback failed' }
+      # Fixtures remain on the ephemeral runner, no artifact upload or publication.
