@@ -61,7 +61,19 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('#wavecutFrame').getAttribute('src'),'about:blank');
   assert.equal(await windowEl.isVisible(),false);
   console.log('PASS Pro gate, lazy launch, capture, recording indicator, restore, zoom, resize, multitrack, discard protection and close');
+  // The web link works before publication. Gate installer links on all five real assets.
   await page.click('#pspro-desktop-get');
+  await page.locator('#wavecut-software').waitFor();
+  assert.equal(await page.locator('#pspro-download-box a[href*="wavecut-v1.3.0-preview8/"]').count(),0);
+  await page.keyboard.press('Escape');
+  const tag='wavecut-v1.3.0-preview8',names=['Windows-x64.msi','Windows-x64.zip','macOS-arm64.dmg','macOS-x86_64.dmg'].map(n=>'Wavecut-1.3.0-preview8-'+n);
+  names.push('SHA256SUMS.txt');
+  await page.route('https://api.github.com/repos/thythet/thythet/releases?per_page=100',route=>route.fulfill({json:[{
+    tag_name:tag,prerelease:true,published_at:'2026-12-29',assets:names.map(name=>({name,state:'uploaded',size:1024,
+     browser_download_url:'https://github.com/thythet/thythet/releases/download/'+tag+'/'+name}))
+  }]}));
+  await page.click('#pspro-desktop-get');
+  await page.locator('#pspro-download-box a[href*="wavecut-v1.3.0-preview8/SHA256SUMS.txt"]').waitFor();
   const section=page.locator('#wavecut-software');
   await section.scrollIntoViewIfNeeded();
   assert.equal(await section.locator('a').getAttribute('href'),'wavecut/');

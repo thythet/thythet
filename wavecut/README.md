@@ -1,4 +1,26 @@
-# Wavecut 1.2.2 for Windows x64
+# Wavecut 1.3.0 Preview 8
+
+[Open the editor](https://thythet.com/tahoe84/wavecut/) · [Tahoe84](https://thythet.com/tahoe84/) · [Desktop releases](https://github.com/thythet/thythet/releases) · [Dependency notices](ci/PUBLIC-NOTICES.md)
+
+Open Wavecut from the teal waveform icon on a Pro or administrator desktop. The browser editor is also available directly. Allow the microphone only when you want to record. Minimize keeps the session running. A red dot on the launcher indicates capture. Close ends the session. Save your project before closing, refreshing or signing out.
+
+Single track and Multitrack support recording, live waveform and effect previews. Vocal Studio keeps seven mic profiles independent of its 20 vocal mix presets. The profiles shape tone and do not recreate the hardware. Keep an unprocessed copy of important recordings.
+
+## Source and hosting
+
+The original editor source is [Preview 8](https://github.com/nimolweb/Audioeditor/tree/35c4959ef5a6b15bec2d9d52f0df92d86c52045f). The website is based on [this published build](https://github.com/nimolweb/Audioeditor/tree/52ba4d42486c4fdfd4cd8e69a0dc05dc86cc0146). This repository contains an independent copy. The source is in [wavecut/](./) and the hosted static files are in [tahoe84/wavecut/](../tahoe84/wavecut/). The root Pages configuration excludes the development folder. The nested historical workflows are reference material. Use the two Wavecut workflows in the repository root.
+
+From the repository root, run `python3 -m http.server 8754 --bind 127.0.0.1` and open [the local editor](http://127.0.0.1:8754/tahoe84/wavecut/). No build is needed. Use the original web build scripts to change the browser modules. Preserve the compressed FFmpeg loader, the embedded session and recording status in browser.js, the source links and the teal icon. Bump the Wavecut worker revision after changing a cached asset.
+
+## Public desktop builds
+
+Use **Actions → Build and test Wavecut desktop installers → Run workflow**. Each build verifies the source archives, tests real codec round trips and a synthetic two-hour recording, then launches the installed app on hosted Windows and Mac runners. The workflow only creates test artifacts. Publishing is separate.
+
+The public build uses `ci/public_audio.py`, `ci/public_runtime.py` and the `public-audio` Cargo feature. It calls a separate source-built FFmpeg executable for codecs and time stretching on all three targets. The source archive for each executable includes its build instructions. Keep the matching helper source archives, both notices archives and SHA-256 file alongside all four downloads. Windows x64 builds are unsigned. The macOS 15+ builds are ad hoc signed and unnotarized.
+
+---
+
+## Legacy Windows 1.2.2 reference
 
 Wavecut is an independent single-track audio editor inspired by the workflow at https://editor.audio/. The interface, editing code and desktop integration are built for this project. Wavecut works locally and has no account or advertising.
 

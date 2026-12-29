@@ -1,6 +1,6 @@
 # Wavecut Web
 
-[Open Wavecut on GitHub Pages](https://nimolweb.github.io/Audioeditor/)
+[Open Wavecut on GitHub Pages](https://thythet.com/tahoe84/wavecut/)
 
 Wavecut 1.3.0 Preview 8 runs in a desktop browser. Choose **Try a sample** to start with the practice recording, or **Open audio** to edit a local file. Your files and recordings stay in your browser.
 
@@ -41,6 +41,6 @@ Record, open, play, cut, save and export long material in both editors. In the b
 
 ## Project files
 
-GitHub Pages serves the static editor from the root of `main`. The WebAssembly audio tools are included here. The worker decompresses FFmpeg from `ffmpeg-core.bin` in the browser. After the first successful cache installation the same address can reopen offline in that browser profile.
+GitHub Pages serves the static editor from `tahoe84/wavecut/` on `main`. The WebAssembly audio tools are included here. The worker decompresses FFmpeg from `ffmpeg-core.bin` in the browser. After the first successful cache installation the same address can reopen offline in that browser profile.
 
-[Preview 8 source and build scripts](https://github.com/nimolweb/Audioeditor/tree/35c4959ef5a6b15bec2d9d52f0df92d86c52045f/web) · [Source and third-party notices](https://nimolweb.github.io/Audioeditor/sources.html) · [Development branch](https://github.com/nimolweb/Audioeditor/tree/development/v1.3.0)
+[Preview 8 source and build scripts](https://github.com/nimolweb/Audioeditor/tree/35c4959ef5a6b15bec2d9d52f0df92d86c52045f/web) · [Source and third-party notices](https://thythet.com/tahoe84/wavecut/sources.html) · [Tahoe84 source](https://github.com/thythet/thythet/tree/main/wavecut)
