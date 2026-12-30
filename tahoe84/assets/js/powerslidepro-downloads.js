@@ -92,7 +92,9 @@ function wavecutPanel(){
  const footer=el('div','sw-footer'),links=el('div','sw-links');
  links.append(link('Verify SHA-256',base+'SHA256SUMS.txt'),link('Release & installation guide',release+'tag/'+tag));
  footer.append(el('p',null,'Test builds · Windows unsigned · macOS ad hoc signed and unnotarized'),links);
- panel.append(footer);
+ const help=macHelp('Wavecut Preview');
+ help.open=true;
+ panel.append(footer,help);
  return panel;
 }
 function bibleDownloadRow(asset){

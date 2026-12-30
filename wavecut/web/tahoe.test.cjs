@@ -72,6 +72,14 @@ const assert=require('node:assert/strict');
   assert(links.some(l=>l.includes('wavecut-v1.3.0-preview8/SHA256SUMS.txt')));
   assert(links.some(l=>l.includes('bibleapp-v')));
   assert(links.some(l=>l.toLowerCase().includes('powerslidesuper')));
-  console.log('PASS Get Software web, four installers, SHA-256 and existing apps');
+  const help=section.locator('..').locator('details');
+  const command='xattr -dr com.apple.quarantine "/Applications/Wavecut Preview.app"';
+  assert.equal(await help.locator('code').textContent(),command);
+  await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
+  const copy=help.getByRole('button',{name:'Copy command',exact:true});
+  await copy.click();
+  await help.getByRole('button',{name:'Copied',exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),command);
+  console.log('PASS Get Software, four installers, SHA-256, Wavecut Preview Mac clipboard and existing apps');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
