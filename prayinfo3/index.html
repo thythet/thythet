@@ -582,9 +582,6 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid va
 .entry-missing{padding:9px 10px!important}
 .entry-offering-warning{border-color:rgba(251,191,36,.5)!important;background:linear-gradient(180deg,rgba(120,53,15,.28),rgba(120,53,15,.12))!important;box-shadow:0 0 0 1px rgba(251,191,36,.14) inset!important}
 .entry-offering-badge{display:inline-flex;margin-top:6px;padding:3px 8px;border-radius:999px;background:rgba(251,191,36,.14);color:#fde68a;font-size:12px;font-weight:800;border:1px solid rgba(251,191,36,.3)}
-.area-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
-.area-title-row .card-title{margin:0}
-.area-church-badge{display:inline-flex;align-items:center;max-width:145px;padding:2px 7px;border-radius:999px;border:1px solid rgb(151 149 248);background:linear-gradient(135deg,rgb(248 113 113 / 87%),rgb(42 50 225 / 81%));box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:#fff!important;font-size:10px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .paper #participantSelect,.paper #addParticipantBtn{border:1px solid rgba(59,130,246,.34)!important;background:linear-gradient(135deg,rgba(219,234,254,.92),rgba(147,197,253,.56))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 8px 18px rgba(37,99,235,.16)!important;color:#1e3a8a!important;font-weight:900!important}
 .paper #participantSelect option{background:#eff6ff!important;color:#1e3a8a!important}
 .paper #addParticipantBtn:hover{background:linear-gradient(135deg,rgba(191,219,254,.96),rgba(96,165,250,.62))!important}
@@ -661,10 +658,9 @@ body::before,body::after{display:none!important}
 .ps-profile-avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}.ps-profile-avatar i{font-size:19px}
 .ps-profile-copy{min-width:0;max-width:300px;padding-top:4px;opacity:1;overflow:hidden;transform:translateY(0);transition:max-width .22s ease,opacity .16s ease,transform .22s ease,padding .22s ease}.ps-profile-name{font-size:28px;font-weight:900;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ps-profile-email{margin-top:2px;font-size:15px;color:var(--ps-soft);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
 .ps-top-actions{position:absolute;right:0;top:0;width:auto;display:flex;justify-content:flex-end;gap:13px}.ps-circle-btn{position:relative;width:36px;height:36px;border-radius:var(--media-radius);border:1px solid rgba(255,255,255,.48);background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}.ps-circle-btn i{font-size:23px}.ps-circle-btn.active{background:#fff;color:#008aa2}.ps-circle-btn:active{transform:translateY(1px)}.ps-alert-dot::after{content:"";position:absolute;right:4px;top:2px;width:9px;height:9px;border-radius:50%;background:#ff5b67;border:1px solid rgba(255,255,255,.9);z-index:4}.notification-count{position:absolute;right:-7px;top:-7px;z-index:5;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ff5b67;border:2px solid #fff;color:#fff;font-size:10px;font-weight:900;line-height:14px;text-align:center}.notification-popover{position:fixed;top:74px;left:50%;transform:translateX(-50%);z-index:80;width:min(360px,calc(100vw - 28px));max-height:430px;overflow:auto;background:#fff;color:var(--ps-text);border-radius:var(--card-radius);border:1px solid var(--ps-line);box-shadow:0 18px 48px rgba(0,24,34,.28);padding:var(--gap)}.notification-popover-head{display:flex;align-items:center;justify-content:space-between;gap:var(--gap);font-weight:900;margin-bottom:var(--gap)}.notification-popover-actions{display:flex;align-items:center;gap:7px}.notification-clear-btn{height:32px;padding:0 10px;border-radius:var(--media-radius);border:1px solid #ccebdd;background:#eefaf4;color:#138855;display:flex;align-items:center;gap:5px;font:inherit;font-size:12px;font-weight:900;cursor:pointer}.notification-clear-btn:hover{background:#19a865;border-color:#19a865;color:#fff}.notification-popover-close{width:32px;height:32px;border-radius:var(--media-radius);border:1px solid #ffd5dc;background:#fff1f3;color:#ef4057;display:grid;place-items:center;cursor:pointer}.notification-list{display:grid;gap:8px}.notification-item{border:1px solid var(--ps-line);background:#f8fbfc;color:var(--ps-text);border-radius:var(--media-radius);padding:10px;text-align:left;cursor:pointer}.notification-item:hover{background:#ef4057!important;border-color:#ef4057!important;color:#fff!important}.notification-item-title{font-weight:900;line-height:1.3}.notification-item-meta{font-size:12px;color:#77868c;line-height:1.4}.notification-item:hover .notification-item-meta{color:#fff!important}
-.ps-language-switch{width:68px;height:36px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:2px;border:1px solid rgba(255,255,255,.48);border-radius:10px;background:rgba(255,255,255,.1)}
-.ps-language-btn{min-width:0;border:0;border-radius:7px;background:transparent;color:rgba(255,255,255,.72);padding:0;font:inherit;font-size:9px;font-weight:900;letter-spacing:0;cursor:pointer}
-.ps-language-btn.active{background:#fff;color:#007d95}
-.ps-language-btn:focus-visible{outline:2px solid #ffd227;outline-offset:1px}
+
+.ps-language-switch{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid var(--ps-line);border-radius:11px;background:var(--ps-surface);color:var(--ps-text);padding:0;font:inherit;font-size:12px;font-weight:850;cursor:pointer}
+.ps-language-switch:focus-visible{outline:2px solid var(--ps-accent);outline-offset:2px}
 .login-language-switch{position:fixed;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:20}
 html[lang="km"] .login-role-option{gap:4px;padding:7px 4px;font-size:12px}
 .login-role-option>span:last-child{min-width:0;line-height:20px;text-align:center;overflow-wrap:anywhere}
@@ -678,8 +674,12 @@ html[lang="km"] .login-role-option{gap:4px;padding:7px 4px;font-size:12px}
 #pageHome{padding:0!important}.pro-home-head{display:none!important}
 .pro-balance-card{position:relative;background:#f9fbfc;color:var(--ps-text);border:1px solid rgba(255,255,255,.58);border-radius:var(--card-radius);padding:22px 24px 16px;margin:2px 0 26px;box-shadow:0 12px 28px rgba(0,30,42,.16);overflow:hidden}
 .pro-balance-card::after{content:"";position:absolute;right:-22px;top:10px;width:160px;height:120px;border-radius:24px;background:rgba(22,169,195,.055);transform:rotate(-32deg)}
-.pro-balance-top{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pro-balance-top>div:first-child{min-width:0;flex:1}.pro-balance-title{font-size:13px;color:#8b989e;font-weight:700}.pro-balance-church-switcher{display:block;width:100%;max-width:100%}.pro-balance-value{margin-top:4px;width:100%;font-size:26px;font-weight:900;line-height:1.25;color:#30363a;white-space:normal;overflow:visible;overflow-wrap:anywhere}.pro-balance-church-switcher.switchable .pro-balance-value{cursor:grab;touch-action:pan-y;user-select:none}.pro-balance-church-switcher.switchable .pro-balance-value:active{cursor:grabbing}.pro-balance-value.slide-left{animation:churchSlideLeft .2s ease}.pro-balance-value.slide-right{animation:churchSlideRight .2s ease}@keyframes churchSlideLeft{from{transform:translateX(8px);opacity:.45}to{transform:none;opacity:1}}@keyframes churchSlideRight{from{transform:translateX(-8px);opacity:.45}to{transform:none;opacity:1}}.pro-privacy-btn{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:var(--media-radius);background:#e7f2f4;color:#007b94;font-size:23px;display:grid;place-items:center}
-.pro-balance-mode-row{position:relative;z-index:2;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}.pro-balance-chip{position:relative;z-index:1;display:inline-flex;margin-top:10px;padding:4px 9px;border-radius:var(--avatar-radius);background:#12b8c8;color:#fff;font-size:12px;font-weight:900}.pro-balance-mode-row .pro-balance-chip{margin-top:0}.pro-balance-meta{position:relative;z-index:1;margin-left:7px;color:#a7b0b4;font-size:17px;line-height:1.35}.pro-balance-mode-row .pro-balance-meta{margin-left:0}.pastor-mode-switch{z-index:2;margin-left:0;border:0;font:inherit;font-size:12px;font-weight:900;line-height:1.35;cursor:pointer;align-self:center}.pastor-mode-switch:hover,.pastor-mode-switch.active{background:#0799ac;color:#fff}
+.pro-balance-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}.pro-balance-top>div:first-child{min-width:0;flex:1}.pro-balance-church-switcher{display:block;width:100%;max-width:100%}.pro-balance-value{margin-top:0;width:100%;font-size:26px;font-weight:900;line-height:1.25;color:#30363a;white-space:normal;overflow:visible;overflow-wrap:anywhere}.pro-balance-church-switcher.switchable .pro-balance-value{cursor:grab;touch-action:pan-y;user-select:none}.pro-balance-church-switcher.switchable .pro-balance-value:active{cursor:grabbing}.pro-balance-value.slide-left{animation:churchSlideLeft .2s ease}.pro-balance-value.slide-right{animation:churchSlideRight .2s ease}@keyframes churchSlideLeft{from{transform:translateX(8px);opacity:.45}to{transform:none;opacity:1}}@keyframes churchSlideRight{from{transform:translateX(-8px);opacity:.45}to{transform:none;opacity:1}}.pro-privacy-btn{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:var(--media-radius);background:var(--ps-tint);color:var(--ps-primary-strong);font-size:23px;display:grid;place-items:center}
+.pro-balance-mode-row{position:relative;z-index:2;display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;margin-top:4px}
+.pro-balance-meta{font-size:14px;line-height:1.65;color:color-mix(in srgb,var(--ps-text) 76%,transparent);overflow-wrap:anywhere}
+.pro-balance-meta strong{font-size:15px;color:var(--ps-text)}
+.pastor-mode-switch{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:4px 11px;border-radius:10px;border:0;font:inherit;font-size:12px;font-weight:750;line-height:1.5;cursor:pointer;background:var(--ps-tint);color:var(--ps-text)}
+.pastor-mode-switch:is(:hover,.active){box-shadow:inset 0 0 0 1px var(--ps-primary-strong)}
 .pro-summary{position:relative;z-index:1;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0!important;margin-top:24px!important;border-top:0!important}.pro-summary-card{display:flex;align-items:center;justify-content:center;gap:7px;background:transparent!important;border:0!important;border-radius:0!important;padding:0 8px!important;box-shadow:none!important;color:#3e4a50!important}.pro-summary-card:not(:last-child){border-right:1px solid #cdd8dd!important}.pro-summary-card::before{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"remixicon"!important;font-size:15px}.pro-summary-card:nth-child(1)::before{content:"\f15c";background:#16b788}.pro-summary-card:nth-child(2)::before{content:"\ea6c";background:#f2646f}.pro-summary-card:nth-child(3)::before{content:"\ee25";border-radius:var(--avatar-radius);background:#15aac2}.pro-summary-card small{font-size:11px;color:#6e7a80!important}.pro-summary-card strong{display:block;font-size:18px;color:#27343a!important;line-height:1}
 .pro-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px 14px!important}.pro-action,.panel,.card,.stat,.manage-section,.member-card,.pro-account,.pro-profile,.pro-account-row,.entry-sidebar{background:#fff!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:none!important;color:var(--ps-text)!important}
 .pro-action{border-radius:var(--media-radius)!important;min-height:118px!important;padding:18px 22px!important;text-align:left!important}.pro-action i{width:42px!important;height:42px!important;border-radius:var(--media-radius)!important;display:grid!important;place-items:center!important;background:#eaf8fa!important;color:#09a6bf!important;font-size:26px!important;margin-bottom:10px!important}.pro-action:nth-child(2) i{background:#edf3ff!important;color:#447de7!important}.pro-action:nth-child(3) i{background:#fff5df!important;color:#d9a33c!important}.pro-action:nth-child(4) i{background:#eaf5fb!important;color:#83b8d0!important}.pro-action b{color:#3d4448!important;font-size:17px!important}.pro-action span{display:none!important}.pro-action:active{transform:translateY(1px)!important}
@@ -758,16 +758,37 @@ html[lang="km"] .login-role-option{gap:4px;padding:7px 4px;font-size:12px}
 #pageMembers .member-section-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:var(--gap)!important;margin-bottom:var(--gap)!important}
 #pageMembers .member-section-head h3{margin:0!important}
 .data-skeleton{display:grid!important;gap:var(--gap)!important}.skeleton-line,.skeleton-card{position:relative;overflow:hidden;background:#eaf2f4!important;border-radius:var(--media-radius)!important}.skeleton-line{height:54px}.skeleton-card{height:96px}.skeleton-line::after,.skeleton-card::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);transform:translateX(-100%);animation:skeletonShine 1.15s infinite}@keyframes skeletonShine{to{transform:translateX(100%)}}
-.home-loading .pro-balance-title,.home-loading .pro-balance-value,.home-loading .pro-balance-chip,.home-loading .pro-balance-meta,.home-loading .pro-summary-card small,.home-loading .pro-summary-card strong,.home-loading .pro-action b{color:transparent!important}.home-loading .pro-balance-title,.home-loading .pro-balance-value,.home-loading .pro-balance-chip,.home-loading .pro-balance-meta,.home-loading .pro-summary-card small,.home-loading .pro-summary-card strong,.home-loading .pro-action i,.home-loading .pro-action b{position:relative;overflow:hidden;background:#eaf2f4!important;border-radius:var(--avatar-radius)!important}.home-loading .pro-balance-title{width:120px;height:18px}.home-loading .pro-balance-value{width:230px;height:42px}.home-loading .pro-balance-chip{width:96px;height:28px}.home-loading .pro-balance-meta{display:inline-block;width:76px;height:24px;vertical-align:middle}.home-loading .pro-summary-card small{display:block;width:54px;height:14px}.home-loading .pro-summary-card strong{width:24px;height:26px}.home-loading .pro-action b{display:block;width:86px;height:24px}.home-loading .pro-balance-title::after,.home-loading .pro-balance-value::after,.home-loading .pro-balance-chip::after,.home-loading .pro-balance-meta::after,.home-loading .pro-summary-card small::after,.home-loading .pro-summary-card strong::after,.home-loading .pro-action i::after,.home-loading .pro-action b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);transform:translateX(-100%);animation:skeletonShine 1.15s infinite}
-#pageManager .layout{display:flex!important;flex-direction:column!important;gap:var(--gap)!important;padding:var(--gap)!important;background:rgba(0,54,70,.2)!important;border:1px solid rgba(255,255,255,.48)!important;border-radius:var(--card-radius)!important;overflow:visible!important}
-#pageManager .entry-sidebar{position:relative!important;width:100%!important;min-width:0!important;margin:0!important;padding:var(--gap)!important;border-radius:var(--media-radius)!important;overflow:visible!important;box-sizing:border-box!important}
-#pageManager .manager-list-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:var(--gap)!important;margin-bottom:var(--gap)!important}
-#pageManager .manager-list-actions .btn{min-height:48px!important;border-radius:var(--media-radius)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
-#pageManager .entry-sidebar .search{margin-bottom:var(--gap)!important;border-radius:var(--media-radius)!important;overflow:hidden!important}
-#pageManager .manager-search-popover{position:absolute!important;left:var(--gap)!important;right:var(--gap)!important;top:calc(var(--gap) + 58px)!important;z-index:6!important;box-shadow:0 16px 34px rgba(0,24,34,.22)!important}
-#pageManager .entry-sidebar .search .input-dark{border-radius:var(--media-radius)!important}
-#pageManager #areaList{display:grid!important;width:100%!important;max-height:none!important;gap:var(--gap)!important;border-radius:var(--media-radius)!important;overflow:visible!important;box-sizing:border-box!important}
-#pageManager #areaList .area-card{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.home-loading .pro-balance-value,.home-loading .pro-balance-chip,.home-loading .pro-balance-meta,.home-loading .pro-summary-card small,.home-loading .pro-summary-card strong,.home-loading .pro-action b{color:transparent!important}.home-loading .pro-balance-value,.home-loading .pro-balance-chip,.home-loading .pro-balance-meta,.home-loading .pro-summary-card small,.home-loading .pro-summary-card strong,.home-loading .pro-action i,.home-loading .pro-action b{position:relative;overflow:hidden;background:#eaf2f4!important;border-radius:var(--avatar-radius)!important}.home-loading .pro-balance-value{width:230px;height:42px}.home-loading .pro-balance-chip{width:96px;height:28px}.home-loading .pro-balance-meta strong{color:transparent}.home-loading .pro-balance-meta{display:inline-block;width:135px;height:24px;vertical-align:middle}.home-loading .pro-summary-card small{display:block;width:54px;height:14px}.home-loading .pro-summary-card strong{width:24px;height:26px}.home-loading .pro-action b{display:block;width:86px;height:24px}.home-loading .pro-balance-value::after,.home-loading .pro-balance-chip::after,.home-loading .pro-balance-meta::after,.home-loading .pro-summary-card small::after,.home-loading .pro-summary-card strong::after,.home-loading .pro-action i::after,.home-loading .pro-action b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);transform:translateX(-100%);animation:skeletonShine 1.15s infinite}
+#pageManager .layout,#pageManager .entry-sidebar{width:100%;min-width:0;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+#pageManager .manager-list-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+#pageManager .manager-list-actions .btn{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:700;line-height:1.5;min-height:42px;border-radius:13px;padding:8px 4px}
+#pageManager .manager-list-actions i{font-size:18px;line-height:1}
+#pageManager #toggleAreaSearchBtn{background:var(--ps-surface)!important;color:var(--ps-text)!important}
+#pageManager #toggleAreaSearchBtn[aria-expanded=true]{background:var(--ps-tint)!important;border-color:var(--ps-primary)!important}
+#pageManager #openNewAreaBtn{background:color-mix(in srgb,var(--ps-primary-strong) 80%,black)!important;border-color:transparent!important}
+html[data-theme-mode=dark] #pageManager #openNewAreaBtn{background:var(--ps-primary-strong)!important;color:#10212a!important}
+html[data-theme-mode=dark][data-pi-icons=pro] #openNewAreaBtn i::before{filter:brightness(0) saturate(0)!important}
+#pageManager .search{margin-bottom:12px}
+#pageManager .search i{color:var(--ps-primary-strong);pointer-events:none}
+#pageManager #areaSearch{min-height:42px;padding-block:9px;border-radius:12px!important}
+#pageManager #areaList{display:grid;grid-template-columns:minmax(0,1fr);max-height:none;overflow:visible;gap:10px}
+#pageManager #areaList>.card-meta{text-align:center;color:white!important;padding:14px}
+#pageManager #areaList .area-card{position:relative;min-width:0;align-items:flex-start!important;gap:12px!important;padding:14px;background:var(--ps-surface)!important;border:1px solid var(--ps-line)!important;border-radius:17px!important}
+#pageManager #areaList .area-card:is(:hover,:focus-visible){border-color:var(--ps-primary)!important;background:var(--ps-surface-soft)!important}
+#pageManager .area-card-avatar{flex:0 0 48px;width:48px;height:48px;min-height:0;align-self:flex-start;border:none;border-radius:50%!important;font-size:20px;margin-top:1px}
+#pageManager .area-card-copy{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;line-height:1.5;overflow-wrap:anywhere}
+#pageManager .area-title-row{display:flex;align-items:flex-start;gap:4px 8px;flex-wrap:wrap}
+#pageManager .card-title{flex:1 1 95px;min-width:0;font-size:16px;line-height:1.55;margin:0;font-weight:800}
+#pageManager .area-role{font-size:11px;font-weight:750;border-radius:8px;background:var(--ps-tint);color:color-mix(in srgb,var(--ps-primary-strong) 68%,var(--ps-text));padding:3px 8px;max-width:100%}
+#pageManager .area-details{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:color-mix(in srgb,var(--ps-text) 80%,transparent)}
+#pageManager .area-count{font-weight:700;display:flex;gap:5px;align-items:center}
+#pageManager .area-count i{font-size:15px;line-height:1}
+#pageManager .area-owner{margin-top:3px;font-size:13px;font-weight:650}
+#pageManager .area-email{font-size:12px;color:color-mix(in srgb,var(--ps-text) 75%,transparent)}
+@media(max-width:355px){
+ #pageManager #areaList .area-card{padding:12px;gap:9px!important}
+ #pageManager .area-card-avatar{flex-basis:39px;width:39px;height:39px}
+}
 #pageManager .panel{border-radius:var(--media-radius)!important;overflow:visible!important}
 #pageManager .panel.manager-workspace-panel{position:fixed!important;left:50%!important;top:188px!important;transform:translateX(-50%)!important;z-index:45!important;width:min(calc(100% - 28px),390px)!important;max-height:calc(100vh - 274px)!important;overflow:auto!important;background:#fff!important;border-radius:var(--card-radius)!important;box-shadow:0 18px 48px rgba(0,24,34,.28)!important}
 #pageManager .workspace{padding:0!important}
@@ -884,9 +905,8 @@ html[lang="km"] .login-role-option{gap:4px;padding:7px 4px;font-size:12px}
 #printNameWidthControl{width:48px;height:34px;border-radius:var(--media-radius);border:1px solid var(--ps-line);background:#0b1c2b;color:#fff;text-align:center;font-size:12px;outline:none}
 .login-wrap{min-height:100dvh!important;background:linear-gradient(180deg,var(--ps-bg),var(--ps-bg2))!important;padding:22px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:var(--gap)!important;overflow:auto!important}.login-card,.login-auth-card{width:min(100%,390px)!important;background:#fff!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:none!important;color:var(--ps-text)!important}.login-card{border-radius:var(--card-radius)!important;padding:30px 26px!important}.login-auth-card{padding:6px!important;border-radius:var(--media-radius)!important}.login-card .brand{color:var(--ps-text)!important;margin-bottom:0!important}.login-copy{color:var(--ps-muted)!important;margin-top:16px!important}.login-info-toggle{margin:16px auto 0!important;border:1px solid var(--ps-line)!important;background:#eaf8fa!important;color:#008aa2!important;border-radius:var(--media-radius)!important;min-height:34px!important;padding:7px 12px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;font-weight:900!important;cursor:pointer}.login-info-toggle:hover{background:#ef4057!important;border-color:#ef4057!important;color:#fff!important}.login-role-card{width:min(100%,390px)!important;background:#fff!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:var(--media-radius)!important;padding:10px!important;color:var(--ps-text)!important}.login-role-label{font-size:12px;font-weight:900;color:#667780;margin:0 0 8px 4px}.login-role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.login-role-option{position:relative;min-height:44px;border:1px solid var(--ps-line);background:#f7fbfc;color:var(--ps-text);border-radius:var(--media-radius);display:flex;align-items:center;justify-content:center;gap:7px;padding:8px;cursor:pointer;font-weight:900}.login-role-option input{position:absolute;opacity:0;pointer-events:none}.login-role-check{width:20px;height:20px;border-radius:50%;border:2px solid #cbd8de;background:#fff;display:grid;place-items:center;flex:0 0 auto}.login-role-check::after{content:"";width:9px;height:9px;border-radius:50%;background:#10acc2;opacity:0}.login-role-option:has(input:checked){background:#eaf8fa;border-color:#10acc2;color:#008aa2}.login-role-option:has(input:checked) .login-role-check{border-color:#10acc2}.login-role-option:has(input:checked) .login-role-check::after{opacity:1}.google-btn{width:100%!important;min-height:48px!important;padding:10px 14px!important;background:#f7fbfc!important;color:var(--ps-text)!important;border:0!important;border-radius:calc(var(--media-radius) - 6px)!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;font-size:16px!important;font-weight:800!important}.google-g{width:22px!important;height:22px!important;flex:0 0 auto!important}.login-status-out,.login-note{width:min(100%,390px)!important;color:rgba(255,255,255,.72)!important;margin:0!important}.login-status-out{min-height:20px}.login-note{font-size:15px;text-align:center!important}
 html[data-theme] .btn.primary,html[data-theme] .btn.save,html[data-theme] #pageForm .toolbar #newEntryBtn,html[data-theme] #pageForm .toolbar #saveEntryBtn{background:var(--ps-primary-fill,var(--ps-primary))!important;border-color:var(--ps-primary)!important;color:#fff!important}
-html[data-theme] .pro-balance-chip,html[data-theme] .avatar-edit-btn,html[data-theme] #ownMembersBox .member-photo-avatar{background:var(--ps-primary)!important}
-html[data-theme] .pastor-mode-switch:hover,html[data-theme] .pastor-mode-switch.active{background:var(--ps-primary-strong)!important}
-html[data-theme] .ps-circle-btn.active,html[data-theme] .ps-language-btn.active,html[data-theme] .bottom-tab.active,html[data-theme] .bottom-tab.create-tab.active,html[data-theme] .login-info-toggle,html[data-theme] .form-list-action,html[data-theme] .account-app-edit{color:var(--ps-primary-strong)!important}
+html[data-theme] .avatar-edit-btn,html[data-theme] #ownMembersBox .member-photo-avatar{background:var(--ps-primary)!important}
+html[data-theme] .ps-circle-btn.active,html[data-theme] .bottom-tab.active,html[data-theme] .bottom-tab.create-tab.active,html[data-theme] .login-info-toggle,html[data-theme] .form-list-action,html[data-theme] .account-app-edit{color:var(--ps-primary-strong)!important}
 html[data-theme] .bottom-tab.active{background:var(--ps-active)!important}html[data-theme] .bottom-tab.active i{color:var(--ps-primary)!important}
 html[data-theme] .bottom-tab.create-tab i,html[data-theme] .editor-new-member-btn,html[data-theme] .editor-forms-year-btn,html[data-theme] #ownMembersBox .member-photo-upload{background:var(--ps-accent)!important;border-color:var(--ps-accent)!important}
 html[data-theme] .bottom-tab.create-tab i{background:transparent!important;color:var(--ps-accent)!important}
@@ -894,13 +914,13 @@ html[data-theme] .home-area-carousel{background:var(--ps-carousel)!important}
 html[data-theme] .pro-action i,html[data-theme] .area-card-avatar,html[data-theme] .form-list-avatar,html[data-theme] .form-list-action,html[data-theme] .pro-avatar,html[data-theme] #ownMembersBox .member-edit-one,html[data-theme] .member-done-one{background:var(--ps-tint)!important;color:var(--ps-primary-strong)!important}
 html[data-theme] .account-app-row:hover,html[data-theme] .account-app-row.active,html[data-theme] .card-list:hover,html[data-theme] .card-list.active,html[data-theme] .entry-preview:hover,html[data-theme] .entry-preview.active{background:var(--ps-tint)!important;border-color:color-mix(in srgb,var(--ps-primary) 36%,transparent)!important}
 html[data-theme] .login-role-check::after{background:var(--ps-primary)!important}html[data-theme] .login-role-option:has(input:checked){background:var(--ps-tint)!important;border-color:var(--ps-primary)!important;color:var(--ps-primary-strong)!important}html[data-theme] .login-role-option:has(input:checked) .login-role-check{border-color:var(--ps-primary)!important}
-html[data-theme] #pageForm .layout,html[data-theme] #pageManager .layout,html[data-theme] #pageManageChurch .layout{background:color-mix(in srgb,var(--ps-bg2) 56%,transparent)!important}
+html[data-theme] #pageForm .layout,html[data-theme] #pageManageChurch .layout{background:color-mix(in srgb,var(--ps-bg2) 56%,transparent)!important}
 html[data-theme] body.paper-fullscreen #pageForm,html[data-theme] body.paper-fullscreen #pageForm .layout,html[data-theme] body.paper-fullscreen #pageForm .panel,html[data-theme] body.paper-fullscreen #pageForm .workspace,html[data-theme] .form-list-preview-overlay{background:var(--ps-bg2)!important}
 html[data-theme-mode="dark"] .pro-balance-card,html[data-theme-mode="dark"] .pro-action,html[data-theme-mode="dark"] .panel,html[data-theme-mode="dark"] .card,html[data-theme-mode="dark"] .stat,html[data-theme-mode="dark"] .manage-section,html[data-theme-mode="dark"] .member-card,html[data-theme-mode="dark"] .pro-account,html[data-theme-mode="dark"] .pro-account-row,html[data-theme-mode="dark"] .entry-sidebar,html[data-theme-mode="dark"] .form-year,html[data-theme-mode="dark"] .form-year-toggle,html[data-theme-mode="dark"] .form-list-row,html[data-theme-mode="dark"] .home-area-card,html[data-theme-mode="dark"] .manager-card,html[data-theme-mode="dark"] .gm-card,html[data-theme-mode="dark"] .pastor-week,html[data-theme-mode="dark"] .pastor-card,html[data-theme-mode="dark"] .pastor-preview,html[data-theme-mode="dark"] .card-list,html[data-theme-mode="dark"] .entry-preview,html[data-theme-mode="dark"] .bottom-nav,html[data-theme-mode="dark"] .toolbar,html[data-theme-mode="dark"] .notification-popover,html[data-theme-mode="dark"] .editor-forms-dialog,html[data-theme-mode="dark"] .form-list-preview-toolbar,html[data-theme-mode="dark"] .account-modal-dialog,html[data-theme-mode="dark"] .account-modal-dialog .settings-head,html[data-theme-mode="dark"] .login-card,html[data-theme-mode="dark"] .login-auth-card,html[data-theme-mode="dark"] .login-role-card,html[data-theme-mode="dark"] #pageMembers .panel.member-workspace-panel,html[data-theme-mode="dark"] #pageManager .panel.manager-workspace-panel,html[data-theme-mode="dark"] #pageManageChurch .panel.church-workspace-panel{background:var(--ps-surface)!important;color:var(--ps-text)!important;border-color:var(--ps-line)!important}
 html[data-theme-mode="dark"] .form-month,html[data-theme-mode="dark"] .form-list-empty,html[data-theme-mode="dark"] .shell,html[data-theme-mode="dark"] #formBox.shell,html[data-theme-mode="dark"] .form-list-preview-paper,html[data-theme-mode="dark"] #ownMembersBox .member-row,html[data-theme-mode="dark"] #membersBox .member-row,html[data-theme-mode="dark"] .area-members-toggle,html[data-theme-mode="dark"] .pro-recovery-panel,html[data-theme-mode="dark"] .recovery-item,html[data-theme-mode="dark"] .storage-list-item,html[data-theme-mode="dark"] .appearance-theme-option,html[data-theme-mode="dark"] .input-dark,html[data-theme-mode="dark"] .input-light,html[data-theme-mode="dark"] .login-role-option,html[data-theme-mode="dark"] .google-btn,html[data-theme-mode="dark"] .notification-item{background:var(--ps-surface-soft)!important;color:var(--ps-text)!important;border-color:var(--ps-line)!important}
 html[data-theme-mode="dark"] .input-light:disabled,html[data-theme-mode="dark"] .member-row input:disabled,html[data-theme-mode="dark"] .member-row select:disabled{background:var(--ps-control)!important;color:var(--ps-muted)!important}html[data-theme-mode="dark"] select.input-light option,html[data-theme-mode="dark"] select.input-dark option{background:var(--ps-surface)!important;color:var(--ps-text)!important}
 html[data-theme-mode="dark"] .btn,html[data-theme-mode="dark"] .glass-icon-btn,html[data-theme-mode="dark"] .clear-activity-btn{background:var(--ps-control)!important;color:var(--ps-control-text)!important;border-color:var(--ps-line)!important}html[data-theme-mode="dark"] .btn:hover,html[data-theme-mode="dark"] .glass-icon-btn:hover{background:color-mix(in srgb,var(--ps-primary) 28%,var(--ps-control))!important}
-html[data-theme-mode="dark"] .pro-balance-value,html[data-theme-mode="dark"] .pro-balance-title,html[data-theme-mode="dark"] .pro-action b,html[data-theme-mode="dark"] .pro-summary-card,html[data-theme-mode="dark"] .pro-summary-card strong,html[data-theme-mode="dark"] .pro-summary-card small,html[data-theme-mode="dark"] .pro-profile-name,html[data-theme-mode="dark"] .form-month-title,html[data-theme-mode="dark"] .form-week-title,html[data-theme-mode="dark"] .form-list-row-title,html[data-theme-mode="dark"] .recovery-item-title,html[data-theme-mode="dark"] .storage-list-name,html[data-theme-mode="dark"] .appearance-theme-option{color:var(--ps-text)!important}
+html[data-theme-mode="dark"] .pro-balance-value,html[data-theme-mode="dark"] .pro-action b,html[data-theme-mode="dark"] .pro-summary-card,html[data-theme-mode="dark"] .pro-summary-card strong,html[data-theme-mode="dark"] .pro-summary-card small,html[data-theme-mode="dark"] .pro-profile-name,html[data-theme-mode="dark"] .form-month-title,html[data-theme-mode="dark"] .form-week-title,html[data-theme-mode="dark"] .form-list-row-title,html[data-theme-mode="dark"] .recovery-item-title,html[data-theme-mode="dark"] .storage-list-name,html[data-theme-mode="dark"] .appearance-theme-option{color:var(--ps-text)!important}
 html[data-theme-mode="dark"] .pro-balance-meta,html[data-theme-mode="dark"] .pro-profile-email,html[data-theme-mode="dark"] .profile-upload-status,html[data-theme-mode="dark"] .pro-account-row span,html[data-theme-mode="dark"] .form-list-row-meta,html[data-theme-mode="dark"] .form-week-title,html[data-theme-mode="dark"] .member-compact-date,html[data-theme-mode="dark"] .storage-list-cloud,html[data-theme-mode="dark"] .storage-setup-note,html[data-theme-mode="dark"] .app-details-copy,html[data-theme-mode="dark"] .app-details-credit,html[data-theme-mode="dark"] .appearance-intro,html[data-theme-mode="dark"] .recovery-item-meta{color:var(--ps-muted)!important}
 html[data-theme-mode="dark"] .account-app-row:hover,html[data-theme-mode="dark"] .account-app-row.active,html[data-theme-mode="dark"] .account-storage-row:hover,html[data-theme-mode="dark"] .account-storage-row.active,html[data-theme-mode="dark"] .account-recovery-row:hover,html[data-theme-mode="dark"] .account-recovery-row.active,html[data-theme-mode="dark"] .account-settings-row:hover,html[data-theme-mode="dark"] .account-settings-row.active{background:var(--ps-tint)!important;border-color:var(--ps-primary)!important}
 html[data-theme-mode="dark"] .form-list-search .input-dark,html[data-theme-mode="dark"] .home-area-card,html[data-theme-mode="dark"] #pageMembers #memberAreaList .panel-body.entry-sidebar.member-area-card{background:var(--ps-surface)!important;color:var(--ps-text)!important;border-color:var(--ps-line)!important}
@@ -1046,6 +1066,12 @@ i[data-art="language"][data-art]{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns
 
 /* Optional presentation layer. Leave report content and print styling independent. */
 @media screen{
+:is(#app,#loginScreen,#accountSettingsOverlay) :is(button,summary,.nav-tab,.bottom-nav,.pi-stat small,.pro-summary-card small,.home-area-carousel-title,.pro-home-section-title,.form-list-title,.panel-head h3,.settings-head h3):not([contenteditable]){
+ -webkit-user-select:none;user-select:none;caret-color:transparent
+}
+:is(#app,#loginScreen,#accountSettingsOverlay) :is(input,textarea,[contenteditable]:not([contenteditable=false])){-webkit-user-select:text;user-select:text;caret-color:auto}
+#app :is(.ps-topbar button,.bottom-tab,.pro-action,.pro-privacy-btn,.pastor-mode-switch,.area-card,.manager-list-actions button,#areaSearch):focus-visible{outline:3px solid var(--ps-accent);outline-offset:2px}
+#app :is(.bottom-tab,.pro-action,.pro-privacy-btn,.pastor-mode-switch,#areaSearch):focus-visible{outline:2px solid var(--ps-primary-strong);outline-offset:-3px}
 :is(html[data-pi-icons="pro"] i[class*="ri-"]:not([data-pi-ink="classic"]),i[data-pi-ink="pro"])::before,
 html[data-pi-icons="pro"] :is(.pill-remove,.pro-summary-card)::before{
  content:""!important;display:inline-block!important;background:var(--pi-art) center/contain no-repeat!important;
@@ -1055,11 +1081,12 @@ html[data-pi-icons="pro"] .pill-remove{font-size:0!important}
 html[data-pi-icons="pro"] .pill-remove::before{width:13px;height:13px}
 html[data-pi-icons="pro"] .pro-summary-card::before{font-size:21px}
 html[data-pi-icons="pro"] .pro-summary-card{min-width:0!important;padding:0 3px!important;gap:5px}
-html[data-pi-icons="pro"] :is(.btn.primary,.avatar-edit-btn,.btn.danger,.btn.red) i::before{filter:brightness(0) invert(1)}
-html[data-pi-icons="pro"] i.ri-delete-bin-line::before{filter:hue-rotate(172deg) saturate(1.65)}
-html[data-theme-mode=dark][data-pi-icons=pro] :is(.page,.account-modal-overlay) i[data-pi-ink]:not([data-pi-ink=classic])::before,
-html[data-theme-mode=dark][data-pi-icons=pro] :is(.page,.account-modal-overlay) i:not([data-pi-ink])::before,
-html[data-theme-mode=dark] :is(#piTabs,#piPanel,#piBottom,.pi-stats) i[data-pi-ink=pro]::before{filter:brightness(1.65)}
+html[data-pi-icon-color=teal][data-theme-mode=dark] :is(i[data-pi-ink=pro],.pro-summary-card)::before,
+html[data-pi-icon-color=teal][data-theme-mode=dark][data-pi-icons=pro] i:not([data-pi-ink=classic]):not(.ri-delete-bin-line,.ri-close-circle-line,[data-art=warn])::before{filter:brightness(1.55)}
+html[data-pi-icons=pro] :is(.btn.primary,.avatar-edit-btn,.btn.red) i::before{filter:brightness(0) invert(1)!important}
+html[data-theme] .btn.danger:has(i){background:color-mix(in srgb,var(--ps-danger) 12%,var(--ps-surface))!important;border-color:color-mix(in srgb,var(--ps-danger) 35%,transparent)!important;color:#b2233c!important}
+html[data-theme-mode=dark] .btn.danger:has(i){color:#ff9ca9!important}
+html[data-theme-mode=dark] .pro-pill{background:var(--ps-surface);color:var(--ps-text)}
 #app .pi-off,#app .ps-topbar.pi-no-badge #notificationCount,#app .ps-topbar.pi-no-badge #psActivityBtn::after,#app .ps-topbar.pi-no-photo #psProfileAvatar,
 #app .ps-topbar.pi-branded .ps-profile-copy,#app .ps-topbar[data-pi-style=pro] .ps-profile-copy,
 #app .pi-custom>.pro-summary-card,#app .pi-custom>.pro-action,#app .pi-custom>.bottom-tab,#app .pro-summary.hidden,
@@ -1071,18 +1098,18 @@ html[data-theme-mode=dark] :is(#piTabs,#piPanel,#piBottom,.pi-stats) i[data-pi-i
 #app .ps-top-actions #psLanguageSwitch{order:6}
 #piBrand{display:flex;min-width:0;align-items:center;gap:6px;font-weight:800;color:white;font-size:15px}
 #piBrandName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#piLogo{font-size:19px;border-radius:10px;background:white;color:#008092;display:grid;place-items:center;padding:5px}
+#piLogo{font-size:19px;border-radius:10px;background:var(--ps-surface);color:var(--ps-primary-strong);display:grid;place-items:center;padding:5px}
+#app.app:has(>.ps-topbar[data-pi-style=pro]:not(.pi-off)){padding-top:0!important}
 #app .ps-topbar[data-pi-style=pro]{padding-block:10px;border-radius:0 0 20px 20px}
 #app .ps-topbar[data-pi-style=pro] .ps-topbar-inner,#app .ps-topbar:has(#psProfileChip.pi-off) .ps-topbar-inner{display:flex;align-items:center;min-height:36px;gap:8px}
-#app .ps-topbar[data-pi-style=pro] .ps-profile-chip{position:static;gap:8px;width:auto;min-width:0;height:auto;flex:1;padding:0}
+#app .ps-topbar[data-pi-style=pro] .ps-profile-chip{position:relative;inset:auto;gap:8px;width:auto;min-width:0;height:auto;flex:1;padding:0}
 #app .ps-topbar[data-pi-style=pro] .ps-profile-avatar{width:35px;height:35px;flex:0 0 35px;font-size:16px;border-width:2px}
 #app .ps-topbar[data-pi-style=pro] .ps-profile-avatar::after{width:9px;height:9px;border:2px solid white;top:0;right:-3px}
-#app .ps-topbar[data-pi-style=pro] .ps-top-actions{position:static;gap:6px;margin-left:auto;flex-shrink:0}
-#app .ps-topbar[data-pi-style=pro] .ps-circle-btn{border:0;background:#fff;border-radius:11px;color:#007f94}
+#app .ps-topbar[data-pi-style=pro] .ps-top-actions{position:static;inset:auto;gap:6px;margin-left:auto;flex-shrink:0}
+#app .ps-topbar[data-pi-style=pro] .ps-circle-btn{border:0;background:var(--ps-surface);border-radius:11px;color:var(--ps-primary-strong)}
 #app .ps-topbar[data-pi-style=pro] .ps-circle-btn i{font-size:21px}
-#app .ps-topbar[data-pi-style=pro] .ps-circle-btn:is(.pi-current,.active){background:#d4f7f9}
-#app .ps-topbar[data-pi-style=pro] .ps-circle-btn.pi-current::before,#app .bottom-nav[data-pi-style=pro] .pi-current::before{position:absolute;content:"";height:3px;width:16px;border-radius:5px;left:calc(50% - 8px);bottom:1px;background:#008698}
-#app .ps-topbar[data-pi-style=pro] .ps-language-switch{border-radius:11px;width:59px}
+#app .ps-topbar[data-pi-style=pro] .ps-circle-btn:is(.pi-current,.active){background:var(--ps-tint)}
+#app .ps-topbar[data-pi-style=pro] .ps-circle-btn.pi-current::before,#app .bottom-nav[data-pi-style=pro] .pi-current::before{position:absolute;content:"";height:3px;width:16px;border-radius:5px;left:calc(50% - 8px);bottom:1px;background:var(--ps-primary-strong)}
 #app .ps-topbar.pi-branded.profile-compact[data-pi-style=classic] #piBrandName{display:none}
 #app .ps-topbar.pi-branded.profile-compact[data-pi-style=classic]:not(.pi-no-photo) #piBrand{display:none}
 #app .ps-topbar.pi-branded.profile-compact[data-pi-style=classic].pi-no-photo #piBrandName{display:block;max-width:42px}
@@ -1111,9 +1138,9 @@ html[data-theme-mode=dark] :is(#piTabs,#piPanel,#piBottom,.pi-stats) i[data-pi-i
 #piQuick button{display:flex;gap:10px;align-items:center;padding:10px;border:none;color:inherit;width:100%;font-weight:700;background:none}
 #piQuick i{font-size:20px}
 html[data-pi-layout=pro] #app{--card-radius:21px;--media-radius:15px}
-html[data-pi-layout=pro] #app .pro-balance-card{padding:17px;margin:2px 0 12px;box-shadow:none}
+html[data-pi-layout=pro] #app .pro-balance-card{padding:13px 16px 14px;margin:2px 0 12px;box-shadow:none}
 html[data-pi-layout=pro] #app .pro-balance-value{font-size:21px!important;line-height:1.4}
-html[data-pi-layout=pro] #app .pro-summary{margin-top:16px!important}
+html[data-pi-layout=pro] #app .pro-summary{margin-top:12px!important}
 html[data-pi-layout=pro] #app .pro-grid{gap:10px!important}
 html[data-pi-layout=pro] #app .pro-action{min-height:88px!important;padding:13px 16px!important;border-radius:18px!important;display:flex!important;flex-direction:column;align-items:start;justify-content:center;gap:7px;min-width:0}
 html[data-pi-layout=pro] #app .pro-action b{font-size:15px!important;line-height:1.4;color:var(--ps-text)!important;overflow-wrap:anywhere}
@@ -1167,10 +1194,10 @@ html[data-pi-layout=pro] #app .pro-account-list{overflow:hidden}
 .pi-mock-top>div{flex:1}
 .pi-mock-top b{font-size:13px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;min-width:0}
 .pi-mock-top i{line-height:1}
-.pi-mock-top span,.pi-mock-top>i,.pi-mock-top small{display:grid;place-items:center;flex-shrink:0;position:relative;border-radius:9px;width:29px;height:30px;color:white;background:#ffffff1c;border:1px solid #ffffff55}
-.pi-mock-top[data-mode=pro] span,.pi-mock-top[data-mode=pro]>i,.pi-mock-top .pi-photo{background:#fff}
+.pi-mock-top span,.pi-mock-top>i,.pi-mock-top .pi-language{display:grid;place-items:center;flex-shrink:0;position:relative;border-radius:9px;width:29px;height:30px;color:white;background:#ffffff1c;border:1px solid #ffffff55}
+.pi-mock-top[data-mode=pro] span,.pi-mock-top[data-mode=pro]>i,.pi-mock-top .pi-photo{background:var(--ps-surface)}
 .pi-mock-top .pi-photo{border-radius:50%}
-.pi-mock-top small{width:38px;font-size:9px}
+#piPanel .pi-mock-top .pi-language{width:30px;height:30px;background:var(--ps-surface);color:var(--ps-text);font-size:10px;font-weight:850;border-radius:9px}
 .pi-mock-top sup{position:absolute;right:-3px;top:-6px;background:#ef4d65;border-radius:50%;font-size:9px;border:1px solid #fff;width:15px;height:15px;line-height:13px}
 .pi-mock-bottom{border-radius:15px;background:var(--ps-surface);padding:4px;color:var(--ps-muted)}
 .pi-mock-bottom span{display:grid;place-items:center;flex:1;min-width:0;min-height:38px;padding:5px 0;gap:4px;border-radius:12px}
@@ -1229,7 +1256,7 @@ html[data-pi-layout=pro] #app .pro-account-list{overflow:hidden}
 .pi-stats[data-card=compact] strong{font-size:16px;grid-row:1}
 .pi-stats[data-card=compact] small{grid-row:2}
 .pi-stats[data-card=ocean]{background:linear-gradient(115deg,#00667c,#00929d);color:white;border-radius:16px}
-.pi-stats[data-card=ocean] .pi-glyph,.pi-stats[data-card=flags] .pi-glyph,.pi-stats[data-card=color] .pi-glyph{background:#fff;color:#00677b;border-radius:8px;padding:4px;font-size:16px}
+.pi-stats[data-card=ocean] .pi-glyph,.pi-stats[data-card=flags] .pi-glyph,.pi-stats[data-card=color] .pi-glyph{background:var(--ps-surface);color:var(--ps-primary-strong);border-radius:8px;padding:4px;font-size:16px}
 .pi-stats[data-card=soft] .pi-stat{background:var(--fade)}
 .pi-stats[data-card=outline] .pi-stat{border:1px solid color-mix(in srgb,var(--tone) 55%,transparent);background:var(--ps-surface)}
 .pi-stats[data-card=color] .pi-stat{background:linear-gradient(145deg,var(--tone),color-mix(in srgb,var(--tone) 60%,#001d3c));color:#fff}
@@ -1237,7 +1264,7 @@ html[data-pi-layout=pro] #app .pro-account-list{overflow:hidden}
 .pi-stats[data-card=flags] .pi-glyph{margin:auto;border-radius:0 0 9px 9px;border-bottom:3px solid var(--tone);padding:5px 10px}
 .pi-stats[data-card=glass]{background:linear-gradient(135deg,#136272,#25aaa5 55%,#126782);padding:7px;border-radius:17px;color:white}
 .pi-stats[data-card=glass] .pi-stat{background:#ffffff2c;border:1px solid #fff5;box-shadow:inset 0 1px #ffffff33}
-.pi-stats[data-card=glass] .pi-glyph,.pi-stats[data-card=night] .pi-glyph{filter:brightness(0) invert(1)}
+.pi-stats[data-card=glass] .pi-glyph,.pi-stats[data-card=night] .pi-glyph{background:var(--ps-surface);color:var(--ps-primary-strong);padding:3px;border-radius:8px;font-size:16px}
 .pi-stats:is([data-card=bars],[data-card=segments],[data-card=steps],[data-card=tracks],[data-card=night]) .pi-meter{display:block;grid-column:1/-1;margin-top:4px;border-radius:8px;height:5px;background:linear-gradient(90deg,var(--tone) var(--amount),var(--ps-line) 0)}
 .pi-stats:is([data-card=bars],[data-card=segments],[data-card=steps],[data-card=night]) .pi-stat{grid-template-columns:1fr 1fr}
 .pi-stats:is([data-card=bars],[data-card=segments],[data-card=steps],[data-card=night]) .pi-glyph{justify-self:end}
@@ -1314,13 +1341,10 @@ html[data-pi-layout=pro] #app .pro-account-row>span{flex-shrink:0}
 #accountSettingsOverlay .pi-mock-top b{flex-shrink:0;max-width:116px}
 #piBody #piPanel .pi-slot button:focus-visible{outline-offset:-1px}
 html[data-pi-icons=pro] .ps-profile-avatar i::before{font-size:inherit}
-html[data-theme-mode=dark] #piTabs i[data-pi-ink=pro]::before,html[data-theme-mode=dark] #piPanel .pi-edit i[data-pi-ink=pro]::before,html[data-theme-mode=dark] #piReset i::before{filter:brightness(1.5)}
-#piBody .pi-preview .pi-mock-top i[data-pi-ink=pro]::before{filter:none}
 #piPanel .pi-stats[data-card=classic] .pi-glyph{font-size:18px}
 @media(max-width:385px){
  #app .ps-topbar.profile-compact[data-pi-style=classic] .ps-top-actions{gap:6px}
  #app .ps-topbar.profile-compact[data-pi-style=classic] .ps-circle-btn{width:33px}
- #app .ps-topbar.profile-compact[data-pi-style=classic] .ps-language-switch{width:59px}
 }
 }
 @media screen{
@@ -1343,10 +1367,7 @@ html[data-pi-layout=pro] #pageAccount .pro-profile .avatar-edit-btn i::before{fi
 <body>
 <div id="bootProgress" class="boot-progress" role="progressbar" aria-label="Loading Prayinfo Pro" aria-valuetext="Loading"></div>
 <div id="loginScreen" class="login-wrap hidden">
-  <div id="loginLanguageSwitch" class="ps-language-switch login-language-switch" role="group" aria-label="Language">
-    <button id="loginLangEnBtn" class="ps-language-btn active" type="button" aria-pressed="true">EN</button>
-    <button id="loginLangKhBtn" class="ps-language-btn" type="button" aria-pressed="false">KH</button>
-  </div>
+  <button id="loginLanguageSwitch" class="ps-language-switch login-language-switch" type="button" aria-label="Switch to Khmer">EN</button>
   <div class="login-card glass">
     <div id="loginBrand" class="brand">របាយការណ៍ពួកជំនុំតាមផ្ទះ PRO</div>
     <button id="loginCopyToggle" class="login-info-toggle" type="button" aria-expanded="false"><i class="ri-information-line"></i><span>Show info</span></button>
@@ -1386,10 +1407,7 @@ html[data-pi-layout=pro] #pageAccount .pro-profile .avatar-edit-btn i::before{fi
         <button id="psHomeBtn" class="ps-circle-btn" type="button" title="Home"><i class="ri-home-9-line"></i></button>
         <button id="psActivityBtn" class="ps-circle-btn ps-alert-dot" type="button" title="Activity"><i class="ri-notification-3-line"></i><span id="notificationCount" class="notification-count hidden">0</span></button>
         <button id="psFormsBtn" class="ps-circle-btn" type="button" title="Forms"><i class="ri-bank-card-line"></i></button>
-        <div id="psLanguageSwitch" class="ps-language-switch" role="group" aria-label="Language">
-          <button id="psLangEnBtn" class="ps-language-btn active" type="button" aria-pressed="true">EN</button>
-          <button id="psLangKhBtn" class="ps-language-btn" type="button" aria-pressed="false">KH</button>
-        </div>
+        <button id="psLanguageSwitch" class="ps-language-switch" type="button" aria-label="Switch to Khmer">EN</button>
       </div>
     </div>
     <div id="notificationPopover" class="notification-popover hidden" role="dialog" aria-label="Notifications"></div>
@@ -1413,15 +1431,15 @@ html[data-pi-layout=pro] #pageAccount .pro-profile .avatar-edit-btn i::before{fi
     <div class="pro-home-head"><div class="pro-kicker">Prayinfo Pro</div><h1 id="homeGreeting">Welcome</h1><p id="homeChurch">Prayer reports, members and church management in one place.</p></div>
     <div class="pro-balance-card">
       <div class="pro-balance-top">
-        <div>
-          <div class="pro-balance-title">Current Church</div>
-          <div id="homeChurchSwitcher" class="pro-balance-church-switcher">
-            <div id="homeChurchDisplay" class="pro-balance-value" tabindex="0" aria-live="polite">Prayinfo</div>
-          </div>
+        <div id="homeChurchSwitcher" class="pro-balance-church-switcher">
+          <div id="homeChurchDisplay" class="pro-balance-value" tabindex="0" aria-live="polite">Prayinfo</div>
         </div>
         <button id="proPrivacyBtn" class="pro-privacy-btn" type="button" aria-label="Hide summary"><i class="ri-eye-off-line"></i></button>
       </div>
-      <div class="pro-balance-mode-row"><span class="pro-balance-chip">Prayinfo Pro</span><span id="homeRoleDisplay" class="pro-balance-meta">Church Reports</span><button id="pastorMyAreaBtn" class="pro-balance-chip pastor-mode-switch hidden" type="button" aria-pressed="false"><span>My Area</span></button></div>
+      <div class="pro-balance-mode-row">
+        <span class="pro-balance-meta"><span id="homeRoleLabel">Your role</span> <strong id="homeRoleDisplay"></strong></span>
+        <button id="pastorMyAreaBtn" class="pro-balance-chip pastor-mode-switch hidden" type="button" aria-pressed="false"><span>Switch role</span></button>
+      </div>
       <div class="pro-summary">
         <div class="pro-summary-card"><div><small>Reports</small><strong id="homeEntries">0</strong></div></div>
         <div class="pro-summary-card"><div><small>Areas</small><strong id="homeAreas">0</strong></div></div>
@@ -1534,7 +1552,14 @@ html[data-pi-layout=pro] #pageAccount .pro-profile .avatar-edit-btn i::before{fi
   </section>
   <section id="pageManager" class="page">
     <div class="layout">
-      <div class="panel-body entry-sidebar"><div class="manager-list-actions"><button id="toggleAreaSearchBtn" class="btn" type="button"><i class="ri-search-eye-line"></i> Search</button><button id="openNewAreaBtn" class="btn primary" type="button"><i class="ri-add-line"></i> New Area</button></div><div id="areaSearchBox" class="search manager-search-popover hidden"><i class="ri-search-eye-line"></i><input id="areaSearch" class="input-dark" placeholder="Search..."></div><div id="areaList" class="list"></div></div>
+      <div class="panel-body entry-sidebar">
+        <div class="manager-list-actions">
+          <button id="toggleAreaSearchBtn" class="btn" type="button" aria-expanded="false" aria-controls="areaSearchBox"><i class="ri-search-eye-line" aria-hidden="true"></i> Search</button>
+          <button id="openNewAreaBtn" class="btn primary" type="button"><i class="ri-add-line" aria-hidden="true"></i> New Area</button>
+        </div>
+        <div id="areaSearchBox" class="search hidden"><i class="ri-search-eye-line" aria-hidden="true"></i><input id="areaSearch" type="search" class="input-dark" placeholder="Search..." aria-label="Search"></div>
+        <div id="areaList" class="list"></div>
+      </div>
       <div id="managerWorkspacePanel" class="panel glass manager-workspace-panel hidden"><div class="workspace"><div class="toolbar"><button id="closeManagerWorkspaceBtn" class="glass-icon-btn manager-close-btn" type="button" aria-label="Close workspace"><i class="ri-close-line"></i></button><div class="btn-row manager-actions"><button id="newAreaBtn" class="btn primary">New Area</button><button id="saveAreaBtn" class="btn primary">Save</button><button id="deleteAreaBtn" class="btn danger hidden">Delete</button></div></div><div id="managerBox" class="shell"></div><div id="managerStatus" class="status"></div></div></div>
     </div>
   </section>
@@ -1768,8 +1793,8 @@ let appTheme=document.documentElement.dataset.theme||"ocean";
 let rippleSize=Math.round((Number(document.documentElement.dataset.rippleScale)||1)*100);
 try{appLanguage=localStorage.getItem(LANGUAGE_STORAGE_KEY)==="kh"?"kh":"en"}catch(e){}
 const UI_TEXT={
-  en:{currentChurch:"Current Church",pastor:"Pastor",editor:"Editor",admin:"Admin",groupManager:"Group Manager",viewer:"Viewer",reports:"Reports",areas:"Areas",members:"Members",forms:"Forms",dashboard:"Dashboard",manage:"Manage",home:"Home",member:"Member",createForm:"Create Form",account:"Account",activity:"Activity",church:"Church",groupManagers:"Group Managers",switchChurch:"Switch Church",reportsManagement:"Reports & Management",formList:"Form List",search:"Search...",newArea:"New Area",newChurch:"New Church",new:"New",save:"Save",delete:"Delete",update:"Update",edit:"Edit",exportPdf:"Export PDF",exit:"Exit",submit:"Submit",submitted:"Submitted",allForms:"All Forms",all:"All",role:"Role",app:"App",storage:"Storage",setupStorage:"Set Up Storage",connected:"Storage Ready",recovery:"Recovery",settings:"Settings",appearance:"Appearance",chooseTheme:"Choose a theme for Prayinfo Pro.",rippleTouch:"Ripple touch",rippleTouchCopy:"Adjust the size of touch feedback.",small:"Small",defaultSize:"Default",large:"Large",themeOcean:"Ocean",themeForest:"Forest",themeRose:"Rose",themeMidnight:"Midnight",deletedForms:"Deleted Forms",deletedCount:"{count} deleted",noDeletedForms:"No deleted forms.",deletedForm:"Deleted form",deleted:"Deleted",restoreForm:"Restore form",noDate:"No date",signOut:"Sign out",entries:"Entries",logs:"Logs",recentActivity:"Recent Activity",clearActivity:"Clear Activity",overview:"Overview",selectForm:"Select entry or create new form.",noFormsInYear:"No forms in {year}.",noAreaForms:"No forms for this area yet.",noFormsYet:"No forms yet.",noAreasYet:"No areas yet.",noAreaName:"No area name",groupManagersNote:"Assign church areas for each Group Manager to view.",switchChurchNote:"Choose which church the admin is working inside.",selectPastorCard:"Select a card or copy a week.",showInfo:"Show info",hideInfo:"Hide info",selectRegisteredRole:"Select your registered role",loginGroup:"Group",continueGoogle:"Continue with Google",secureSignIn:"Secure Firebase sign-in",loginInfoCopy:"House Church prayer requests and reports.\nSign in with the Google account registered by your Pastor.",openingGoogle:"Opening Google sign-in...",checkingAdmin:"Checking Admin account...",selectRoleFirst:"Please select your role first.",notRegistered:"You're not registered yet. Please check with your Pastor.",roleMismatch:"Selected role does not match your registered role. Please choose {role}.",unauthorizedDomain:"Add this website domain in Firebase Authentication settings.",googleFailed:"Google sign-in failed. Please try again."},
-  kh:{currentChurch:"ពួកជំនុំ បច្ចុប្បន្ន",pastor:"គ្រូគង្វាល",editor:"អ្នកគង្វាល",admin:"អ្នកគ្រប់គ្រង",groupManager:"រដ្ឋបាល",viewer:"អ្នកមើល",reports:"របាយ",areas:"វាលស្មៅ",members:"សមាជិក",forms:"បញ្ជី",dashboard:"ផ្ទាំងសង្ខេប",manage:"គ្រប់គ្រង",home:"ទំព័រដើម",member:"សមាជិក",createForm:"បង្កើតរបាយ",account:"គណនី",activity:"សកម្មភាព",church:"ពួកជំនុំ",groupManagers:"អ្នកគ្រប់គ្រងក្រុម",switchChurch:"ប្ដូរពួកជំនុំ",reportsManagement:"របាយ និងការគ្រប់គ្រង",formList:"បញ្ជីរបាយ",search:"ស្វែងរក...",newArea:"បង្កើតវាលស្មៅ",newChurch:"បង្កើតពួកជំនុំ",new:"បង្កើតថ្មី",save:"រក្សាទុក",delete:"លុប",update:"ធ្វើបច្ចុប្បន្នភាព",edit:"កែ",exportPdf:"នាំចេញ PDF",exit:"ចាកចេញ",submit:"ដាក់ស្នើ",submitted:"បានដាក់ស្នើ",allForms:"របាយទាំងអស់",all:"ទាំងអស់",role:"តួនាទី",app:"កម្មវិធី",storage:"កន្លែងផ្ទុក",setupStorage:"រៀបចំកន្លែងផ្ទុក",connected:"រួចរាល់",recovery:"ស្ដារឡើងវិញ",settings:"ការកំណត់",appearance:"រូបរាង",chooseTheme:"ជ្រើសរើសរូបរាងសម្រាប់ Prayinfo Pro។",rippleTouch:"ការប៉ះរលក",rippleTouchCopy:"កែទំហំប្រតិកម្មពេលប៉ះ។",small:"តូច",defaultSize:"លំនាំដើម",large:"ធំ",themeOcean:"សមុទ្រ",themeForest:"ព្រៃបៃតង",themeRose:"ផ្កាឈូក",themeMidnight:"រាត្រី",deletedForms:"របាយដែលបានលុប",deletedCount:"បានលុប {count}",noDeletedForms:"មិនមានរបាយដែលបានលុប។",deletedForm:"របាយដែលបានលុប",deleted:"បានលុប",restoreForm:"ស្ដាររបាយ",noDate:"គ្មានកាលបរិច្ឆេទ",signOut:"ចាកចេញ",entries:"របាយ",logs:"កំណត់ត្រា",recentActivity:"សកម្មភាពថ្មីៗ",clearActivity:"សម្អាតសកម្មភាព",overview:"ទិដ្ឋភាពទូទៅ",selectForm:"ជ្រើសរបាយ ឬបង្កើតរបាយថ្មី។",noFormsInYear:"មិនមានរបាយក្នុងឆ្នាំ {year}។",noAreaForms:"វាលស្មៅនេះមិនទាន់មានរបាយ។",noFormsYet:"មិនទាន់មានរបាយ។",noAreasYet:"មិនទាន់មានវាលស្មៅ។",noAreaName:"គ្មានឈ្មោះវាលស្មៅ",groupManagersNote:"កំណត់វាលស្មៅឱ្យអ្នកគ្រប់គ្រងក្រុមមើល។",switchChurchNote:"ជ្រើសពួកជំនុំដែលអ្នកគ្រប់គ្រងកំពុងធ្វើការ។",selectPastorCard:"ជ្រើសកាត ឬចម្លងរបាយប្រចាំសប្ដាហ៍។",showInfo:"បង្ហាញព័ត៌មាន",hideInfo:"លាក់ព័ត៌មាន",selectRegisteredRole:"ជ្រើសរើសតួនាទីដែលបានចុះឈ្មោះ",loginGroup:"រដ្ឋបាល",continueGoogle:"បន្តជាមួយ Google",secureSignIn:"ការចូលតាម Firebase ដោយសុវត្ថិភាព",loginInfoCopy:"សំណូមពរអធិស្ឋាន និងរបាយការណ៍ពួកជំនុំតាមផ្ទះ។\nចូលដោយប្រើគណនី Google ដែលបានចុះឈ្មោះជាមួយគ្រូគង្វាលរបស់អ្នក។",openingGoogle:"កំពុងបើកការចូលតាម Google...",checkingAdmin:"កំពុងពិនិត្យគណនីអ្នកគ្រប់គ្រង...",selectRoleFirst:"សូមជ្រើសរើសតួនាទីរបស់អ្នកជាមុន។",notRegistered:"អ្នកមិនទាន់បានចុះឈ្មោះទេ។ សូមទាក់ទងគ្រូគង្វាលរបស់អ្នក។",roleMismatch:"តួនាទីដែលបានជ្រើសមិនត្រូវនឹងតួនាទីដែលបានចុះឈ្មោះទេ។ សូមជ្រើស {role}។",unauthorizedDomain:"សូមបន្ថែមដូម៉ែននេះក្នុងការកំណត់ Firebase Authentication។",googleFailed:"ការចូលតាម Google មិនបានជោគជ័យ។ សូមព្យាយាមម្ដងទៀត។"}
+  en:{yourRole:"Your role",switchRole:"Switch role",switchLanguage:"Switch to Khmer",searchAction:"Search",owner:"Owner",pastor:"Pastor",editor:"Editor",admin:"Admin",groupManager:"Group Manager",viewer:"Viewer",reports:"Reports",areas:"Areas",members:"Members",forms:"Forms",dashboard:"Dashboard",manage:"Manage",home:"Home",member:"Member",createForm:"Create Form",account:"Account",activity:"Activity",church:"Church",groupManagers:"Group Managers",switchChurch:"Switch Church",reportsManagement:"Reports & Management",formList:"Form List",search:"Search...",newArea:"New Area",newChurch:"New Church",new:"New",save:"Save",delete:"Delete",update:"Update",edit:"Edit",exportPdf:"Export PDF",exit:"Exit",submit:"Submit",submitted:"Submitted",allForms:"All Forms",all:"All",role:"Role",app:"App",storage:"Storage",setupStorage:"Set Up Storage",connected:"Storage Ready",recovery:"Recovery",settings:"Settings",appearance:"Appearance",chooseTheme:"Choose a theme for Prayinfo Pro.",rippleTouch:"Ripple touch",rippleTouchCopy:"Adjust the size of touch feedback.",small:"Small",defaultSize:"Default",large:"Large",themeOcean:"Ocean",themeForest:"Forest",themeRose:"Rose",themeMidnight:"Midnight",deletedForms:"Deleted Forms",deletedCount:"{count} deleted",noDeletedForms:"No deleted forms.",deletedForm:"Deleted form",deleted:"Deleted",restoreForm:"Restore form",noDate:"No date",signOut:"Sign out",entries:"Entries",logs:"Logs",recentActivity:"Recent Activity",clearActivity:"Clear Activity",overview:"Overview",selectForm:"Select entry or create new form.",noFormsInYear:"No forms in {year}.",noAreaForms:"No forms for this area yet.",noFormsYet:"No forms yet.",noAreasYet:"No areas yet.",noAreaName:"No area name",groupManagersNote:"Assign church areas for each Group Manager to view.",switchChurchNote:"Choose which church the admin is working inside.",selectPastorCard:"Select a card or copy a week.",showInfo:"Show info",hideInfo:"Hide info",selectRegisteredRole:"Select your registered role",loginGroup:"Group",continueGoogle:"Continue with Google",secureSignIn:"Secure Firebase sign-in",loginInfoCopy:"House Church prayer requests and reports.\nSign in with the Google account registered by your Pastor.",openingGoogle:"Opening Google sign-in...",checkingAdmin:"Checking Admin account...",selectRoleFirst:"Please select your role first.",notRegistered:"You're not registered yet. Please check with your Pastor.",roleMismatch:"Selected role does not match your registered role. Please choose {role}.",unauthorizedDomain:"Add this website domain in Firebase Authentication settings.",googleFailed:"Google sign-in failed. Please try again."},
+  kh:{yourRole:"តួនាទីរបស់អ្នកជា",switchRole:"ប្ដូរតួនាទី",switchLanguage:"ប្ដូរទៅភាសាអង់គ្លេស",searchAction:"ស្វែងរក",owner:"ម្ចាស់",pastor:"គ្រូគង្វាល",editor:"អ្នកគង្វាល",admin:"អ្នកគ្រប់គ្រង",groupManager:"រដ្ឋបាល",viewer:"អ្នកមើល",reports:"របាយ",areas:"វាលស្មៅ",members:"សមាជិក",forms:"បញ្ជី",dashboard:"ផ្ទាំងសង្ខេប",manage:"គ្រប់គ្រង",home:"ទំព័រដើម",member:"សមាជិក",createForm:"បង្កើតរបាយ",account:"គណនី",activity:"សកម្មភាព",church:"ពួកជំនុំ",groupManagers:"អ្នកគ្រប់គ្រងក្រុម",switchChurch:"ប្ដូរពួកជំនុំ",reportsManagement:"របាយ និងការគ្រប់គ្រង",formList:"បញ្ជីរបាយ",search:"ស្វែងរក...",newArea:"បង្កើតវាលស្មៅ",newChurch:"បង្កើតពួកជំនុំ",new:"បង្កើតថ្មី",save:"រក្សាទុក",delete:"លុប",update:"ធ្វើបច្ចុប្បន្នភាព",edit:"កែ",exportPdf:"នាំចេញ PDF",exit:"ចាកចេញ",submit:"ដាក់ស្នើ",submitted:"បានដាក់ស្នើ",allForms:"របាយទាំងអស់",all:"ទាំងអស់",role:"តួនាទី",app:"កម្មវិធី",storage:"កន្លែងផ្ទុក",setupStorage:"រៀបចំកន្លែងផ្ទុក",connected:"រួចរាល់",recovery:"ស្ដារឡើងវិញ",settings:"ការកំណត់",appearance:"រូបរាង",chooseTheme:"ជ្រើសរើសរូបរាងសម្រាប់ Prayinfo Pro។",rippleTouch:"ការប៉ះរលក",rippleTouchCopy:"កែទំហំប្រតិកម្មពេលប៉ះ។",small:"តូច",defaultSize:"លំនាំដើម",large:"ធំ",themeOcean:"សមុទ្រ",themeForest:"ព្រៃបៃតង",themeRose:"ផ្កាឈូក",themeMidnight:"រាត្រី",deletedForms:"របាយដែលបានលុប",deletedCount:"បានលុប {count}",noDeletedForms:"មិនមានរបាយដែលបានលុប។",deletedForm:"របាយដែលបានលុប",deleted:"បានលុប",restoreForm:"ស្ដាររបាយ",noDate:"គ្មានកាលបរិច្ឆេទ",signOut:"ចាកចេញ",entries:"របាយ",logs:"កំណត់ត្រា",recentActivity:"សកម្មភាពថ្មីៗ",clearActivity:"សម្អាតសកម្មភាព",overview:"ទិដ្ឋភាពទូទៅ",selectForm:"ជ្រើសរបាយ ឬបង្កើតរបាយថ្មី។",noFormsInYear:"មិនមានរបាយក្នុងឆ្នាំ {year}។",noAreaForms:"វាលស្មៅនេះមិនទាន់មានរបាយ។",noFormsYet:"មិនទាន់មានរបាយ។",noAreasYet:"មិនទាន់មានវាលស្មៅ។",noAreaName:"គ្មានឈ្មោះវាលស្មៅ",groupManagersNote:"កំណត់វាលស្មៅឱ្យអ្នកគ្រប់គ្រងក្រុមមើល។",switchChurchNote:"ជ្រើសពួកជំនុំដែលអ្នកគ្រប់គ្រងកំពុងធ្វើការ។",selectPastorCard:"ជ្រើសកាត ឬចម្លងរបាយប្រចាំសប្ដាហ៍។",showInfo:"បង្ហាញព័ត៌មាន",hideInfo:"លាក់ព័ត៌មាន",selectRegisteredRole:"ជ្រើសរើសតួនាទីដែលបានចុះឈ្មោះ",loginGroup:"រដ្ឋបាល",continueGoogle:"បន្តជាមួយ Google",secureSignIn:"ការចូលតាម Firebase ដោយសុវត្ថិភាព",loginInfoCopy:"សំណូមពរអធិស្ឋាន និងរបាយការណ៍ពួកជំនុំតាមផ្ទះ។\nចូលដោយប្រើគណនី Google ដែលបានចុះឈ្មោះជាមួយគ្រូគង្វាលរបស់អ្នក។",openingGoogle:"កំពុងបើកការចូលតាម Google...",checkingAdmin:"កំពុងពិនិត្យគណនីអ្នកគ្រប់គ្រង...",selectRoleFirst:"សូមជ្រើសរើសតួនាទីរបស់អ្នកជាមុន។",notRegistered:"អ្នកមិនទាន់បានចុះឈ្មោះទេ។ សូមទាក់ទងគ្រូគង្វាលរបស់អ្នក។",roleMismatch:"តួនាទីដែលបានជ្រើសមិនត្រូវនឹងតួនាទីដែលបានចុះឈ្មោះទេ។ សូមជ្រើស {role}។",unauthorizedDomain:"សូមបន្ថែមដូម៉ែននេះក្នុងការកំណត់ Firebase Authentication។",googleFailed:"ការចូលតាម Google មិនបានជោគជ័យ។ សូមព្យាយាមម្ដងទៀត។"}
 };
 Object.assign(UI_TEXT.en,{themeSky:"Sky",themeMint:"Mint",themeCoral:"Coral",themeLavender:"Lavender",themeMono:"Monochrome",themeAppleDark:"Apple Dark",themeAmoled:"AMOLED",themeGraphite:"Graphite",themeAurora:"Aurora",themeCrimsonNight:"Crimson Night",themeEmeraldGold:"Emerald Gold",themeRoyalGold:"Royal Gold",themeBlackGold:"Black Gold"});
 Object.assign(UI_TEXT.kh,{themeSky:"មេឃ",themeMint:"ជីអង្កាម",themeCoral:"ផ្កាថ្ម",themeLavender:"ឡាវេនឌ័រ",themeMono:"ឯកពណ៌",themeAppleDark:"Apple ងងឹត",themeAmoled:"AMOLED",themeGraphite:"ក្រាហ្វីត",themeAurora:"អូរ៉ូរ៉ា",themeCrimsonNight:"រាត្រីក្រហម",themeEmeraldGold:"មាសត្បូងមរកត",themeRoyalGold:"មាសរាជវង្ស",themeBlackGold:"មាសខ្មៅ"});
@@ -1790,7 +1815,7 @@ function applyLanguage(){
   document.documentElement.lang=appLanguage==="kh"?"km":"en";
   const bindings=[
     ["#loginRoleLabel","selectRegisteredRole"],["#loginEditorLabel","editor"],["#loginPastorLabel","pastor"],["#loginGroupLabel","loginGroup"],
-    [".pro-balance-title","currentChurch"],[".pro-summary-card:nth-child(1) small","reports"],[".pro-summary-card:nth-child(2) small","areas"],[".pro-summary-card:nth-child(3) small","members"],
+    ["#homeRoleLabel","yourRole"],[".pro-summary-card:nth-child(1) small","reports"],[".pro-summary-card:nth-child(2) small","areas"],[".pro-summary-card:nth-child(3) small","members"],
     [".pro-action[data-go='formList'] b","forms"],[".pro-action[data-go='members'] b","members"],[".pro-action[data-go='dashboard'] b","dashboard"],[".pro-action[data-go='manager'] b","manage"],
     ["#homeAreaCarouselSection .home-area-carousel-title","areas"],["#homeEditorMemberCarouselSection .home-area-carousel-title","members"],[".pro-pill[data-go='pastor'] span","pastor"],[".pro-pill[data-go='dashboard'] span","activity"],["#homeGroupManagersBtn span","groupManagers"],[".pro-pill[data-go='manageChurch'] span","church"],[".pro-home-section-title","reportsManagement"],
     ["#pageFormList .form-list-title","forms"],["#formListAreaCarouselSection .home-area-carousel-title","areas"],["#editorMemberCarouselSection .home-area-carousel-title-label","members"],["#pageForm .empty div","selectForm"],
@@ -1807,7 +1832,7 @@ function applyLanguage(){
   if(googleLoginLabel)googleLoginLabel.textContent=t("continueGoogle");
   const placeholders=[["memberAreaSearch","search"],["areaSearch","search"],["churchSearch","search"],["pastorSearch","search"],["formListSearch","search"]];
   placeholders.forEach(([id,key])=>{if($(id))$(id).placeholder=t(key)});
-  [["formListNewBtn","new"],["editFormListPreviewBtn","edit"],["deleteFormListPreviewBtn","delete"],["exportFormListPreviewBtn","exportPdf"],["newEntryBtn","new"],["saveEntryBtn","save"],["deleteEntryBtn","delete"],["exportBtn","exportPdf"],["paperExitFullscreenBtn","exit"],["bottomSaveEntryBtn","save"],["toggleAreaSearchBtn","search"],["openNewAreaBtn","newArea"],["newAreaBtn","newArea"],["saveAreaBtn","save"],["deleteAreaBtn","delete"],["editorNewMemberBtn","new"],["editMembersBtn","edit"],["saveMembersBtn","save"],["openNewChurchBtn","newChurch"],["newChurchBtn","newChurch"],["saveChurchBtn","save"],["deleteChurchBtn","delete"],["clearActivityBtn","clearActivity"],["accountLogoutBtn","signOut"]].forEach(([id,key])=>setControlLabel(id,key));
+  [["formListNewBtn","new"],["editFormListPreviewBtn","edit"],["deleteFormListPreviewBtn","delete"],["exportFormListPreviewBtn","exportPdf"],["newEntryBtn","new"],["saveEntryBtn","save"],["deleteEntryBtn","delete"],["exportBtn","exportPdf"],["paperExitFullscreenBtn","exit"],["bottomSaveEntryBtn","save"],["toggleAreaSearchBtn","searchAction"],["openNewAreaBtn","newArea"],["newAreaBtn","newArea"],["saveAreaBtn","save"],["deleteAreaBtn","delete"],["editorNewMemberBtn","new"],["editMembersBtn","edit"],["saveMembersBtn","save"],["openNewChurchBtn","newChurch"],["newChurchBtn","newChurch"],["saveChurchBtn","save"],["deleteChurchBtn","delete"],["clearActivityBtn","clearActivity"],["accountLogoutBtn","signOut"]].forEach(([id,key])=>setControlLabel(id,key));
   setControlLabel("saveFormListPreviewBtn",formListPreviewDirty?"update":"save");
   const bottomSubmit=$("bottomSubmitEntryBtn");
   if(bottomSubmit)setControlLabel("bottomSubmitEntryBtn",bottomSubmit.classList.contains("submitted")?"submitted":"submit");
@@ -1822,8 +1847,13 @@ function applyLanguage(){
   const switchLabel=$("homeSwitchChurchBtn")?.querySelector("span");
   if(switchLabel&&!selectedChurchId)switchLabel.textContent=t("switchChurch");
   [["psHomeBtn","home"],["psActivityBtn","activity"],["psFormsBtn","forms"]].forEach(([id,key])=>{if($(id)){$(id).title=t(key);$(id).setAttribute("aria-label",t(key))}});
-  ["psLangEnBtn","loginLangEnBtn"].forEach(id=>{$(id)?.classList.toggle("active",appLanguage==="en");$(id)?.setAttribute("aria-pressed",String(appLanguage==="en"))});
-  ["psLangKhBtn","loginLangKhBtn"].forEach(id=>{$(id)?.classList.toggle("active",appLanguage==="kh");$(id)?.setAttribute("aria-pressed",String(appLanguage==="kh"))});
+  for(const id of ["psLanguageSwitch","loginLanguageSwitch"]){
+    const button=$(id);
+    button.textContent=appLanguage.toUpperCase();
+    button.title=t("switchLanguage");
+    button.setAttribute("aria-label",button.title);
+  }
+  $("areaSearch").setAttribute("aria-label",t("searchAction"));
   renderAppearanceSettings();
   renderAppBrand();
 appearanceUI.refresh();
@@ -1831,7 +1861,7 @@ appearanceUI.refresh();
 function setAppLanguage(language){
   appLanguage=language==="kh"?"kh":"en";
   try{localStorage.setItem(LANGUAGE_STORAGE_KEY,appLanguage)}catch(e){}
-  if(user){updateNavTabs();updateProUI();renderFormList();renderStorageSetup(false);renderRecoveryPanel();updateAccess();renderFormApprovalUI();if(!$("editorFormsOverlay")?.classList.contains("hidden"))renderFormsPopup()}
+  if(user){updateNavTabs();updateProUI();renderAreaList();renderFormList();renderStorageSetup(false);renderRecoveryPanel();updateAccess();renderFormApprovalUI();if(!$("editorFormsOverlay")?.classList.contains("hidden"))renderFormsPopup()}
   applyLanguage();
 }
 
@@ -2116,6 +2146,7 @@ function setAppTheme(themeId,persist=true){
   appTheme=theme.id;
   document.documentElement.dataset.theme=theme.id;
   document.documentElement.dataset.themeMode=theme.dark?"dark":"light";
+  appearanceUI.colorIcons();
   if(persist)try{localStorage.setItem(THEME_STORAGE_KEY,theme.id)}catch(e){}
   renderAppearanceSettings();
 }
@@ -2923,12 +2954,13 @@ function updateProUI(){
     modeButton.classList.toggle("active",isPastorEditorMode());
     modeButton.setAttribute("aria-pressed",String(isPastorEditorMode()));
     const label=modeButton.querySelector("span");
-    if(label)label.textContent=isPastorEditorMode()?t("pastor"):ownAreaName;
-    modeButton.title=isPastorEditorMode()?"Switch to Pastor":"Open "+ownAreaName;
+    if(label)label.textContent=t("switchRole");
+    modeButton.title=t("switchRole");
   }
   const topModeButton=$("psPastorModeBtn");
   if(topModeButton){
-    const switchLabel=isPastorEditorMode()?`Switch to ${t("pastor")}`:`Open ${ownAreaName}`;
+    const target=isPastorEditorMode()?t("pastor"):`${t("editor")} · ${ownAreaName}`;
+    const switchLabel=`${t("switchRole")} · ${target}`;
     topModeButton.classList.toggle("hidden",!canSwitchPastorMode);
     topModeButton.classList.toggle("active",isPastorEditorMode());
     topModeButton.setAttribute("aria-pressed",String(isPastorEditorMode()));
@@ -2985,8 +3017,8 @@ $("psProfileChip")?.addEventListener("click",()=>showPage("account"));
 $("psHomeBtn")?.addEventListener("click",()=>showPage("home"));
 $("psActivityBtn")?.addEventListener("click",toggleNotifications);
 $("psFormsBtn")?.addEventListener("click",()=>showPage("formList"));
-["psLangEnBtn","loginLangEnBtn"].forEach(id=>$(id)?.addEventListener("click",()=>setAppLanguage("en")));
-["psLangKhBtn","loginLangKhBtn"].forEach(id=>$(id)?.addEventListener("click",()=>setAppLanguage("kh")));
+function toggleLanguage(){setAppLanguage(appLanguage==="en"?"kh":"en")}
+["psLanguageSwitch","loginLanguageSwitch"].forEach(id=>$(id).addEventListener("click",toggleLanguage));
 $("profileImageInput")?.addEventListener("change",uploadProfileImage);
 // Browser-local appearance settings and role-aware navigation.
 const appearanceUI=(()=>{
@@ -3014,19 +3046,48 @@ const appearanceUI=(()=>{
  const cardNames=catalog.flatMap(group=>group[1].map(item=>item[0]));
  const defaultTheme=appTheme,defaultRipple=rippleSize;
  const defaults=()=>({
-  layout:'classic',icons:'classic',card:'classic',
-  top:{style:'classic',visible:true,photo:true,logo:false,name:false,language:true,badge:true,role:true,scroll:'none',slots:['home','activity','formList'],enabled:[true,true,true]},
-  bottom:{style:'classic',visible:true,labels:true,scroll:'none',slots:['home','members','form','manager','account']},
+  layout:'pro',icons:'pro',iconColor:'theme',card:'compact',
+  top:{style:'pro',visible:true,photo:true,logo:false,name:false,language:true,badge:true,role:true,scroll:'none',slots:['home','activity','formList'],enabled:[true,true,true]},
+  bottom:{style:'pro',visible:true,labels:false,scroll:'none',slots:['home','members','form','manager','account']},
   cards:{slots:['formList','members','dashboard','manager']},
   theme:defaultTheme,ripple:defaultRipple
  });
+ // SVGs in background images cannot inherit CSS colors from the page.
+ const artwork=Array.from($('prayinfo-appearance').sheet?.cssRules||[])
+  .filter(rule=>rule.style?.getPropertyValue('--pi-art'))
+  .map(rule=>({style:rule.style,original:rule.style.getPropertyValue('--pi-art'),
+    danger:/data-art="(bin|warn|cross)"/.test(rule.selectorText)}));
+ let appliedPalette='';
+ function colorIcons(){
+  const mode=(draft||current).iconColor;
+  const palette=mode==='teal'?'teal':appTheme;
+  if(palette===appliedPalette)return;
+  appliedPalette=palette;
+  root.dataset.piIconColor=mode;
+  const css=getComputedStyle(root);
+  const primary=css.getPropertyValue('--ps-primary').trim().slice(1);
+  const strong=css.getPropertyValue('--ps-primary-strong').trim().slice(1);
+  const dark=getThemeDefinition().dark;
+  const mix=(hex,base,amount)=>hex.replace(/../g,x=>Math.round(parseInt(x,16)*(1-amount)+base*amount).toString(16).padStart(2,'0'));
+  const end=dark?primary:strong;
+  const accent=dark?strong:primary;
+  const colors={'005e79':mix(end,0,dark ? .16 : .28),'0096a5':end,'0cb7bf':accent,
+    '00758c':end,'00798e':end,'8bebeb':mix(accent,255,.55)};
+  const dangerColors={'005e79':'be2340','0096a5':'e83d54','0cb7bf':'ff7988','00758c':'da304c'};
+  for(const {style,original,danger} of artwork){
+   const ink=danger?dangerColors:colors;
+   const url=!danger&&mode==='teal'?original:original.replace(/%23([0-9a-f]{6})/gi,(match,hex)=>ink[hex]?'%23'+ink[hex]:match);
+   style.setProperty('--pi-art',url);
+  }
+ }
  let current=defaults(),draft=null,tab='style',key='',returnFocus=null;
  const copy=p=>JSON.parse(JSON.stringify(p));
  const choices=area=>pages.filter(id=>available(id)&&(area==='top'||id!=='activity')&&(area!=='cards'||id!=='home'));
  const validated=raw=>{
   const p=defaults();
   if(!raw||typeof raw!=='object')return p;
-  for(const k of ['layout','icons'])if(raw[k]==='pro')p[k]='pro';
+  for(const k of ['layout','icons'])if(['classic','pro'].includes(raw[k]))p[k]=raw[k];
+  if(['theme','teal'].includes(raw.iconColor))p.iconColor=raw.iconColor;
   if(cardNames.includes(raw.card))p.card=raw.card;
   if(typeof raw.theme==='string')p.theme=getThemeDefinition(raw.theme).id;
   if(Number.isFinite(raw.ripple))p.ripple=normalizeRippleSize(raw.ripple);
@@ -3037,8 +3098,8 @@ const appearanceUI=(()=>{
     if(typeof out[k]==='boolean'&&typeof input[k]==='boolean')out[k]=input[k];
    }
    if(area!=='cards'){
-    if(input.style==='pro')out.style='pro';
-    if(['during','after'].includes(input.scroll))out.scroll=input.scroll;
+    if(['classic','pro'].includes(input.style))out.style=input.style;
+    if(['none','during','after'].includes(input.scroll))out.scroll=input.scroll;
    }
    if(area==='top')out.enabled=out.enabled.map((v,i)=>input.enabled?.[i]!==false);
    const a=input.slots;
@@ -3179,7 +3240,7 @@ const appearanceUI=(()=>{
  function apply(){
   if(appTheme!==current.theme)setAppTheme(current.theme,false);
   if(rippleSize!==current.ripple)setRippleSize(current.ripple,false);
-  reveal();refresh();
+  colorIcons();reveal();refresh();
  }
  function load(){
   draft=null;key=user?.uid?'prayinfo3:appearance:v1:'+user.uid:'';
@@ -3201,8 +3262,8 @@ const appearanceUI=(()=>{
   ['cards','cards','stack-line',L('Cards','កាត')]
  ];
  const heading=text=>`<h4>${text}</h4>`;
- function segment(field,value,second=pro()){
-  return `<div class="pi-segment">${['classic','pro'].map((v,i)=>`<button type="button" data-choice="${field}" data-value="${v}" aria-pressed="${value===v}">${value===v?icon('check-line','pro'):''}${i?second:classic()}</button>`).join('')}</div>`;
+ function segment(field,value,options=[['classic',classic()],['pro',pro()]]){
+  return `<div class="pi-segment">${options.map(([v,label])=>`<button type="button" data-choice="${field}" data-value="${v}" aria-pressed="${value===v}">${value===v?icon('check-line','pro'):''}${label}</button>`).join('')}</div>`;
  }
  function toggle(k,on,label,hint=''){
   return `<button type="button" class="pi-switch" role="switch" aria-checked="${on}" data-switch="${k}"><span>${label}${hint?`<small>${hint}</small>`:''}</span><em></em></button>`;
@@ -3221,7 +3282,8 @@ const appearanceUI=(()=>{
   const pair=slots(p,'cards').filter(Boolean).slice(0,2);
   return `<div class="pi-preview"><div class="pi-mock" data-mode="${p.layout}">${pair.map(id=>`<div>${pic(id,p.icons)}<b>${title(id)}</b></div>`).join('')}</div></div>`+
    heading(L('Interface','ផ្ទៃកម្មវិធី'))+segment('layout',p.layout)+
-   heading(L('Icons','រូបតំណាង'))+segment('icons',p.icons,L('Two-tone teal','ខៀវបៃតងពីរពណ៌'))+
+   heading(L('Icons','រូបតំណាង'))+segment('icons',p.icons,[['classic',classic()],['pro',L('Two-tone','ពីរពណ៌')]])+
+   heading(L('Icon color','ពណ៌រូបតំណាង'))+segment('iconColor',p.iconColor,[['teal',L('Original Teal','ខៀវបៃតងដើម')],['theme',L('Follow Theme','តាមពណ៌រចនា')]])+
    `<p>${L('New Pro starts with compact cards and two-tone icons. Customize each tab before saving.','Pro ថ្មីប្រើកាតតូច និងរូបតំណាងពីរពណ៌។ កំណត់ផ្ទាំងនីមួយៗមុនរក្សាទុក។')}</p>`;
  }
  function navPanel(p,area){
@@ -3232,7 +3294,7 @@ const appearanceUI=(()=>{
    ${b.name?`<b>${safe(brand())}</b>`:''}<div></div>
    ${b.role&&isPastorAccount()&&!$('psPastorModeBtn').classList.contains('hidden')?pic('exchange-2-line',ink):''}
    ${items.map(id=>`<span>${pic(id,ink)}${id==='activity'&&b.badge?'<sup>1</sup>':''}</span>`).join('')}
-   ${b.language?'<small>EN KH</small>':''}</div>`:
+   ${b.language?`<button type="button" class="pi-language" aria-label="${t('switchLanguage')}" title="${t('switchLanguage')}">${appLanguage.toUpperCase()}</button>`:''}</div>`:
    `<div class="pi-mock-bottom" data-mode="${ink}">${items.map(id=>`<span>${pic(id,ink)}${b.labels?`<small>${title(id)}</small>`:''}</span>`).join('')}</div>`;
   const label=isTop?L('Top menu','ម៉ឺនុយខាងលើ'):L('Bottom navigation','ម៉ឺនុយខាងក្រោម');
   return `<div class="pi-preview">${b.visible?preview:L('Hidden','បានលាក់')}</div>`+
@@ -3249,6 +3311,7 @@ const appearanceUI=(()=>{
  }
  function render(reset=false){
   if(!draft)return;
+  colorIcons();
   const oldScroll=body.scrollTop,open=panel.querySelector('details')?.open;
   const active=document.activeElement;
   const focusAttr=['data-switch','data-slot','data-move','data-card-pick','data-choice'].find(a=>active?.hasAttribute(a));
@@ -3298,13 +3361,12 @@ const appearanceUI=(()=>{
   const btn=e.target.closest('button');
   if(!draft||!btn)return;
   const {choice,value,cardPick,switch:k,move}=btn.dataset;
+  if(btn.matches('.pi-language')){toggleLanguage();render();panel.querySelector('.pi-language')?.focus({preventScroll:true});return}
   if(choice==='layout'){
    if(draft.layout===value)return;
-   const modern=value==='pro';
-   draft.layout=draft.icons=draft.top.style=draft.bottom.style=value;
-   draft.bottom.labels=!modern;
-   draft.card=modern?'soft':'classic';
+   chooseLayout(value);
   }else if(choice==='icons')draft.icons=value;
+  else if(choice==='iconColor')draft.iconColor=value;
   else if(choice==='style')draft[tab].style=value;
   else if(cardPick)draft.card=cardPick;
   else if(move!==undefined){
@@ -3318,9 +3380,14 @@ const appearanceUI=(()=>{
   }else return;
   render();
  };
+ function chooseLayout(value){
+  draft.layout=draft.icons=draft.top.style=draft.bottom.style=value;
+  draft.bottom.labels=value==='classic';
+  draft.card=value==='pro'?'compact':'classic';
+ }
  $('piReset').onclick=()=>{
   const d=defaults();
-  if(tab==='style'){draft.layout=d.layout;draft.icons=d.icons;draft.top.style=d.top.style;draft.bottom.style=d.bottom.style;draft.bottom.labels=d.bottom.labels;draft.card=d.card}
+  if(tab==='style'){chooseLayout('classic');draft.iconColor=d.iconColor}
   else if(tab==='colors'){setAppTheme('ocean',false);setRippleSize(100,false)}
   else{draft[tab]=d[tab];if(tab==='cards')draft.card=d.card}
   render();
@@ -3340,7 +3407,7 @@ const appearanceUI=(()=>{
   if(e.shiftKey&&e.target===nodes[0]){e.preventDefault();nodes.at(-1)?.focus()}
   else if(!e.shiftKey&&e.target===nodes.at(-1)){e.preventDefault();nodes[0]?.focus()}
  });
- return {load,begin,refresh,active,reveal};
+ return {load,begin,refresh,active,reveal,colorIcons};
 })();
 applyLanguage();
 
@@ -4967,41 +5034,61 @@ function collectArea(){let members={};[...document.querySelectorAll("#membersBox
 function preview(){if($("preview"))$("preview").textContent=JSON.stringify(collectArea(),null,2)}
 function renderAreaList(){
   if(!(isAdmin()||isPastor())){let list=$("areaList");if(list)clearNode(list);return;}
-  let q=($("areaSearch").value||"").toLowerCase();
-  let arr=Object.entries(fieldAreas).map(([id,d])=>({id,...d})).filter(a=>canViewArea(a.id)).filter(a=>(`${a.name||""} ${a.pastorName||""} ${a.ownerEmail||""} ${displayRoleName(a.ownerRole)||""} ${churchName(a.churchId)}`).toLowerCase().includes(q));
+  const q=$("areaSearch").value.trim().toLowerCase();
+  const arr=Object.entries(fieldAreas).filter(([id])=>canViewArea(id));
   let list=$("areaList");
-  if(!arr.length){appendMetaEmpty(list,"No areas.");return}
   clearNode(list);
-  arr.forEach(a=>{
-    let div=document.createElement("div");
+  arr.forEach(([id,a])=>{
+    const owner=allowedUsers[a.ownerUid]||{};
+    const name=a.ownerName||a.pastorName||owner.name||"";
+    const email=a.ownerEmail||owner.email||"";
+    const roleLabel=displayRoleName(a.ownerRole||owner.role);
+    const church=churchName(a.churchId);
+    if(q&&![a.name,name,a.pastorName,email,roleLabel,church].join(" ").toLowerCase().includes(q))return;
+    const div=document.createElement("div");
+    div.setAttribute("role","button");
+    div.tabIndex=0;
     div.className="card-list area-card";
     const avatar=document.createElement("div");
     avatar.className="area-card-avatar";
-    const owner=allowedUsers[a.ownerUid]||{};
-    renderAvatar(avatar,a.ownerName||a.pastorName||owner.name,a.ownerEmail||owner.email,getAreaOwnerPhotoURL(a));
+    avatar.setAttribute("aria-hidden","true");
+    renderAvatar(avatar,name,email,getAreaOwnerPhotoURL(a));
     div.appendChild(avatar);
     const copy=document.createElement("div");
     copy.className="area-card-copy";
     const titleRow=document.createElement("div");
     titleRow.className="area-title-row";
-    appendTextNode(titleRow,"div","card-title",`វាលស្មៅ៖ ${a.name||""}`);
-    appendTextNode(titleRow,"span","area-church-badge",churchName(a.churchId));
+    appendTextNode(titleRow,"div","card-title",a.name||t("noAreaName"));
+    if(roleLabel)appendTextNode(titleRow,"span","area-role",roleLabel);
     copy.appendChild(titleRow);
-    let meta=appendTextNode(copy,"div","card-meta",`អ្នកគង្វាល៖ ${a.pastorName||""} • ${Object.keys(a.members||{}).length} members${a.ownerEmail?` • Owner: ${a.ownerEmail}`:""}`);
-    if(a.ownerRole){
-      meta.appendChild(document.createTextNode(" • "));
-      appendTextNode(meta,"span","role-label",displayRoleName(a.ownerRole));
-    }
+    const details=appendTextNode(copy,"div","area-details","");
+    const count=Object.keys(a.members||{}).length;
+    const countLabel=appendTextNode(details,"span","area-count",`${count} ${t(count===1?"member":"members")}`);
+    const group=document.createElement("i");
+    group.className="ri-group-line";
+    group.setAttribute("aria-hidden","true");
+    countLabel.prepend(group);
+    appendTextNode(details,"span","area-church",church);
+    if(name)appendTextNode(copy,"div","area-owner",`${t("owner")} · ${name}`);
+    if(email)appendTextNode(copy,"div","area-email",email);
     div.appendChild(copy);
-    div.onclick=()=>openArea(a.id);
+    div.onclick=()=>{
+      const selection=window.getSelection();
+      if(selection&&!selection.isCollapsed&&div.contains(selection.anchorNode))return;
+      openArea(id);
+    };
+    div.onkeydown=e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)openArea(id)}
+    };
     list.appendChild(div);
   });
+  if(!list.childElementCount)appendMetaEmpty(list,q?(appLanguage==="kh"?"រកមិនឃើញវាលស្មៅ":"No matching areas."):t("noAreasYet"));
 }
 function openNewAreaWorkspace(){
   currentAreaId=null;
   areaMembersOpen=false;
   if(isPastor()&&!isAdmin())selectedChurchId=getCurrentUserChurchId();
-  $("areaSearchBox")?.classList.add("hidden");
+  setAreaSearchOpen(false);
   $("managerWorkspacePanel")?.classList.remove("hidden");
   renderAreaManager();
   $("managerBox")?.classList.remove("hidden");
@@ -5009,11 +5096,15 @@ function openNewAreaWorkspace(){
   status($("managerStatus"),"");
 }
 $("areaSearch").oninput=renderAreaList;
-$("toggleAreaSearchBtn")?.addEventListener("click",()=>{
-  const box=$("areaSearchBox");
-  if(!box)return;
-  const hidden=box.classList.toggle("hidden");
-  if(!hidden)$("areaSearch")?.focus();
+function setAreaSearchOpen(open){
+  $("areaSearchBox").classList.toggle("hidden",!open);
+  $("toggleAreaSearchBtn").setAttribute("aria-expanded",String(open));
+  if(open)$("areaSearch").focus();
+  else if($("areaSearch").value){$("areaSearch").value="";renderAreaList()}
+}
+$("toggleAreaSearchBtn").addEventListener("click",()=>setAreaSearchOpen($("areaSearchBox").classList.contains("hidden")));
+$("areaSearch").addEventListener("keydown",e=>{
+  if(e.key==="Escape"){e.preventDefault();setAreaSearchOpen(false);$("toggleAreaSearchBtn").focus()}
 });
 $("openNewAreaBtn")?.addEventListener("click",openNewAreaWorkspace);
 $("newAreaBtn")?.addEventListener("click",openNewAreaWorkspace);
