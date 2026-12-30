@@ -746,17 +746,6 @@ html[lang="km"] .login-role-option{gap:4px;padding:7px 4px;font-size:12px}
 #pageMembers #memberAreaList .member-area-card:hover,#pageMembers #memberAreaList .member-area-card.active{background:#eaf8fa!important;border-color:rgba(16,172,194,.34)!important}
 #pageMembers #memberAreaList .member-area-card .area-card-avatar{width:64px;min-height:54px;height:auto;align-self:stretch;flex:0 0 64px}
 #pageMembers #memberAreaList .member-area-card .area-card-copy{min-width:0;flex:1}
-#pageMembers .panel{border-radius:var(--media-radius)!important;overflow:visible!important}
-#pageMembers .panel.member-workspace-panel{position:fixed!important;left:50%!important;top:188px!important;transform:translateX(-50%)!important;z-index:45!important;width:min(calc(100% - 28px),390px)!important;max-height:calc(100vh - 274px)!important;overflow:auto!important;background:#fff!important;border-radius:var(--card-radius)!important;box-shadow:0 18px 48px rgba(0,24,34,.28)!important}
-#pageMembers .workspace{padding:0!important}
-#pageMembers .member-workspace-panel .workspace{padding:var(--gap)!important}
-#pageMembers .member-workspace-panel .toolbar{position:sticky!important;top:0!important;z-index:2!important;min-height:68px!important;background:#fff!important;margin:0 0 var(--gap)!important}
-#pageMembers .member-workspace-avatar{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:4;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#eaf8fa;color:#008aa2;box-shadow:0 8px 20px rgba(0,40,52,.2);display:grid;place-items:center;overflow:hidden;font-size:22px;font-weight:900;pointer-events:none}
-#pageMembers .member-workspace-avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
-#pageMembers #memberBox.shell{padding:0!important;background:transparent!important;border:0!important;overflow:visible!important}
-#pageMembers .manager-card{width:100%!important;padding:var(--gap)!important;border-radius:var(--media-radius)!important;overflow:visible!important}
-#pageMembers .member-section-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:var(--gap)!important;margin-bottom:var(--gap)!important}
-#pageMembers .member-section-head h3{margin:0!important}
 .data-skeleton{display:grid!important;gap:var(--gap)!important}.skeleton-line,.skeleton-card{position:relative;overflow:hidden;background:#eaf2f4!important;border-radius:var(--media-radius)!important}.skeleton-line{height:54px}.skeleton-card{height:96px}.skeleton-line::after,.skeleton-card::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);transform:translateX(-100%);animation:skeletonShine 1.15s infinite}@keyframes skeletonShine{to{transform:translateX(100%)}}
 .home-loading .pro-balance-value,.home-loading .pro-balance-chip,.home-loading .pro-balance-meta,.home-loading .pro-summary-card small,.home-loading .pro-summary-card strong,.home-loading .pro-action b{color:transparent!important}.home-loading .pro-balance-value,.home-loading .pro-balance-chip,.home-loading .pro-balance-meta,.home-loading .pro-summary-card small,.home-loading .pro-summary-card strong,.home-loading .pro-action i,.home-loading .pro-action b{position:relative;overflow:hidden;background:#eaf2f4!important;border-radius:var(--avatar-radius)!important}.home-loading .pro-balance-value{width:230px;height:42px}.home-loading .pro-balance-chip{width:96px;height:28px}.home-loading .pro-balance-meta strong{color:transparent}.home-loading .pro-balance-meta{display:inline-block;width:135px;height:24px;vertical-align:middle}.home-loading .pro-summary-card small{display:block;width:54px;height:14px}.home-loading .pro-summary-card strong{width:24px;height:26px}.home-loading .pro-action b{display:block;width:86px;height:24px}.home-loading .pro-balance-value::after,.home-loading .pro-balance-chip::after,.home-loading .pro-balance-meta::after,.home-loading .pro-summary-card small::after,.home-loading .pro-summary-card strong::after,.home-loading .pro-action i::after,.home-loading .pro-action b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);transform:translateX(-100%);animation:skeletonShine 1.15s infinite}
 #pageManager .layout,#pageManager .entry-sidebar{width:100%;min-width:0;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
@@ -845,11 +834,7 @@ html[data-theme-mode=dark][data-pi-icons=pro] #openNewAreaBtn i::before{filter:b
 .home-area-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;display:block!important}
 .home-area-name{width:100%!important;font-size:14px!important;font-weight:900!important;line-height:1.25!important;display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;overflow-wrap:anywhere!important}
 .editor-member-carousel-section{margin-top:0!important}
-#homeEditorMemberCarousel{scroll-padding-inline-start:8px}
-.editor-member-carousel-section .home-area-carousel-title{display:flex!important;align-items:center!important;justify-content:space-between!important}
-.editor-new-member-btn{flex:0 0 72px!important;width:72px!important;height:34px!important;min-height:34px!important;padding:6px 10px!important;border:1px solid #ffd227!important;border-radius:var(--avatar-radius)!important;background:#ffd227!important;color:#263238!important;font-size:12px!important;font-weight:900!important;line-height:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important}
-.editor-new-member-btn:hover,.editor-new-member-btn:focus-visible{background:#ef4057!important;border-color:#ef4057!important;color:#fff!important}
-.editor-new-member-btn:disabled{opacity:.48!important;cursor:not-allowed!important}
+#homeEditorMemberCarousel,#editorMemberCarousel{scroll-padding-inline-start:8px}
 .editor-member-card{height:98px!important}
 .editor-member-card .home-area-name{-webkit-line-clamp:2!important}
 .editor-member-date{width:100%;font-size:11px;font-weight:800;line-height:1.5;color:var(--ps-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -859,28 +844,6 @@ html[data-theme-mode=dark][data-pi-icons=pro] #openNewAreaBtn i::before{filter:b
 .birthday-member-card .editor-member-date{color:#76520d!important}
 .birthday-member-card:hover .editor-member-date{color:#7a3700!important}
 .birthday-cake-icon{position:absolute!important;top:7px!important;right:7px!important;width:28px!important;height:28px!important;display:grid!important;place-items:center!important;color:#b66d00!important;font-size:24px!important;line-height:1!important;text-shadow:0 1px 0 rgba(255,255,255,.72)!important;pointer-events:none!important}
-#ownMembersBox{display:grid!important;gap:var(--gap)!important}
-#ownMembersBox .member-row{flex-wrap:wrap!important;background:#f7fbfc!important;color:var(--ps-text)!important;border:1px solid var(--ps-line)!important;border-radius:var(--card-radius)!important;padding:var(--gap)!important;margin:0!important;overflow:hidden!important}
-#ownMembersBox .member-photo-control{position:relative!important;width:44px!important;height:44px!important;flex:0 0 44px!important}
-#ownMembersBox .member-photo-avatar{width:44px!important;height:44px!important;border-radius:50%!important;display:grid!important;place-items:center!important;overflow:hidden!important;background:#10acc2;color:#fff;font-size:14px;font-weight:900!important}
-#ownMembersBox .member-photo-avatar img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
-#ownMembersBox .member-photo-upload{position:absolute!important;right:-4px!important;bottom:-4px!important;width:22px!important;height:22px!important;border:2px solid #fff!important;border-radius:50%!important;background:#ffd227!important;color:#5c4300!important;display:grid!important;place-items:center!important;cursor:pointer!important;z-index:2!important}
-#ownMembersBox .member-photo-upload i{font-size:12px!important}
-#ownMembersBox .member-photo-upload.uploading{opacity:.55!important;pointer-events:none!important}
-#ownMembersBox .member-name.own-mem{flex:1 0 100%!important;min-width:0!important;color:var(--ps-text)!important;border-radius:var(--media-radius)!important}
-#ownMembersBox .birth-wrap{flex:1 1 auto!important;min-width:0!important}
-#ownMembersBox .birth-wrap .input-light{border-radius:var(--media-radius)!important}
-#ownMembersBox .member-row:not(.editing){display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;align-items:center!important;gap:9px!important;padding:8px 10px!important;border-radius:var(--media-radius)!important}
-#ownMembersBox .member-row:not(.editing) .member-compact{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;gap:8px!important;min-width:0}
-#ownMembersBox .member-row:not(.editing) .member-photo-upload{display:none!important}
-#ownMembersBox .member-row:not(.editing) .member-compact-name{font-weight:900;color:var(--ps-text)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ownMembersBox .member-row:not(.editing) .member-compact-date{font-size:12px;color:#819096!important;white-space:nowrap}
-#ownMembersBox .member-row:not(.editing) .member-edit-one{width:38px;height:38px;border:0;border-radius:var(--avatar-radius)!important;background:#eaf8fa!important;color:#10acc2!important;display:grid!important;place-items:center!important;cursor:pointer}
-#ownMembersBox .member-row:not(.editing) .member-edit-one i{font-size:18px!important}
-#ownMembersBox .member-row:not(.editing) .member-editor{display:none!important}
-#ownMembersBox .member-row.editing .member-compact{display:none!important}
-#ownMembersBox .member-row.editing .member-edit-one{display:none!important}
-#ownMembersBox .member-row.editing .member-editor{display:flex!important;flex:1 1 230px!important;flex-wrap:wrap!important;gap:8px!important;width:auto!important;min-width:0!important}
 .member-done-one{width:42px;min-height:42px;border:0;border-radius:12px;background:#eaf8fa;color:#10acc2;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.member-done-one i{font-size:20px}
 .area-members-section{display:grid!important;gap:var(--gap)!important}
 .area-members-toggle{width:100%;border:1px solid var(--ps-line)!important;border-radius:var(--media-radius)!important;background:#f7fbfc!important;color:var(--ps-text)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:12px 14px!important;font-weight:900!important;cursor:pointer}
@@ -1365,6 +1328,92 @@ html[data-pi-layout=pro] #pageAccount .pro-profile .avatar-edit-btn i::before{fi
 }
 }
 
+/* Member directory and profile. Keep the workspace in the page flow, below the cards. */
+@media screen{
+#pageMembers i[data-art]{--pi-art:var(--mi-art)}
+html[data-theme-mode=dark] #pageMembers i[data-art]::before{filter:brightness(1.5)}
+#pageMembers{--mi-ink:#00697a;--mi-soft:#e8f7f7;--mi-gap:16px}
+html[data-theme-mode=dark] #pageMembers{--mi-ink:#6fe1e4;--mi-soft:#163d43}
+#pageMembers .member-area-browser{min-width:0;grid-template-columns:minmax(0,1fr)}
+#pageMembers.mi-open .member-area-browser>:is(.search,#memberAreaList){display:none!important}
+#pageMembers .mi-head,#pageMembers .mi-row{display:flex;gap:8px;align-items:center}
+#pageMembers .mi-head{justify-content:space-between}
+#pageMembers .mi-head h2,#pageMembers .mi-head h3{margin:0 auto 0 0;line-height:1.45;overflow-wrap:anywhere;font-size:18px}
+#pageMembers .mi-head h3{font-size:16px}
+#pageMembers .mi-btn,#pageMembers .mi-tab,#pageMembers .mi-photo,#pageMembers .mi-person{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;font:inherit;font-size:14px;font-weight:800;border:none;line-height:1.45;color:var(--mi-ink);background:var(--mi-soft);border-radius:11px;padding:8px 11px;min-height:38px}
+#pageMembers .mi-btn{flex-shrink:0}
+#pageMembers .mi-btn:disabled,#pageMembers .mi-tab:disabled{opacity:.52;cursor:default}
+#pageMembers .mi-btn:hover{filter:brightness(.955)}
+#pageMembers .mi-btn.mi-clear{background:transparent;padding-inline:2px}
+#pageMembers .mi-primary{color:white;background:#007689}
+#pageMembers .mi-remove{color:#b12640;background:#fff0f2}
+#pageMembers .mi-btn i,#pageMembers .mi-info i,#pageMembers .mi-head i,#pageMembers .mi-row i{font-size:18px;line-height:1;flex:none}
+#pageMembers :is(button,input,select,textarea):focus-visible{outline:2px solid var(--ps-accent);outline-offset:-2px}
+#pageMembers #editorMemberCarousel{max-width:100%;min-width:0}
+#pageMembers #editorMemberCarousel .editor-member-card[aria-pressed=true]{border-color:#58dddd!important;box-shadow:inset 0 0 0 2px #00798a!important}
+#pageMembers #editorMemberCarousel .editor-member-card:last-child{scroll-snap-align:end!important}
+#memberWorkspacePanel,#miDialog{background:var(--ps-surface);color:var(--ps-text);border:0;border-radius:23px;padding:var(--mi-gap);min-width:0;overflow-wrap:anywhere}
+#memberWorkspacePanel{width:100%}
+#miTabs{display:grid;position:relative;isolation:isolate;grid-template-columns:1fr 1fr;gap:3px;background:var(--ps-control);padding:4px;border-radius:14px;margin-inline:-4px}
+#miTabs:before{content:"";position:absolute;z-index:-1;inset:4px auto 4px 4px;width:calc((100% - 11px)/2);background:var(--ps-surface);border-radius:11px;box-shadow:0 1px 6px #00263220;transition:transform .22s ease}
+#miTabs.mi-all:before{transform:translateX(calc(100% + 3px))}
+#pageMembers .mi-tab{background:none;padding:6px 2px;gap:4px;min-width:0;color:var(--ps-control-text)}
+#pageMembers .mi-tab[aria-selected=true]{color:var(--mi-ink)}
+#pageMembers .mi-count,#pageMembers .mi-tag{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--mi-ink);background:var(--mi-soft);padding:2px 7px;border-radius:10px;font-size:12px;font-weight:700}
+#pageMembers .mi-tag i{font-size:14px}
+#pageMembers .mi-identity{display:flex;align-items:center;gap:12px;padding:21px 0 18px}
+#pageMembers .mi-bio{min-width:0;flex:1}
+#pageMembers .mi-name{font-size:20px;line-height:1.4;margin:0 0 3px;overflow-wrap:anywhere}
+#pageMembers .mi-avatar{display:grid;place-items:center;overflow:hidden;width:42px;height:42px;border-radius:50%;flex:none;padding:0;background:var(--mi-soft);color:var(--mi-ink);font-weight:900;border:0}
+#pageMembers button.mi-avatar{cursor:pointer}
+#pageMembers .mi-avatar.mi-portrait{height:70px;width:70px;box-shadow:0 0 0 2px #55cacc;border:2px solid var(--ps-surface);font-size:23px}
+#pageMembers .mi-avatar img,#pageMembers .mi-photo img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}
+#pageMembers .mi-info{border-block:1px solid var(--ps-line);padding-block:8px}
+#pageMembers .mi-info .mi-row{min-height:41px;font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+#pageMembers .mi-info span{display:flex;align-items:center;gap:8px;color:var(--ps-muted)}
+#pageMembers .mi-info b{text-align:right;overflow-wrap:anywhere}
+#pageMembers .mi-pad{padding:12px 0 8px}
+#pageMembers .mi-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#pageMembers .mi-photo{position:relative;display:block;overflow:hidden;padding:0;aspect-ratio:1;width:100%;min-height:0;border-radius:13px}
+#pageMembers .mi-photo span{position:absolute;bottom:4px;right:4px;background:#00697a;color:white;border-radius:50%;font-size:12px;width:19px;height:19px;display:grid;place-items:center}
+#pageMembers .mi-photo[aria-current=true]{outline:2px solid var(--mi-ink);outline-offset:1px}
+#pageMembers .mi-hint,#memberStatus,#miError{color:var(--ps-muted);font-size:13px;line-height:1.55;margin:0}
+#memberStatus:not(:empty),#miError:not(:empty){margin-top:10px}
+#miError:not(:empty){color:var(--ps-text);font-weight:700}
+#pageMembers .mi-search{margin:4px 0 6px;padding:0 11px;border-radius:12px;background:var(--ps-control)}
+#pageMembers .mi-search input{width:100%;min-width:0;background:none;color:var(--ps-text);border:0;font:inherit;padding:10px 0}
+#pageMembers .mi-item{min-height:64px;border-bottom:1px solid var(--ps-line);padding:8px 0}
+#pageMembers .mi-item:last-child{border:none;padding-bottom:0}
+#pageMembers .mi-person{flex:1;min-width:0;justify-content:flex-start;text-align:left;background:transparent;color:var(--ps-text);gap:10px;padding:0;font-size:15px}
+#pageMembers .mi-person b{overflow-wrap:anywhere;min-width:0}
+#pageMembers .mi-person small{display:block;color:var(--ps-muted);font-size:13px;font-weight:500}
+#miDialog{width:min(calc(100% - 24px),390px);max-height:90vh;max-height:90dvh;overscroll-behavior:contain;box-shadow:0 16px 70px #00232b55}
+#miDialog::backdrop{background:#001d2bb0;backdrop-filter:blur(3px)}
+#miDialog .mi-head{margin-bottom:14px}
+#miDialog .mi-full{display:block;width:100%;border-radius:14px;max-height:48vh;object-fit:contain;background:var(--ps-control)}
+#miDialog .mi-strip{display:flex;overflow-x:auto;gap:8px;padding:4px;margin:9px -3px}
+#miDialog .mi-strip .mi-photo{flex:0 0 55px}
+#miDialog form label{display:block;font-weight:700;font-size:14px;margin-top:10px;flex:1;min-width:0}
+#miDialog form input:not([type=file]),#miDialog select,#miDialog textarea{display:block;width:100%;min-width:0;padding:10px;border:1px solid var(--ps-line);background:var(--ps-control);color:var(--ps-text);border-radius:11px;margin-top:5px;font:inherit;font-size:16px}
+html[data-theme-mode=dark] #miDialog{color-scheme:dark}
+#miDialog #miMonth{appearance:none;-webkit-appearance:none;padding-right:25px;background:linear-gradient(45deg,transparent 50%,var(--mi-ink) 50%) right 15px top 50% / 5px 5px no-repeat,linear-gradient(135deg,var(--mi-ink) 50%,transparent 50%) right 10px top 50% / 5px 5px no-repeat,var(--ps-control)}
+#miDialog #miMonth option{background:var(--ps-surface);color:var(--ps-text)}
+#miDialog .mi-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:16px}
+#miDialog .mi-remove{margin-right:auto}
+#miDialog .mi-actions .mi-btn{padding-inline:10px}
+@media(max-width:390px){
+ #pageMembers{--mi-gap:12px}
+ #pageMembers .mi-tab{font-size:13px;gap:3px}
+ #pageMembers .mi-avatar.mi-portrait{height:56px;width:56px}
+ #pageMembers .mi-identity{gap:9px}
+ #pageMembers .mi-btn{padding-inline:8px;font-size:13px}
+ #pageMembers .mi-name{font-size:18px}
+ #pageMembers .mi-head{gap:5px}
+ #pageMembers .mi-head h2{font-size:16px}
+}
+@media(max-width:350px){#miTabs .mi-count{display:none}#pageMembers .mi-tab{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#miTabs:before{transition:none}}
+}
 </style>
 </head>
 <body>
@@ -1549,10 +1598,25 @@ html[data-pi-layout=pro] #pageAccount .pro-profile .avatar-edit-btn i::before{fi
 
   <section id="pageMembers" class="page">
     <div class="layout">
-      <div class="member-area-browser"><div id="editorMemberCarouselSection" class="home-area-carousel-section editor-member-carousel-section hidden"><div class="home-area-carousel-title"><span class="home-area-carousel-title-label">Members</span><button id="editorNewMemberBtn" class="editor-new-member-btn" type="button">New</button></div><div id="editorMemberCarousel" class="home-area-carousel"></div></div><div class="search"><i class="ri-search-eye-line"></i><input id="memberAreaSearch" class="input-dark" placeholder="Search..."></div><div id="memberAreaList" class="list"></div></div>
-      <div id="memberWorkspacePanel" class="panel glass member-workspace-panel hidden"><div class="workspace"><div class="toolbar"><button id="closeMemberWorkspaceBtn" class="glass-icon-btn manager-close-btn" type="button" aria-label="Close member workspace"><i class="ri-close-line"></i></button><div id="memberWorkspaceAvatar" class="member-workspace-avatar"></div><div class="btn-row manager-actions"><button id="editMembersBtn" class="btn primary">Edit</button><button id="saveMembersBtn" class="btn primary hidden">Save</button></div></div><div id="memberBox" class="shell"></div><div id="memberStatus" class="status"></div></div></div>
+      <div class="member-area-browser">
+        <div class="mi-head">
+          <h2 class="home-area-carousel-title-label">Members</h2>
+          <button type="button" id="closeMemberWorkspaceBtn" class="mi-btn hidden"></button>
+          <button type="button" id="editorNewMemberBtn" class="mi-btn hidden"><i data-art="plusperson" data-pi-ink="pro" aria-hidden="true"></i>New</button>
+        </div>
+        <div id="editorMemberCarouselSection" class="home-area-carousel-section editor-member-carousel-section hidden"><div id="editorMemberCarousel" class="home-area-carousel"></div></div>
+        <div class="search"><i data-art="search" data-pi-ink="pro" aria-hidden="true"></i><input id="memberAreaSearch" class="input-dark" placeholder="Search..."></div>
+        <div id="memberAreaList" class="list"></div>
+      </div>
+      <div id="memberWorkspacePanel" class="hidden">
+        <div id="miTabs" role="tablist"></div>
+        <div id="memberBox" role="tabpanel"></div>
+        <div id="memberStatus" role="status"></div>
+      </div>
     </div>
+    <dialog id="miDialog" aria-labelledby="miHeading"></dialog>
   </section>
+
   <section id="pageManager" class="page">
     <div class="layout">
       <div class="panel-body entry-sidebar">
@@ -1749,7 +1813,7 @@ html[data-pi-layout=pro] #pageAccount .pro-profile .avatar-edit-btn i::before{fi
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
-import { getDatabase, ref, onValue, get, push, set, remove, runTransaction, query as dbQuery, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+import { getDatabase, ref, onValue, get, push, set, update, remove, runTransaction, query as dbQuery, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
 
 const firebaseConfig={apiKey:"AIzaSyBzBIEv8T6OAWwbMzojQcGnX3A_12p5x_g",authDomain:"prayinfo-pro.firebaseapp.com",databaseURL:"https://prayinfo-pro-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"prayinfo-pro",storageBucket:"prayinfo-pro.firebasestorage.app",messagingSenderId:"613939763315",appId:"1:613939763315:web:218fc5fbf88ef87c06b206"};
 const ADMIN_EMAILS=["thythetopen@gmail.com"];
@@ -1767,7 +1831,8 @@ window.db = db;
 window.ref = ref;
 window.remove = remove;
 const $=id=>document.getElementById(id);
-let user=null,role="viewer",pastorActingAsEditor=false,selectedLoginRole="",registeredUser=false,allowedUsers={},allowedEmails={},pastorChurches={},fieldAreas={},entries={},deletedEntries={},auditLogs={},appBrand={...DEFAULT_APP_BRAND},appBrandEditorOpen=false,appDetailsOpen=false,storageSetupOpen=false,storageEditorOpen=false,storageEditorId="",cloudinaryStorageState={activeId:"",items:{}},recoveryOpen=false,settingsOpen=false,cloudinarySettings={cloudName:CLOUDINARY_CLOUD_NAME,uploadPreset:CLOUDINARY_UPLOAD_PRESET},currentEntryId=null,currentAreaId=null,currentChurchId=null,currentMemberAreaId=null,selectedAreaId="",selectedChurchId="",resolvedPastorChurchId="",selectedParticipants=[],availableMembers=[],prayerRequests=[],unsubscribeFns=[],scopedUnsubscribeFns=[],entryUnsubscribeFns=[],deletedEntryUnsubscribeFns=[],appBrandUnsubscribe=null,storageSettingsUnsubscribe=null,notificationStateUnsubscribe=null,notificationClearedAt=0,notificationReadIds=new Map(),photoLookupKeys=new Set(),scopedEntriesByArea={},scopedDeletedEntriesByArea={},pastorAreaSources={},entryAreaKey="",deletedEntryAreaKey="",pastorScopedChurchId="",memberEditMode=false,memberDirty=false,memberWorkspaceOpen=false,areaMembersOpen=false,formDirty=false,formListPreviewEntryId="",formListPreviewEditing=false,formListPreviewDirty=false,formListAreaFilterId="",formsPopupAreaId="",formsPopupYear=new Date().getFullYear(),missingExpandedWeeks={},viewedEntryLogKeys=new Set(),refreshQueued=false,dataHydrated=false,dataSkeletonStartedAt=0;
+let miSelected=null,miTab=1,miQuery="",miActive=null;
+let user=null,role="viewer",pastorActingAsEditor=false,selectedLoginRole="",registeredUser=false,allowedUsers={},allowedEmails={},pastorChurches={},fieldAreas={},entries={},deletedEntries={},auditLogs={},appBrand={...DEFAULT_APP_BRAND},appBrandEditorOpen=false,appDetailsOpen=false,storageSetupOpen=false,storageEditorOpen=false,storageEditorId="",cloudinaryStorageState={activeId:"",items:{}},recoveryOpen=false,settingsOpen=false,cloudinarySettings={cloudName:CLOUDINARY_CLOUD_NAME,uploadPreset:CLOUDINARY_UPLOAD_PRESET},currentEntryId=null,currentAreaId=null,currentChurchId=null,currentMemberAreaId=null,selectedAreaId="",selectedChurchId="",resolvedPastorChurchId="",selectedParticipants=[],availableMembers=[],prayerRequests=[],unsubscribeFns=[],scopedUnsubscribeFns=[],entryUnsubscribeFns=[],deletedEntryUnsubscribeFns=[],appBrandUnsubscribe=null,storageSettingsUnsubscribe=null,notificationStateUnsubscribe=null,notificationClearedAt=0,notificationReadIds=new Map(),photoLookupKeys=new Set(),scopedEntriesByArea={},scopedDeletedEntriesByArea={},pastorAreaSources={},entryAreaKey="",deletedEntryAreaKey="",pastorScopedChurchId="",memberWorkspaceOpen=false,areaMembersOpen=false,formDirty=false,formListPreviewEntryId="",formListPreviewEditing=false,formListPreviewDirty=false,formListAreaFilterId="",formsPopupAreaId="",formsPopupYear=new Date().getFullYear(),missingExpandedWeeks={},viewedEntryLogKeys=new Set(),refreshQueued=false,dataHydrated=false,dataSkeletonStartedAt=0;
 
 const LANGUAGE_STORAGE_KEY="prayinfoLanguage";
 const THEME_STORAGE_KEY="prayinfoTheme";
@@ -1821,7 +1886,7 @@ function applyLanguage(){
     ["#homeRoleLabel","yourRole"],[".pro-summary-card:nth-child(1) small","reports"],[".pro-summary-card:nth-child(2) small","areas"],[".pro-summary-card:nth-child(3) small","members"],
     [".pro-action[data-go='formList'] b","forms"],[".pro-action[data-go='members'] b","members"],[".pro-action[data-go='dashboard'] b","dashboard"],[".pro-action[data-go='manager'] b","manage"],
     ["#homeAreaCarouselSection .home-area-carousel-title","areas"],["#homeEditorMemberCarouselSection .home-area-carousel-title","members"],[".pro-pill[data-go='pastor'] span","pastor"],[".pro-pill[data-go='dashboard'] span","activity"],["#homeGroupManagersBtn span","groupManagers"],[".pro-pill[data-go='manageChurch'] span","church"],[".pro-home-section-title","reportsManagement"],
-    ["#pageFormList .form-list-title","forms"],["#formListAreaCarouselSection .home-area-carousel-title","areas"],["#editorMemberCarouselSection .home-area-carousel-title-label","members"],["#pageForm .empty div","selectForm"],
+    ["#pageFormList .form-list-title","forms"],["#formListAreaCarouselSection .home-area-carousel-title","areas"],["#pageMembers .home-area-carousel-title-label","members"],["#pageForm .empty div","selectForm"],
     ["#pageDashboard .stat:nth-child(1) small","entries"],["#pageDashboard .stat:nth-child(2) small","areas"],["#pageDashboard .stat:nth-child(3) small","members"],["#pageDashboard .stat:nth-child(4) small","logs"],["#pageDashboard .panel-head-actions h3","recentActivity"],["#pageDashboard .dash-grid .panel:nth-child(2) h3","overview"],
     ["#pageAccount .pro-account-list>.pro-account-row:nth-child(1)>span","role"],["#pageAccount .pro-account-list>.pro-account-row:nth-child(2)>span","church"],["#accountAppBrandRow>span","app"],["#accountStorageRow>span","storage"],["#accountRecoveryRow>span","recovery"],["#accountSettingsRow>span","settings"],["#accountRecoveryPanel .settings-head h3","deletedForms"],["#accountSettingsTitle","appearance"],["#appearanceIntro","chooseTheme"],["#rippleTouchTitle","rippleTouch"],["#rippleTouchCopy","rippleTouchCopy"],["#rippleSmallLabel","small"],["#rippleDefaultLabel","defaultSize"],["#rippleLargeLabel","large"],
     [".bottom-tab[data-go='home'] span","home"],["#bottomMembers span","member"],[".bottom-tab.create-tab span","createForm"],[".bottom-tab[data-go='account'] span","account"],
@@ -1835,7 +1900,7 @@ function applyLanguage(){
   if(googleLoginLabel)googleLoginLabel.textContent=t("continueGoogle");
   const placeholders=[["memberAreaSearch","search"],["areaSearch","search"],["churchSearch","search"],["pastorSearch","search"],["formListSearch","search"]];
   placeholders.forEach(([id,key])=>{if($(id))$(id).placeholder=t(key)});
-  [["formListNewBtn","new"],["editFormListPreviewBtn","edit"],["deleteFormListPreviewBtn","delete"],["exportFormListPreviewBtn","exportPdf"],["newEntryBtn","new"],["saveEntryBtn","save"],["deleteEntryBtn","delete"],["exportBtn","exportPdf"],["paperExitFullscreenBtn","exit"],["bottomSaveEntryBtn","save"],["toggleAreaSearchBtn","searchAction"],["openNewAreaBtn","newArea"],["newAreaBtn","newArea"],["saveAreaBtn","save"],["deleteAreaBtn","delete"],["editorNewMemberBtn","new"],["editMembersBtn","edit"],["saveMembersBtn","save"],["openNewChurchBtn","newChurch"],["newChurchBtn","newChurch"],["saveChurchBtn","save"],["deleteChurchBtn","delete"],["clearActivityBtn","clearActivity"],["accountLogoutBtn","signOut"]].forEach(([id,key])=>setControlLabel(id,key));
+  [["formListNewBtn","new"],["editFormListPreviewBtn","edit"],["deleteFormListPreviewBtn","delete"],["exportFormListPreviewBtn","exportPdf"],["newEntryBtn","new"],["saveEntryBtn","save"],["deleteEntryBtn","delete"],["exportBtn","exportPdf"],["paperExitFullscreenBtn","exit"],["bottomSaveEntryBtn","save"],["toggleAreaSearchBtn","searchAction"],["openNewAreaBtn","newArea"],["newAreaBtn","newArea"],["saveAreaBtn","save"],["deleteAreaBtn","delete"],["editorNewMemberBtn","new"],["openNewChurchBtn","newChurch"],["newChurchBtn","newChurch"],["saveChurchBtn","save"],["deleteChurchBtn","delete"],["clearActivityBtn","clearActivity"],["accountLogoutBtn","signOut"]].forEach(([id,key])=>setControlLabel(id,key));
   setControlLabel("saveFormListPreviewBtn",formListPreviewDirty?"update":"save");
   const bottomSubmit=$("bottomSubmitEntryBtn");
   if(bottomSubmit)setControlLabel("bottomSubmitEntryBtn",bottomSubmit.classList.contains("submitted")?"submitted":"submit");
@@ -1864,7 +1929,7 @@ appearanceUI.refresh();
 function setAppLanguage(language){
   appLanguage=language==="kh"?"kh":"en";
   try{localStorage.setItem(LANGUAGE_STORAGE_KEY,appLanguage)}catch(e){}
-  if(user){updateNavTabs();updateProUI();renderAreaList();renderFormList();renderStorageSetup(false);renderRecoveryPanel();updateAccess();renderFormApprovalUI();if(!$("editorFormsOverlay")?.classList.contains("hidden"))renderFormsPopup()}
+  if(user){updateNavTabs();updateProUI();renderAreaList();renderMemberAreaList();renderMemberManager();renderFormList();renderStorageSetup(false);renderRecoveryPanel();updateAccess();renderFormApprovalUI();if(!$("editorFormsOverlay")?.classList.contains("hidden"))renderFormsPopup()}
   applyLanguage();
 }
 
@@ -2908,10 +2973,8 @@ function togglePastorMyAreaMode(){
   currentEntryId=null;
   currentAreaId=null;
   currentMemberAreaId=null;
-  memberWorkspaceOpen=false;
-  memberEditMode=false;
+  closeMemberWorkspace(false);
   $("managerWorkspacePanel")?.classList.add("hidden");
-  $("memberWorkspacePanel")?.classList.add("hidden");
   selectedAreaId=pastorActingAsEditor?(getOwnedAreaIds()[0]||""):"";
   formListAreaFilterId=pastorActingAsEditor?selectedAreaId:"";
   subscribeEntriesForAreaIds(Object.keys(fieldAreas||{}));
@@ -3063,6 +3126,7 @@ const appearanceUI=(()=>{
   .filter(rule=>rule.style?.getPropertyValue('--pi-art'))
   .map(rule=>({style:rule.style,original:rule.style.getPropertyValue('--pi-art'),
     danger:/data-art="(bin|warn|cross)"/.test(rule.selectorText)}));
+ for(const {style,original} of artwork)style.setProperty('--mi-art',original);
  let appliedPalette='';
  function colorIcons(){
   const mode=(draft||current).iconColor;
@@ -3463,11 +3527,13 @@ async function uploadProfileImage(event){
 
 onAuthStateChanged(auth,async u=>{
   clearSubscriptions();
+  closeMemberWorkspace(false);
+  currentMemberAreaId=null;
   user=u;
   photoLookupKeys=new Set();
   updatePostSermonHeader();
   if(!u){
-    role="viewer";pastorActingAsEditor=false;registeredUser=false;allowedUsers={};allowedEmails={};pastorChurches={};fieldAreas={};entries={};deletedEntries={};auditLogs={};notificationClearedAt=0;notificationReadIds=new Map();photoLookupKeys=new Set();cloudinarySettings={cloudName:CLOUDINARY_CLOUD_NAME,uploadPreset:CLOUDINARY_UPLOAD_PRESET};cloudinaryStorageState={activeId:"",items:{}};storageSetupOpen=false;storageEditorOpen=false;storageEditorId="";appDetailsOpen=false;recoveryOpen=false;settingsOpen=false;currentEntryId=null;currentAreaId=null;currentChurchId=null;currentMemberAreaId=null;selectedChurchId="";resolvedPastorChurchId="";formListAreaFilterId="";memberEditMode=false;memberWorkspaceOpen=false;appBrandEditorOpen=false;dataHydrated=false;
+    role="viewer";pastorActingAsEditor=false;registeredUser=false;allowedUsers={};allowedEmails={};pastorChurches={};fieldAreas={};entries={};deletedEntries={};auditLogs={};notificationClearedAt=0;notificationReadIds=new Map();photoLookupKeys=new Set();cloudinarySettings={cloudName:CLOUDINARY_CLOUD_NAME,uploadPreset:CLOUDINARY_UPLOAD_PRESET};cloudinaryStorageState={activeId:"",items:{}};storageSetupOpen=false;storageEditorOpen=false;storageEditorId="";appDetailsOpen=false;recoveryOpen=false;settingsOpen=false;currentEntryId=null;currentAreaId=null;currentChurchId=null;currentMemberAreaId=null;selectedChurchId="";resolvedPastorChurchId="";formListAreaFilterId="";appBrandEditorOpen=false;dataHydrated=false;
     $("accountStorageSetup")?.classList.add("hidden");$("appDetailsOverlay")?.classList.add("hidden");$("accountSettingsOverlay")?.classList.add("hidden");syncAccountModalLock();
     $("loginScreen").classList.remove("hidden");
     $("app").classList.add("hidden");
@@ -4643,6 +4709,7 @@ $("exportBtn").onclick=()=>{
 
 const KHMER_MONTHS=["មករា","កុម្ភៈ","មិនា","មេសា","ឧសភា","មិថុនា","កក្កដា","សីហា","កញ្ញា","តុលា","វិច្ឆិកា","ធ្នូ"];function monthOptions(value){let current=String(value||"");return `<option value="">ខែ</option>`+KHMER_MONTHS.map((m,i)=>`<option value="${i+1}"${current===String(i+1)||current===m?" selected":""}>${m}</option>`).join("")}
 function switchToChurch(id){
+  closeMemberWorkspace(false);
   selectedChurchId=id||"";
   currentEntryId=null;
   currentAreaId=null;
@@ -4773,24 +4840,157 @@ $("deleteChurchBtn")?.addEventListener("click",async()=>{
   await remove(ref(db,`pastorChurches/${currentChurchId}`));
   delete pastorChurches[currentChurchId];currentChurchId=null;selectedChurchId="";renderChurchList();renderChurchManager();renderSwitchChurchList();queueRefreshAfterDataChange();$("deleteChurchBtn")?.classList.add("hidden");closeChurchWorkspace(false);status($("churchStatus"),"Deleted.",true);
 });
-function closeMemberWorkspace(renderList=true){memberWorkspaceOpen=false;memberEditMode=false;$("memberWorkspacePanel")?.classList.add("hidden");status($("memberStatus"),"");if(renderList)renderMemberAreaList()}
-function openMemberWorkspace(areaId){if(!getViewableMemberAreaIds().includes(areaId))return;currentMemberAreaId=areaId;memberWorkspaceOpen=true;memberEditMode=false;$("memberWorkspacePanel")?.classList.remove("hidden");renderMemberAreaList();renderMemberManager()}
-function addNewEditorMember(){
-  if(!isEditor())return;
-  const editableIds=getEditableAreaIds().sort((a,b)=>(fieldAreas[a]?.name||"").localeCompare(fieldAreas[b]?.name||""));
-  const areaId=editableIds.includes(currentMemberAreaId)?currentMemberAreaId:editableIds[0];
-  if(!areaId)return;
-  openMemberWorkspace(areaId);
-  status($("memberStatus"),"");
-  addOwnMemberRow("",true);
-  requestAnimationFrame(()=>document.querySelector("#ownMembersBox .member-row.editing:last-child .own-mem")?.focus());
+// Both directories use the original member keys. Sorting a birthday card never changes its target.
+function miText(en,kh){return appLanguage==="kh"?kh:en}
+function miEscape(value){return String(value??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")}
+function miIcon(name){return `<i data-pi-ink="pro" data-art="${name}" aria-hidden="true"></i>`}
+function miButton(action,label,icon="",style="",title=""){
+  return `<button type="button" class="mi-btn ${style}" data-mi="${action}" ${title?'aria-label="'+miEscape(title)+'"':""}>${icon?miIcon(icon):""}${label}</button>`;
 }
-$("editorNewMemberBtn")?.addEventListener("click",addNewEditorMember);
-function openEditorMemberFromCarousel(areaId,memberIndex){if(!$("pageMembers")?.classList.contains("active"))showPage("members");openMemberWorkspace(areaId);requestAnimationFrame(()=>{const row=document.querySelectorAll("#ownMembersBox .member-row")[memberIndex];row?.scrollIntoView({behavior:"smooth",block:"center"})})}
+function miCanView(id){
+  return !!(user&&canUseMembersPage()&&fieldAreas[id]&&canViewArea(id));
+}
+function miCanEdit(id){return miCanView(id)&&canEditMemberArea(id)}
+function miRecord(value){return typeof value==="string"?{name:value}:value||{}}
+function miURL(url){
+  if(typeof url!=="string")return "";
+  try{return new URL(url).protocol==="https:"?url:""}catch{return ""}
+}
+function miPhotos(data){
+  const gallery=Array.isArray(data.galleryURLs)?data.galleryURLs:[];
+  return [...new Set([...gallery,data.photoURL].map(miURL).filter(Boolean))];
+}
+function miPrimary(data){
+  const photo=miURL(data.photoURL)||miPhotos(data)[0];
+  if(photo)return photo;
+  if(data.email)return miURL(getUserPhotoURL(data.uid,data.email));
+  return data.uid?miURL(allowedUsers[data.uid]?.photoURL):"";
+}
+function miBirthday(data,short=false){
+  const day=data.birthDay||"",index=memberBirthMonthNumber(data);
+  let month=data.birthMonth||"";
+  if(index)month=appLanguage==="kh"?KHMER_MONTHS[index-1]:new Date(2000,index-1,1).toLocaleString("en",{month:short?"short":"long"});
+  return [day,month].filter(Boolean).join(" ")||"—";
+}
+function miAvatar(data,large=false,clickable=false){
+  const src=miPrimary(data),tag=clickable?"button":"span";
+  const props=clickable?`type="button" data-mi="portrait" aria-label="${miText("View photo","មើលរូប")}"`:"";
+  return `<${tag} ${props} class="mi-avatar ${large?"mi-portrait":""}">${src?`<img src="${miEscape(src)}" alt="${miEscape(avatarInitial(data.name))}" referrerpolicy="no-referrer">`:miEscape(avatarInitial(data.name||"",""))}</${tag}>`;
+}
+function closeMemberWorkspace(renderList=true){
+  miCloseDialog();
+  memberWorkspaceOpen=false;miSelected=null;miQuery="";miTab=1;
+  $("pageMembers").classList.remove("mi-open");$("memberWorkspacePanel").classList.add("hidden");
+  $("closeMemberWorkspaceBtn").classList.add("hidden");
+  clearNode($("memberBox"));clearNode($("miTabs"));clearNode($("memberStatus"));
+  if(renderList)renderMemberAreaList();
+}
+function openMemberWorkspace(areaId,memberId=null){
+  if(!miCanView(areaId))return;
+  if(memberId!==null&&!Object.hasOwn(fieldAreas[areaId].members||{},memberId))return;
+  if(miActive)miCloseDialog();
+  currentMemberAreaId=areaId;memberWorkspaceOpen=true;miSelected=memberId;miTab=memberId===null?1:0;miQuery="";
+  clearNode($("memberStatus"));renderMemberAreaList();renderMemberManager();window.scrollTo(0,0);
+}
+function openEditorMemberFromCarousel(areaId,memberId){
+  if(!miCanView(areaId))return;
+  if(!$("pageMembers").classList.contains("active"))showPage("members");
+  openMemberWorkspace(areaId,memberId);
+}
+function miSelectTab(tab){
+  if(tab===0&&miSelected===null)return;
+  miTab=tab;clearNode($("memberStatus"));renderMemberManager();
+  $("miTab"+tab)?.focus({preventScroll:true});
+}
+function renderMemberManager(){
+  const areaId=currentMemberAreaId;
+  if(!memberWorkspaceOpen||!miCanView(areaId)){closeMemberWorkspace(false);return}
+  const area=fieldAreas[areaId],members=area.members||{},keys=Object.keys(members);
+  if(miActive&&!miCurrent(miActive))miCloseDialog();
+  if(miSelected!==null&&!Object.hasOwn(members,miSelected)){miSelected=null;miTab=1}
+  if(miSelected===null)miSelected=keys[0]??null;
+  if(!keys.length)miTab=1;
+  $("pageMembers").classList.add("mi-open");$("memberWorkspacePanel").classList.remove("hidden");
+  $("closeMemberWorkspaceBtn").classList.remove("hidden");
+  $("closeMemberWorkspaceBtn").innerHTML=miIcon("map")+t("areas");
+  const tabs=$("miTabs"),box=$("memberBox");
+  tabs.classList.toggle("mi-all",miTab===1);
+  tabs.setAttribute("aria-label",t("members"));
+  tabs.innerHTML=[miText("Member details","ព័ត៌មានសមាជិក"),miText("All members","សមាជិកទាំងអស់")].map((label,i)=>
+    `<button type="button" class="mi-tab" id="miTab${i}" role="tab" aria-controls="memberBox" aria-selected="${i===miTab}" tabindex="${i===miTab?0:-1}" ${!keys.length&&!i?"disabled":""}>
+      ${i===miTab?miIcon("checkmark"):""}${label}${i?`<span class="mi-count">${keys.length}</span>`:""}</button>`).join("");
+  box.setAttribute("aria-labelledby","miTab"+miTab);
+  const editable=miCanEdit(areaId);
+  const leader=area.pastorName||area.ownerName||"—";
+  const selected=miSelected;
+  for(const card of document.querySelectorAll("#editorMemberCarousel .editor-member-card")){
+    card.setAttribute("aria-pressed",String(!miTab&&card.dataset.area===areaId&&card.dataset.member===selected));
+  }
+  if(!miTab){
+    const m=miRecord(members[selected]),photos=miPhotos(m);
+    const line=(icon,label,value)=>`<div class="mi-row"><span>${miIcon(icon)}${label}</span><b>${miEscape(value||"—")}</b></div>`;
+    box.innerHTML=`<div class="mi-identity">${miAvatar(m,true,!!photos.length)}
+      <div class="mi-bio"><h3 class="mi-name">${miEscape(m.name)}</h3>
+      <span class="mi-tag">${isMemberBirthdayThisMonth(m)?miIcon("cake")+miText("Birthday this month","ខួបកំណើតខែនេះ"):miIcon("account")+miText("Member","សមាជិក")}</span></div>
+      ${editable?miButton("edit",t("edit"),"edit"):""}</div>
+      <div class="mi-info">${line("cake",miText("Birthday","ថ្ងៃកំណើត"),miBirthday(m))}
+      ${line("map",miText("Area","វាលស្មៅ"),area.name)}${line("pastor",miText("Area leader","អ្នកគង្វាល"),leader)}</div>
+      <div class="mi-head mi-pad"><h3>${miText("Photos","រូបភាព")} <span class="mi-count">${photos.length}</span></h3>
+      ${editable?miButton("addPhotos",miText("Add photos","បន្ថែមរូប"),"camera","mi-clear"):""}</div>
+      ${photos.length?`<div class="mi-gallery">${miThumbs(m)}</div>`:`<p class="mi-hint">${miText("No photos yet.","មិនទាន់មានរូបភាព។")}</p>`}`;
+    return;
+  }
+  const input=$("miSearch"),active=input&&input===document.activeElement,caret=input?.selectionStart;
+  box.innerHTML=`<div class="mi-head mi-pad"><div class="mi-bio"><h3>${miEscape(area.name)}</h3>
+      <p class="mi-hint">${miText("Area leader","អ្នកគង្វាល")} · ${miEscape(leader)}</p></div>
+      ${editable?miButton("paste",miText("Paste list","បិទភ្ជាប់បញ្ជី"),"note","mi-clear"):""}</div>
+    <label class="mi-row mi-search">${miIcon("search")}<input type="search" id="miSearch" placeholder="${miText("Search members","ស្វែងរកសមាជិក")}" aria-label="${miText("Search members","ស្វែងរកសមាជិក")}"></label>
+    <div id="miList"></div>`;
+  const search=$("miSearch");
+  search.value=miQuery;search.oninput=()=>{miQuery=search.value;miList()};
+  if(active){search.focus({preventScroll:true});search.setSelectionRange(caret,caret)}
+  miList();
+}
+function miList(){
+  if(!miCanView(currentMemberAreaId))return;
+  const entries=Object.entries(fieldAreas[currentMemberAreaId].members||{}),q=miQuery.trim().toLowerCase();
+  const editable=miCanEdit(currentMemberAreaId);
+  $("miList").innerHTML=entries.map(([key,value])=>{
+    const m=miRecord(value);
+    if(q&&!String(m.name||"").toLowerCase().includes(q))return "";
+    return `<div class="mi-row mi-item" data-id="${miEscape(key)}">
+      <button type="button" class="mi-person" data-mi="open">${miAvatar(m)}<b>${miEscape(m.name)}<small>${miEscape(miBirthday(m))}</small></b>${isMemberBirthdayThisMonth(m)?miIcon("cake"):""}</button>
+      ${editable?miButton("edit","","edit","",t("edit")+" "+m.name):""}</div>`;
+  }).join("")||`<p class="mi-hint mi-pad">${miText("No members found.","រកមិនឃើញសមាជិក។")}</p>`;
+}
+$("miTabs").onclick=e=>{const b=e.target.closest(".mi-tab");if(b)miSelectTab(b.id==="miTab0"?0:1)};
+$("miTabs").onkeydown=e=>{
+  if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();miSelectTab(e.key==="Home"?0:e.key==="End"?1:1-miTab)}
+};
+$("memberAreaSearch").oninput=renderMemberAreaList;
+$("closeMemberWorkspaceBtn").onclick=()=>{closeMemberWorkspace();window.scrollTo(0,0)};
+$("editorNewMemberBtn").onclick=()=>{
+  const id=miCanEdit(currentMemberAreaId)?currentMemberAreaId:getEditableAreaIds().find(miCanEdit);
+  if(!miCanEdit(id))return;
+  if(!memberWorkspaceOpen)openMemberWorkspace(id);
+  miEdit(null);
+};
+$("memberBox").onclick=e=>{
+  const btn=e.target.closest("button");if(!btn||!miCanView(currentMemberAreaId))return;
+  const id=btn.closest(".mi-item")?.dataset.id??miSelected;
+  if(btn.dataset.mi==="open")openMemberWorkspace(currentMemberAreaId,id);
+  if(btn.dataset.mi==="edit")miEdit(id);
+  if(btn.dataset.mi==="paste")miPaste();
+  if(btn.dataset.mi==="addPhotos")miUploadDialog(id);
+  if(btn.dataset.mi==="portrait")miViewer(id,miPrimary(miRecord(fieldAreas[currentMemberAreaId].members[id])));
+  if(btn.dataset.index!==undefined)miViewer(id,+btn.dataset.index);
+};
 function renderEditorMemberCarousel(){
   const targets=[["editorMemberCarouselSection","editorMemberCarousel"],["homeEditorMemberCarouselSection","homeEditorMemberCarousel"]];
   const newMemberBtn=$("editorNewMemberBtn");
-  if(newMemberBtn)newMemberBtn.disabled=!isEditor()||!getEditableAreaIds().length;
+  const showNew=memberWorkspaceOpen?miCanEdit(currentMemberAreaId):isEditor()&&getEditableAreaIds().some(miCanEdit);
+  newMemberBtn.classList.toggle("hidden",!showNew);
+  newMemberBtn.disabled=!showNew;
   targets.forEach(([sectionId,boxId])=>{
     const section=$(sectionId),box=$(boxId);
     if(!section||!box)return;
@@ -4801,47 +5001,78 @@ function renderEditorMemberCarousel(){
 }
 function renderEditorMemberCarouselCards(box){
   const areas=getEditableAreaIds().map(id=>[id,fieldAreas[id]||{}]).sort((a,b)=>(a[1].name||"").localeCompare(b[1].name||""));
+  const left=box.scrollLeft;
   clearNode(box);
   const memberCards=[];
   areas.forEach(([areaId,area],areaIndex)=>Object.entries(area.members||{}).forEach(([memberId,member],memberIndex)=>{
+    member=miRecord(member);
     memberCards.push({areaId,area,areaIndex,memberId,member,memberIndex,birthdayThisMonth:isMemberBirthdayThisMonth(member)});
   }));
   memberCards.sort((a,b)=>Number(b.birthdayThisMonth)-Number(a.birthdayThisMonth)||a.areaIndex-b.areaIndex||a.memberIndex-b.memberIndex);
-  memberCards.forEach(({areaId,area,memberId,member,memberIndex,birthdayThisMonth})=>{
+  memberCards.forEach(({areaId,area,memberId,member,birthdayThisMonth})=>{
     const card=document.createElement("button");
     card.type="button";
     card.className=`home-area-card editor-member-card${birthdayThisMonth?" birthday-member-card":""}`;
     card.title=`${member.name||"Member"} • ${area.name||"Area"}`;
     const avatar=document.createElement("div");
     avatar.className="home-area-avatar";
-    const photo=member.photoURL||getUserPhotoURL(member.uid,member.email||"");
+    const photo=miPrimary(member);
     if(photo)renderAvatar(avatar,member.name,member.email,photo);
     else{avatar.textContent=shortAvatarText(member.name||"Member");avatar.style.background=avatarColor(`${areaId}-${memberId}-${member.name||""}`)}
     appendTextNode(card,"span","home-area-name",member.name||"Member");
-    appendTextNode(card,"span","editor-member-date",memberDateLabel(member));
+    appendTextNode(card,"span","editor-member-date",miBirthday(member,true));
     card.prepend(avatar);
     if(birthdayThisMonth){
       const cake=document.createElement("i");
       cake.className="ri-cake-2-line birthday-cake-icon";
       cake.setAttribute("aria-hidden","true");
       card.appendChild(cake);
-      card.setAttribute("aria-label",`${member.name||"Member"}, birthday this month, ${memberDateLabel(member)}`);
+      card.setAttribute("aria-label",`${member.name||"Member"}, ${miText("birthday this month","ខួបកំណើតខែនេះ")}, ${miBirthday(member,true)}`);
     }
-    card.onclick=()=>openEditorMemberFromCarousel(areaId,memberIndex);
+    card.dataset.area=areaId;card.dataset.member=memberId;
+    if(box.id==="editorMemberCarousel"){
+      card.setAttribute("aria-pressed",String(memberWorkspaceOpen&&!miTab&&currentMemberAreaId===areaId&&miSelected===memberId));
+      const icon=card.querySelector(".birthday-cake-icon");
+      if(icon){icon.dataset.art="cake";icon.dataset.piInk="pro"}
+    }
+    card.onclick=()=>openEditorMemberFromCarousel(areaId,memberId);
     box.appendChild(card);
   });
-  if(!memberCards.length)appendTextNode(box,"div","form-list-empty","No members yet.");
+  if(!memberCards.length)appendTextNode(box,"div","form-list-empty",miText("No members yet.","មិនទាន់មានសមាជិក។"));
+  if(left)box.scrollLeft=left;
 }
-function renderMemberAreaList(){let list=$("memberAreaList");if(!list)return;renderEditorMemberCarousel();if(!(isAdmin() || isPastor() || isEditor() || isGroupManager())){clearNode(list);closeMemberWorkspace(false);return}let q=($("memberAreaSearch")?.value||"").toLowerCase();let viewableIds=getViewableMemberAreaIds();let arr=viewableIds.map(id=>({id,...fieldAreas[id]})).filter(a=>(`${a.name||""} ${a.pastorName||""}`).toLowerCase().includes(q));if(currentMemberAreaId&&!viewableIds.includes(currentMemberAreaId)){currentMemberAreaId=null;closeMemberWorkspace(false)}if(!arr.length){appendMetaEmpty(list,"មិនមានវាលស្មៅដែលបានកំណត់។");return}clearNode(list);arr.forEach(a=>{let div=document.createElement("div");div.className="panel-body entry-sidebar member-area-card"+(memberWorkspaceOpen&&a.id===currentMemberAreaId?" active":"");const avatar=document.createElement("div");avatar.className="area-card-avatar";const owner=allowedUsers[a.ownerUid]||{};renderAvatar(avatar,a.ownerName||a.pastorName||owner.name,a.ownerEmail||owner.email,getAreaOwnerPhotoURL(a));div.appendChild(avatar);const copy=document.createElement("div");copy.className="area-card-copy";appendTextNode(copy,"div","card-title",`វាលស្មៅ៖ ${a.name||""}`);appendTextNode(copy,"div","card-meta",`អ្នកគង្វាល៖ ${a.pastorName||""} • ${Object.keys(a.members||{}).length} members`);div.appendChild(copy);div.onclick=()=>openMemberWorkspace(a.id);list.appendChild(div)})}
-function getOwnMemberData(row){return{name:row.querySelector(".own-mem")?.value.trim()||"",birthDay:row.querySelector(".own-birth-day")?.value||"",birthMonth:row.querySelector(".own-birth-month")?.value||"",photoURL:row.dataset.photoUrl||""}}
-function updateMemberEditControls(){let editable=canEditMemberArea();let hasEditing=editable&&!!document.querySelector("#ownMembersBox .member-row.editing");memberEditMode=hasEditing;$("editMembersBtn")?.classList.add("hidden");$("addNewMemberEditBtn")?.classList.toggle("hidden",!editable||hasEditing);$("saveMembersBtn")?.classList.toggle("hidden",!editable||!(hasEditing||memberDirty));setControlLabel("saveMembersBtn","update");["addOwnMember","pasteOwnMembers"].forEach(id=>{if($(id))$(id).classList.toggle("hidden",!editable||!hasEditing)})}
-function showRestoreMember(data,index){let el=$("memberStatus");if(!el)return;el.textContent="";let wrap=document.createElement("span");wrap.textContent="Member removed. ";let btn=appendTextNode(wrap,"button","btn small","Redo");btn.type="button";btn.onclick=()=>{if(!canEditMemberArea())return;let box=$("ownMembersBox");addOwnMemberRow(data);let row=box.lastElementChild;if(index<box.children.length-1)box.insertBefore(row,box.children[index]);el.textContent="";updateMemberEditControls()};el.appendChild(wrap)}
-function memberDateLabel(data){
-  const day=String(data.birthDay||"").trim();
-  const rawMonth=String(data.birthMonth||"").trim();
-  const monthNumber=Number(rawMonth);
-  const month=Number.isInteger(monthNumber)&&monthNumber>=1&&monthNumber<=12?KHMER_MONTHS[monthNumber-1]:rawMonth;
-  return day&&month?`${day}/${month}`:(day||month||"No date");
+function renderMemberAreaList(){
+  const list=$("memberAreaList");
+  clearNode(list);
+  const ids=getViewableMemberAreaIds();
+  if(!canUseMembersPage()||currentMemberAreaId&&!ids.includes(currentMemberAreaId)){
+    currentMemberAreaId=null;
+    closeMemberWorkspace(false);
+  }
+  renderEditorMemberCarousel();
+  if(!canUseMembersPage()||memberWorkspaceOpen)return;
+  const q=$("memberAreaSearch").value.trim().toLowerCase();
+  ids.forEach(id=>{
+    const a=fieldAreas[id];
+    if(![a.name,a.pastorName].join(" ").toLowerCase().includes(q))return;
+    const row=document.createElement("div");
+    row.className="panel-body entry-sidebar member-area-card";
+    row.tabIndex=0;row.setAttribute("role","button");
+    const avatar=document.createElement("div");
+    avatar.className="area-card-avatar";
+    const owner=allowedUsers[a.ownerUid]||{};
+    renderAvatar(avatar,a.ownerName||a.pastorName||owner.name,a.ownerEmail||owner.email,getAreaOwnerPhotoURL(a));
+    row.appendChild(avatar);
+    const copy=document.createElement("div");
+    copy.className="area-card-copy";
+    appendTextNode(copy,"div","card-title",a.name);
+    appendTextNode(copy,"div","card-meta",`${a.pastorName||a.ownerName||"—"} · ${Object.keys(a.members||{}).length} ${miText("members","សមាជិក")}`);
+    row.appendChild(copy);
+    row.onclick=()=>openMemberWorkspace(id);
+    row.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();row.click()}};
+    list.appendChild(row);
+  });
+  if(!list.childElementCount)appendMetaEmpty(list,miText("No areas found.","រកមិនឃើញវាលស្មៅ។"));
 }
 function memberBirthMonthNumber(data={}){
   const raw=String(data.birthMonth||"").trim();
@@ -4855,125 +5086,208 @@ function memberBirthMonthNumber(data={}){
   return englishIndex>=0?englishIndex+1:0;
 }
 function isMemberBirthdayThisMonth(data={},now=new Date()){return !!String(data.birthDay||"").trim()&&memberBirthMonthNumber(data)===now.getMonth()+1}
-function refreshOwnMemberCompact(row){
-  const data=getOwnMemberData(row);
-  row.querySelector(".member-compact-name").textContent=data.name||"New member";
-  row.querySelector(".member-compact-date").textContent=memberDateLabel(data);
-  const avatar=row.querySelector(".member-photo-avatar");
-  renderAvatar(avatar,data.name||"New member","",data.photoURL);
-  if(avatar&&!data.photoURL)avatar.style.background=avatarColor(`${currentMemberAreaId||"area"}-${data.name||"member"}`);
+// Keep each dialog tied to one account, area and record, even through asynchronous uploads.
+function miCurrent(ctx){
+  return !!ctx&&ctx===miActive&&ctx.uid===user?.uid&&ctx.area===currentMemberAreaId&&memberWorkspaceOpen&&
+    miCanView(ctx.area)&&(!ctx.write||miCanEdit(ctx.area))&&(ctx.id==null||Object.hasOwn(fieldAreas[ctx.area].members||{},ctx.id)||ctx.busy);
 }
-function setOwnMemberRowEditing(row,editing){if(editing&&!canEditMemberArea())return;row.classList.toggle("editing",editing);row.querySelectorAll("input,select").forEach(input=>input.disabled=!editing);refreshOwnMemberCompact(row);updateMemberEditControls()}
-async function uploadOwnMemberPhoto(row,fileInput){
-  if(!canEditMemberArea()){fileInput.value="";return}
-  const file=fileInput.files?.[0];
-  if(!file)return;
-  if(!file.type.startsWith("image/")){status($("memberStatus"),"Choose an image file.");fileInput.value="";return}
-  if(!hasCloudinarySetup()){
-    status($("memberStatus"),"Set up Cloudinary storage first.");
-    setStorageSetupOpen(true);
-    fileInput.value="";
-    return;
-  }
-  const uploadButton=row.querySelector(".member-photo-upload");
+function miCloseDialog(){
+  const dialog=$("miDialog");
+  miActive=null;
+  if(dialog.open)dialog.close();
+  dialog.replaceChildren();
+}
+function miDialogFor(id,write,title,html){
+  const area=currentMemberAreaId;
+  if(!miCanView(area)||(write&&!miCanEdit(area)))return;
+  const original=id==null?null:fieldAreas[area].members?.[id];
+  if(id!=null&&original==null)return;
+  const ctx={uid:user.uid,area,id,original:structuredClone(original),write,busy:false};
+  miActive=ctx;
+  const dialog=$("miDialog");
+  dialog.innerHTML=`<div class="mi-head"><h2 id="miHeading">${miEscape(title)}</h2>
+    ${miButton("close","","close","",miText("Close","បិទ"))}</div>${html}<div id="miError" role="status"></div>`;
+  dialog.showModal();return ctx;
+}
+$("miDialog").oncancel=e=>{e.preventDefault();if(!miActive?.busy)miCloseDialog()};
+$("miDialog").addEventListener("click",e=>{
+  if(e.target.closest('[data-mi="close"]')&&!miActive?.busy)miCloseDialog();
+});
+function miLock(ctx,busy){
+  ctx.busy=busy;
+  if(miActive===ctx)$("miDialog").querySelectorAll("button,input,select,textarea").forEach(el=>el.disabled=busy);
+}
+function miError(ctx,message){
+  if(miActive!==ctx)return;
+  miLock(ctx,false);$("miError").textContent=message;
+}
+function miSame(a,b){
+  if(a===b)return true;
+  if(!a||!b||typeof a!=="object"||typeof b!=="object")return false;
+  return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&miSame(a[k],b[k]));
+}
+function miConflict(){return miText("This record changed. Reopen it before saving.","ទិន្នន័យបានផ្លាស់ប្ដូរ។ សូមបើកម្ដងទៀតមុនរក្សាទុក។")}
+async function miSave(ctx,patch,notice=""){
+  if(!miCurrent(ctx)||!miCanEdit(ctx.area)||!ctx.write)return;
+  miLock(ctx,true);
+  const path=`fieldAreas/${ctx.area}/members`;
   try{
-    uploadButton.disabled=true;
-    uploadButton.classList.add("uploading");
-    status($("memberStatus"),"Uploading member image...");
-    const folderArea=String(currentMemberAreaId||"unassigned").replace(/[^a-zA-Z0-9_-]/g,"_");
-    row.dataset.photoUrl=await uploadCloudinaryImage(file,`prayinfo-pro/members/${folderArea}`);
-    memberDirty=true;
-    refreshOwnMemberCompact(row);
-    updateMemberEditControls();
-    status($("memberStatus"),"Member image uploaded. Save members to keep it.",true);
-  }catch(e){
-    console.error("Member image upload failed",e);
-    status($("memberStatus"),e.message||"Member image upload failed.");
-  }finally{
-    uploadButton.disabled=false;
-    uploadButton.classList.remove("uploading");
-    fileInput.value="";
+    const id=ctx.id??push(ref(db,path)).key;
+    const removing=patch===null;
+    const result=await runTransaction(ref(db,path+"/"+id),old=>{
+      if(!miCurrent(ctx)||!miCanEdit(ctx.area)||!miSame(old,ctx.original))return;
+      return removing?null:{...miRecord(old),...patch};
+    },{applyLocally:false});
+    if(!result.committed)throw Error(miConflict());
+    if(!miCurrent(ctx))return;
+    const area=fieldAreas[ctx.area];area.members={...area.members};
+    if(removing){delete area.members[id];miSelected=null;miTab=1}
+    else{
+      area.members[id]=result.snapshot.val();miSelected=id;
+      if(ctx.id===null){miQuery="";miTab=0}
+    }
+    miCloseDialog();renderMemberAreaList();renderMemberManager();
+    $("memberStatus").textContent=notice||miText("Saved.","បានរក្សាទុក។");
+    if(removing)miUndo(ctx);
+  }catch(err){miError(ctx,err.message===miConflict()?err.message:miText("Could not save. Check your connection and permissions, then retry.","មិនអាចរក្សាទុកបាន។ សូមពិនិត្យអ៊ីនធឺណិត និងសិទ្ធិ រួចព្យាយាមម្ដងទៀត។"))}
+}
+function miUndo(ctx){
+  const statusEl=$("memberStatus");
+  statusEl.textContent=miText("Member removed. ","បានលុបសមាជិក។ ");
+  const undo=appendTextNode(statusEl,"button","mi-btn",miText("Undo","មិនធ្វើវិញ"));
+  undo.onclick=async()=>{
+    const valid=()=>ctx.uid===user?.uid&&ctx.area===currentMemberAreaId&&miCanEdit(ctx.area)&&undo.isConnected;
+    if(!valid())return;
+    undo.disabled=true;
+    try{
+      const result=await runTransaction(ref(db,`fieldAreas/${ctx.area}/members/${ctx.id}`),old=>valid()&&old==null?ctx.original:undefined,{applyLocally:false});
+      if(!result.committed)throw Error();
+      if(valid()){fieldAreas[ctx.area].members={...fieldAreas[ctx.area].members,[ctx.id]:ctx.original};openMemberWorkspace(ctx.area)}
+    }catch{if(valid()){undo.disabled=false;undo.textContent=miText("Retry undo","សាកល្បងម្ដងទៀត")}}
+  };
+}
+function miActions(extra=""){
+  return `<div class="mi-actions">${extra}${miButton("close",miText("Cancel","បោះបង់"))}<button type="submit" class="mi-btn mi-primary">${t("save")}</button></div>`;
+}
+function miEdit(id){
+  const m=miRecord(fieldAreas[currentMemberAreaId]?.members?.[id]),month=memberBirthMonthNumber(m);
+  const options=Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i+1===month?"selected":""}>${miBirthday({birthMonth:i+1})}</option>`).join("");
+  const ctx=miDialogFor(id,true,id===null?miText("New member","សមាជិកថ្មី"):miText("Edit member","កែប្រែសមាជិក"),`
+    <form id="miForm">
+      <div class="mi-row">${miAvatar(m)}<div class="mi-bio">${miEscape(fieldAreas[currentMemberAreaId].name)}</div></div>
+      <label>${miText("Name","ឈ្មោះ")}<input required id="miName" value="${miEscape(m.name)}" autocomplete="off"></label>
+      <div class="mi-row"><label>${miText("Day","ថ្ងៃកំណើត")}<input id="miDay" type="number" min="1" max="31" inputmode="numeric" value="${miEscape(m.birthDay)}"></label>
+      <label>${miText("Month","ខែកំណើត")}<select id="miMonth"><option value="">—</option>${options}</select></label></div>
+      ${miActions(id===null?"":miButton("delete",t("delete"),"","mi-remove"))}
+    </form>`);
+  if(!ctx)return;
+  const form=$("miForm");
+  const del=form.querySelector('[data-mi="delete"]');
+  if(del)del.onclick=()=>{if(confirm(miText("Remove this member?","លុបសមាជិកនេះ?")))miSave(ctx,null)};
+  form.onsubmit=e=>{
+    e.preventDefault();if(ctx.busy)return;
+    const name=$("miName").value.trim(),birthDay=$("miDay").value,birthMonth=$("miMonth").value;
+    if(!name){$("miName").value="";$("miName").reportValidity();return}
+    if(birthDay&&birthMonth&&+birthDay>new Date(2024,+birthMonth,0).getDate()){miError(ctx,miText("Choose a valid day for this month.","សូមជ្រើសថ្ងៃឱ្យត្រឹមត្រូវតាមខែ។"));return}
+    miSave(ctx,{name,birthDay,birthMonth});
+  };
+}
+function miPaste(){
+  const ctx=miDialogFor(null,true,miText("Paste list","បិទភ្ជាប់បញ្ជី"),`<form id="miForm"><label>${miText("Add one new member per line","បន្ថែមសមាជិកថ្មីម្នាក់ក្នុងមួយបន្ទាត់")}<textarea id="miNames" rows="6" required></textarea></label>${miActions()}</form>`);
+  if(!ctx)return;
+  $("miForm").onsubmit=async e=>{
+    e.preventDefault();if(!miCurrent(ctx)||ctx.busy)return;
+    const names=$("miNames").value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+    if(!names.length)return;
+    const list=ref(db,`fieldAreas/${ctx.area}/members`);
+    const additions=Object.fromEntries(names.map(name=>[push(list).key,{name}]));
+    miLock(ctx,true);
+    try{
+      await update(list,additions);
+      if(!miCurrent(ctx))return;
+      const area=fieldAreas[ctx.area];area.members={...area.members,...additions};
+      miCloseDialog();openMemberWorkspace(ctx.area);
+    }catch{miError(ctx,miText("Could not add members. Try again.","មិនអាចបន្ថែមសមាជិកបានទេ។ សូមព្យាយាមម្ដងទៀត។"))}
+  };
+}
+function miThumbs(m,index=-1){
+  const primary=miPrimary(m);
+  return miPhotos(m).map((url,i)=>`<button type="button" class="mi-photo" data-index="${i}" aria-label="${miText("Photo","រូបទី")} ${i+1}" aria-current="${index===i}">
+    <img loading="lazy" referrerpolicy="no-referrer" src="${miEscape(url)}" alt="">${primary===url?"<span>★</span>":""}</button>`).join("");
+}
+function miViewer(id,which){
+  const m=miRecord(fieldAreas[currentMemberAreaId]?.members?.[id]),urls=miPhotos(m);
+  let index=typeof which==="string"?urls.indexOf(which):which;
+  if(!urls[index])return;
+  const editable=miCanEdit(currentMemberAreaId);
+  const ctx=miDialogFor(id,editable,m.name,'<div id="miViewer"></div>');
+  if(!ctx)return;
+  function display(){
+    const url=urls[index],active=miPrimary(m)===url;
+    const viewer=$("miViewer");
+    viewer.innerHTML=`<img class="mi-full" src="${miEscape(url)}" referrerpolicy="no-referrer" alt="${miEscape(m.name)}">
+      <div class="mi-strip">${miThumbs(m,index)}</div>
+      ${editable?`<div class="mi-actions">${miButton("remove",miText("Remove","លុប"),"","mi-remove")}
+       ${active?`<span class="mi-tag">${miIcon("checkmark")}${miText("Profile photo","រូបប្រវត្តិរូប")}</span>`:miButton("primary",miText("Set as profile photo","ដាក់ជារូបប្រវត្តិរូប"),"account")}</div>`:""}`;
+    const selected=viewer.querySelector('[aria-current="true"]');
+    selected.focus({preventScroll:true});selected.scrollIntoView({block:"nearest",inline:"nearest"});
+    viewer.onclick=e=>{
+      const b=e.target.closest("button");if(!b||ctx.busy||!miCurrent(ctx))return;
+      if(b.dataset.index!=null){index=+b.dataset.index;display();return}
+      if(!editable)return;
+      if(b.dataset.mi==="primary")miSave(ctx,{photoURL:url,galleryURLs:urls});
+      if(b.dataset.mi==="remove"&&confirm(miText("Remove from this gallery? The file stays in Cloudinary.","លុបពីវិចិត្រសាលនេះ? ឯកសារនៅតែមានក្នុង Cloudinary។"))){
+        const keep=urls.filter(photo=>photo!==url);
+        miSave(ctx,{photoURL:active?keep[0]||null:miPrimary(m),galleryURLs:keep.length?keep:null});
+      }
+    };
+    viewer.onkeydown=e=>{
+      if(!ctx.busy&&["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();index=(index+(e.key==="ArrowLeft"?-1:1)+urls.length)%urls.length;display()}
+    };
   }
+  display();
 }
-function addOwnMemberRow(v,forceEdit=false){
-  const box=$("ownMembersBox");
-  if(!box)return;
-  const data=typeof v==="string"?{name:v}:v||{};
-  const row=document.createElement("div");
-  row.className="member-row";
-  row.dataset.photoUrl=data.photoURL||"";
-  const photoControl=document.createElement("div");
-  photoControl.className="member-photo-control";
-  const photoAvatar=document.createElement("div");
-  photoAvatar.className="member-photo-avatar";
-  const photoInput=document.createElement("input");
-  photoInput.className="hidden member-photo-input";
-  photoInput.type="file";
-  photoInput.accept="image/*";
-  const photoUpload=document.createElement("button");
-  photoUpload.type="button";
-  photoUpload.className="member-photo-upload";
-  photoUpload.title="Upload member profile image";
-  photoUpload.setAttribute("aria-label","Upload member profile image");
-  photoUpload.innerHTML='<i class="ri-camera-line"></i>';
-  photoUpload.onclick=()=>{if(canEditMemberArea())photoInput.click()};
-  photoInput.onchange=()=>uploadOwnMemberPhoto(row,photoInput);
-  photoControl.append(photoAvatar,photoUpload,photoInput);
-  const compact=document.createElement("div");
-  compact.className="member-compact";
-  compact.innerHTML=`<span class="member-compact-name"></span><span class="member-compact-date"></span>`;
-  const edit=document.createElement("button");
-  edit.type="button";
-  edit.className="member-edit-one";
-  edit.setAttribute("aria-label","Edit member");
-  edit.innerHTML=`<i class="ri-pencil-line"></i>`;
-  edit.classList.toggle("hidden",!canEditMemberArea());
-  edit.onclick=()=>setOwnMemberRowEditing(row,true);
-  const editor=document.createElement("div");
-  editor.className="member-editor";
-  const input=document.createElement("input");
-  input.className="input-light member-name own-mem";
-  input.value=data.name||"";
-  const birth=document.createElement("div");
-  birth.className="birth-wrap";
-  birth.innerHTML=`<i class="ri-cake-line"></i><input class="input-light birth-input own-birth-day" type="number" min="1" max="31" placeholder="Day"><select class="input-light birth-input birth-month-select own-birth-month">${monthOptions(data.birthMonth)}</select>`;
-  birth.querySelector(".own-birth-day").value=data.birthDay||"";
-  const done=document.createElement("button");
-  done.type="button";
-  done.className="member-done-one";
-  done.setAttribute("aria-label","Close member edit");
-  done.innerHTML=`<i class="ri-check-line"></i>`;
-  done.onclick=()=>setOwnMemberRowEditing(row,false);
-  const removeButton=document.createElement("button");
-  removeButton.type="button";
-  removeButton.className="member-remove";
-  removeButton.setAttribute("aria-label","Remove member");
-  removeButton.innerHTML=`<i class="ri-close-circle-line"></i>`;
-  removeButton.onclick=()=>{if(!canEditMemberArea()||!confirm("Are you sure to delete?"))return;const index=[...box.children].indexOf(row);const removedData=getOwnMemberData(row);row.remove();memberDirty=true;showRestoreMember(removedData,index);updateMemberEditControls()};
-  input.oninput=()=>{memberDirty=true;refreshOwnMemberCompact(row);updateMemberEditControls()};
-  birth.querySelectorAll("input,select").forEach(control=>control.oninput=()=>{memberDirty=true;refreshOwnMemberCompact(row);updateMemberEditControls()});
-  editor.append(input,birth,done,removeButton);
-  row.append(photoControl,compact);
-  if(canEditMemberArea())row.appendChild(edit);
-  row.appendChild(editor);
-  box.appendChild(row);
-  const shouldEdit=canEditMemberArea()&&(forceEdit||!data.name);
-  if(shouldEdit)memberDirty=true;
-  setOwnMemberRowEditing(row,shouldEdit);
+function miUploadDialog(id){
+  if(!miCanEdit(currentMemberAreaId))return;
+  if(!hasCloudinarySetup()){
+    $("memberStatus").textContent=miText("Set up Cloudinary first.","សូមរៀបចំ Cloudinary ជាមុន។");
+    setStorageSetupOpen(true);return;
+  }
+  const ctx=miDialogFor(id,true,miText("Add photos","បន្ថែមរូប"),`<form id="miForm">
+    <p class="mi-hint">${miText("Choose one or more images for this member. Files upload to your selected Cloudinary storage when you save.","ជ្រើសរើសរូបភាពមួយ ឬច្រើន។ រូបភាពនឹងផ្ទុកទៅ Cloudinary ដែលអ្នកបានជ្រើស ពេលរក្សាទុក។")}</p>
+    <label>${miEscape(miRecord(fieldAreas[currentMemberAreaId]?.members?.[id]).name)}
+    <input id="miFiles" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" multiple required style="display:block;max-width:100%;margin-block:12px"></label>
+    ${miActions()}</form>`);
+  if(!ctx)return;
+  const files=$("miFiles"),uploaded=new Map(),cloud=cloudinarySettings.cloudName,preset=cloudinarySettings.uploadPreset;
+  const m=miRecord(ctx.original),folder=ctx.area.replace(/[^a-zA-Z0-9_-]/g,"_");
+  $("miForm").onsubmit=async e=>{
+    e.preventDefault();if(ctx.busy||!miCurrent(ctx))return;
+    const batch=Array.from(files.files);
+    if(!batch.length||batch.some(f=>!/^image\/(jpeg|png|gif|webp|heic|heif)$/i.test(f.type))){
+      miError(ctx,miText("Choose supported image files only.","សូមជ្រើសតែឯកសាររូបភាពដែលអាចប្រើបាន។"));return;
+    }
+    miLock(ctx,true);
+    try{
+      for(const [i,file] of batch.entries()){
+        if(!miCurrent(ctx))return;
+        if(!miSame(fieldAreas[ctx.area].members?.[id],ctx.original))throw Error(miConflict());
+        if(cloud!==cloudinarySettings.cloudName||preset!==cloudinarySettings.uploadPreset)throw Error();
+        if(uploaded.has(file))continue;
+        $("miError").textContent=miText("Uploading","កំពុងផ្ទុក")+" "+(i+1)+" / "+batch.length;
+        const url=miURL(await uploadCloudinaryImage(file,"prayinfo-pro/members/"+folder));
+        if(!url)throw Error();
+        uploaded.set(file,url);
+      }
+      if(!miCurrent(ctx))return;
+      const urls=[...new Set([...miPhotos(m),...batch.map(file=>uploaded.get(file))])];
+      await miSave(ctx,{galleryURLs:urls,photoURL:miURL(m.photoURL)||urls[0]});
+    }catch(err){
+      miError(ctx,err.message===miConflict()?err.message:miText("Upload stopped. Retry to finish. Already uploaded files stay in Cloudinary.","ការផ្ទុកបានផ្អាក។ សូមសាកល្បងម្ដងទៀត។ ឯកសារដែលបានផ្ទុករួចនៅក្នុង Cloudinary។"));
+    }
+  };
 }
-function collectOwnMembers(){
-  const members={};
-  [...document.querySelectorAll("#ownMembersBox .member-row")].forEach(row=>{
-    const data=getOwnMemberData(row);
-    if(!data.name)return;
-    const member={name:data.name,birthDay:data.birthDay,birthMonth:data.birthMonth};
-    if(data.photoURL)member.photoURL=data.photoURL;
-    members[`member_${String(Object.keys(members).length+1).padStart(3,"0")}`]=member;
-  });
-  return members;
-}
-function renderMemberManager(){let box=$("memberBox");if(!box)return;if(!memberWorkspaceOpen){box.textContent="";return}if(!(isAdmin() || isPastor() || isEditor() || isGroupManager())){box.textContent="";closeMemberWorkspace();return}let ids=getViewableMemberAreaIds();if(!currentMemberAreaId||!ids.includes(currentMemberAreaId)){box.textContent="";closeMemberWorkspace();return}memberDirty=false;let a=fieldAreas[currentMemberAreaId]||{};let editable=canEditMemberArea(currentMemberAreaId);const owner=allowedUsers[a.ownerUid]||{};renderAvatar($("memberWorkspaceAvatar"),a.ownerName||a.pastorName||owner.name,a.ownerEmail||owner.email,getAreaOwnerPhotoURL(a));box.innerHTML=`<div class="manager-card"><div class="grid2"><div><label class="light-label">វាលស្មៅ</label><input id="ownAreaName" class="input-light" disabled></div><div><label class="light-label">អ្នកគង្វាល</label><input id="ownPastorName" class="input-light" disabled></div></div><div class="section"><div class="member-section-head"><h3>Members</h3>${editable?`<button id="addNewMemberEditBtn" class="btn small primary" type="button"><i class="ri-user-add-line"></i> Add New Member</button>`:""}</div>${editable?`<div class="btn-row"><button id="addOwnMember" class="btn small primary">Add</button><button id="pasteOwnMembers" class="btn small">Paste List</button></div><br>`:""}<div id="ownMembersBox"></div></div></div>`;$("ownAreaName").value=a.name||"";$("ownPastorName").value=a.pastorName||"";$("addNewMemberEditBtn")?.addEventListener("click",()=>{if(!canEditMemberArea())return;status($("memberStatus"),"");addOwnMemberRow("",true)});$("addOwnMember")?.addEventListener("click",()=>{if(canEditMemberArea())addOwnMemberRow("",true)});$("pasteOwnMembers")?.addEventListener("click",()=>{if(!canEditMemberArea())return;let raw=prompt("Paste names, one per line");if(!raw)return;$("ownMembersBox").innerHTML="";raw.split("\n").map(x=>x.trim()).filter(Boolean).forEach(name=>addOwnMemberRow(name,false));memberDirty=true;updateMemberEditControls()});Object.values(a.members||{}).forEach(m=>addOwnMemberRow(m,false));memberDirty=false;updateMemberEditControls()}
-$("memberAreaSearch").oninput=renderMemberAreaList;$("closeMemberWorkspaceBtn")?.addEventListener("click",closeMemberWorkspace);$("editMembersBtn").onclick=()=>{if(!canEditMemberArea())return;memberEditMode=true;status($("memberStatus"),"");updateMemberEditControls()};$("saveMembersBtn").onclick=async()=>{if(!canEditMemberArea(currentMemberAreaId)){status($("memberStatus"),"អ្នកអាចកែបានតែវាលស្មៅរបស់អ្នកប៉ុណ្ណោះ។");return}try{await set(ref(db,`fieldAreas/${currentMemberAreaId}/members`),collectOwnMembers());memberEditMode=false;memberDirty=false;status($("memberStatus"),"Updated.",true);renderMemberManager()}catch(e){status($("memberStatus"),`Update failed: ${e.message}`)}};
+
 function renderAreaManager(){
   if(!(isAdmin()||isPastor())){if($("managerBox"))$("managerBox").textContent="";return;}
   $("managerBox").innerHTML=`<div class="manager-card"><div class="grid2"><div><label class="light-label">វាលស្មៅ</label><input id="areaName" class="input-light"></div><div><label class="light-label">អ្នកគង្វាល</label><input id="areaPastor" class="input-light"></div><input id="areaOwnerUid" class="hidden" type="hidden"><input id="areaOwnerName" class="hidden" type="hidden"><div><label class="light-label">Owner Email</label><input id="areaOwnerEmail" class="input-light" placeholder="example@email.com"></div><div><label class="light-label">Owner Role</label><select id="areaOwnerRole" class="input-light"><option value="editor">Editor</option><option value="viewer">Viewer</option><option value="groupManager">Group Manager</option><option value="pastor">Pastor</option></select></div><div><label class="light-label">Church</label><input id="areaChurchDisplay" class="input-light" disabled></div><div><label class="light-label">Move Area To Church</label><div class="btn-row"><select id="areaMoveChurch" class="input-light"></select><button id="moveAreaChurchBtn" class="btn small primary" type="button">Move</button></div></div></div><div class="section area-members-section"><button id="toggleAreaMembersBtn" class="area-members-toggle" type="button"><span>Members</span><i class="ri-arrow-down-s-line"></i></button><div id="areaMembersPanel" class="area-members-panel hidden"><div class="btn-row area-members-tools"><button id="addMember" class="btn small primary" type="button">Add</button><button id="pasteMembers" class="btn small" type="button">Paste List</button></div><div id="membersBox"></div></div></div><pre id="preview" class="json-box">{}</pre></div>`;
@@ -4983,7 +5297,7 @@ function renderAreaManager(){
   setAreaMembersOpen(areaMembersOpen);
   $("toggleAreaMembersBtn").onclick=()=>setAreaMembersOpen(!areaMembersOpen);
   $("addMember").onclick=()=>addMemberRow("");
-  $("pasteMembers").onclick=()=>{let raw=prompt("Paste names, one per line");if(!raw)return;$("membersBox").innerHTML="";raw.split("\n").map(x=>x.trim()).filter(Boolean).forEach(addMemberRow);preview()};
+  $("pasteMembers").onclick=()=>{let raw=prompt("Paste names, one per line");if(!raw)return;raw.split("\n").map(x=>x.trim()).filter(Boolean).forEach(name=>addMemberRow(name));preview()};
   ["areaName","areaOwnerUid","areaOwnerEmail","areaOwnerRole"].forEach(id=>$(id).oninput=preview);$("areaPastor").oninput=()=>{$("areaOwnerName").value=$("areaPastor").value;preview()};
   preview();
   // Group Manager assignment is now in separate tab.
@@ -5019,10 +5333,10 @@ async function moveCurrentAreaToChurch(){
   const churchId=$("areaMoveChurch")?.value||"";
   const previousChurchId=selectedChurchId;
   const movedAreaName=fieldAreas[currentAreaId]?.name||"Area";
-  const patch={...(fieldAreas[currentAreaId]||{}),churchId,churchName:churchName(churchId),updatedAt:Date.now()};
+  const patch={churchId,churchName:churchName(churchId),updatedAt:Date.now()};
   try{
-    await set(ref(db,`fieldAreas/${currentAreaId}`),patch);
-    fieldAreas[currentAreaId]=patch;
+    await update(ref(db,`fieldAreas/${currentAreaId}`),patch);
+    fieldAreas[currentAreaId]={...fieldAreas[currentAreaId],...patch};
     selectedChurchId=previousChurchId;
     renderAreaList();
     renderSwitchChurchList();
@@ -5035,8 +5349,15 @@ async function moveCurrentAreaToChurch(){
     status($("managerStatus"),`${movedAreaName} moved to ${churchName(churchId)}.`,true);
   }catch(e){status($("managerStatus"),`Move failed: ${e.message||String(e)}`)}
 }
-function addMemberRow(v){let data=typeof v==="string"?{name:v}:v||{};let row=document.createElement("div");row.className="member-row editing";row.dataset.photoUrl=data.photoURL||"";let input=document.createElement("input");input.className="input-light member-name mem";input.value=data.name||"";let birth=document.createElement("div");birth.className="birth-wrap";birth.innerHTML=`<i class="ri-cake-line"></i><input class="input-light birth-input birth-day" type="number" min="1" max="31" placeholder="Day"><select class="input-light birth-input birth-month-select birth-month">${monthOptions(data.birthMonth)}</select>`;birth.querySelector(".birth-day").value=data.birthDay||"";let button=document.createElement("button");button.type="button";button.className="member-remove editing";button.setAttribute("aria-label","Remove member");button.innerHTML=`<i class="ri-close-circle-line"></i>`;button.onclick=()=>{if(!confirm("Are you sure to delete?"))return;row.remove();preview()};input.oninput=preview;birth.querySelectorAll("input,select").forEach(i=>i.oninput=preview);row.append(input,birth,button);$("membersBox").appendChild(row)}
-function collectArea(){let members={};[...document.querySelectorAll("#membersBox .member-row")].forEach(row=>{let name=row.querySelector(".mem")?.value.trim()||"";if(!name)return;const member={name,birthDay:row.querySelector(".birth-day")?.value||"",birthMonth:row.querySelector(".birth-month")?.value||""};if(row.dataset.photoUrl)member.photoURL=row.dataset.photoUrl;members[`member_${String(Object.keys(members).length+1).padStart(3,"0")}`]=member});let ownerEmail=$("areaOwnerEmail")?.value.trim()||"";let [matchedUid,matchedUser]=findAllowedUserEntryByEmail(ownerEmail);let ownerUid=$("areaOwnerUid")?.value.trim()||matchedUid||"";let churchId=isPastor()&&!isAdmin()?getCurrentUserChurchId():(selectedChurchId||"");let ownerPhotoURL=matchedUser.photoURL||getUserPhotoURL(ownerUid,ownerEmail)||fieldAreas[currentAreaId]?.ownerPhotoURL||"";return{name:$("areaName")?.value.trim()||"",churchId,churchName:churchName(churchId),pastorName:$("areaPastor")?.value.trim()||"",ownerUid,ownerName:$("areaPastor")?.value.trim()||matchedUser.name||"",ownerEmail,ownerRole:$("areaOwnerRole")?.value||"editor",ownerPhotoURL,members,updatedAt:Date.now()}}
+function addMemberRow(v,key=push(ref(db,"fieldAreas")).key){let data=miRecord(v);let row=document.createElement("div");row.className="member-row editing";row.dataset.memberKey=key;row.miOriginal=data;let input=document.createElement("input");input.className="input-light member-name mem";input.value=data.name||"";let birth=document.createElement("div");birth.className="birth-wrap";birth.innerHTML=`<i class="ri-cake-line"></i><input class="input-light birth-input birth-day" type="number" min="1" max="31" placeholder="Day"><select class="input-light birth-input birth-month-select birth-month">${monthOptions(memberBirthMonthNumber(data))}</select>`;birth.querySelector(".birth-day").value=data.birthDay||"";let button=document.createElement("button");button.type="button";button.className="member-remove editing";button.setAttribute("aria-label","Remove member");button.innerHTML=`<i class="ri-close-circle-line"></i>`;button.onclick=()=>{if(!confirm("Are you sure to delete?"))return;row.remove();preview()};input.oninput=preview;birth.querySelectorAll("input,select").forEach(i=>i.oninput=preview);row.append(input,birth,button);$("membersBox").appendChild(row)}
+function collectArea(){
+  const members=Object.create(null);
+  document.querySelectorAll("#membersBox .member-row").forEach(row=>{
+    const name=row.querySelector(".mem").value.trim(),key=row.dataset.memberKey;
+    if(name)members[key]={...row.miOriginal,name,birthDay:row.querySelector(".birth-day").value,birthMonth:row.querySelector(".birth-month").value};
+    else if(row.miOriginal.name)members[key]=row.miOriginal;
+  });
+  let ownerEmail=$("areaOwnerEmail")?.value.trim()||"";let [matchedUid,matchedUser]=findAllowedUserEntryByEmail(ownerEmail);let ownerUid=$("areaOwnerUid")?.value.trim()||matchedUid||"";let churchId=isPastor()&&!isAdmin()?getCurrentUserChurchId():(selectedChurchId||"");let ownerPhotoURL=matchedUser.photoURL||getUserPhotoURL(ownerUid,ownerEmail)||fieldAreas[currentAreaId]?.ownerPhotoURL||"";return{name:$("areaName")?.value.trim()||"",churchId,churchName:churchName(churchId),pastorName:$("areaPastor")?.value.trim()||"",ownerUid,ownerName:$("areaPastor")?.value.trim()||matchedUser.name||"",ownerEmail,ownerRole:$("areaOwnerRole")?.value||"editor",ownerPhotoURL,members,updatedAt:Date.now()}}
 function preview(){if($("preview"))$("preview").textContent=JSON.stringify(collectArea(),null,2)}
 function renderAreaList(){
   if(!(isAdmin()||isPastor())){let list=$("areaList");if(list)clearNode(list);return;}
@@ -5115,7 +5436,10 @@ $("areaSearch").addEventListener("keydown",e=>{
 $("openNewAreaBtn")?.addEventListener("click",openNewAreaWorkspace);
 $("newAreaBtn")?.addEventListener("click",openNewAreaWorkspace);
 $("closeManagerWorkspaceBtn")?.addEventListener("click",()=>{$("managerWorkspacePanel")?.classList.add("hidden");$("managerBox")?.classList.add("hidden");$("managerStatus")&&( $("managerStatus").textContent="" );currentAreaId=null;$("deleteAreaBtn")?.classList.add("hidden");renderAreaList()});
-function openArea(id){if(!canViewArea(id))return;currentAreaId=id;areaMembersOpen=false;let a=fieldAreas[id];if(isAdmin())selectedChurchId=a.churchId||selectedChurchId;$("managerWorkspacePanel")?.classList.remove("hidden");renderAreaManager();$("managerBox")?.classList.remove("hidden");$("areaName").value=a.name||"";$("areaPastor").value=a.pastorName||"";$("areaOwnerUid").value=a.ownerUid||"";$("areaOwnerName").value=a.pastorName||"";$("areaOwnerEmail").value=a.ownerEmail||allowedUsers[a.ownerUid]?.email||"";$("areaOwnerRole").value=a.ownerRole||allowedUsers[a.ownerUid]?.role||"editor";renderAreaChurchControls(a);$("membersBox").innerHTML="";Object.values(a.members||{}).forEach(m=>addMemberRow(m));setAreaMembersOpen(false);$("deleteAreaBtn").classList.toggle("hidden",!(isAdmin()||isPastor()));preview()}
+function openArea(id){if(!canViewArea(id))return;currentAreaId=id;areaMembersOpen=false;let a=fieldAreas[id];if(isAdmin())selectedChurchId=a.churchId||selectedChurchId;$("managerWorkspacePanel")?.classList.remove("hidden");renderAreaManager();$("managerBox")?.classList.remove("hidden");$("areaName").value=a.name||"";$("areaPastor").value=a.pastorName||"";$("areaOwnerUid").value=a.ownerUid||"";$("areaOwnerName").value=a.pastorName||"";$("areaOwnerEmail").value=a.ownerEmail||allowedUsers[a.ownerUid]?.email||"";$("areaOwnerRole").value=a.ownerRole||allowedUsers[a.ownerUid]?.role||"editor";renderAreaChurchControls(a);$("membersBox").innerHTML="";Object.entries(a.members||{}).forEach(([key,m])=>addMemberRow(m,key));
+  $("membersBox").miBase=structuredClone(a.members||{});
+  $("membersBox").miInitial=collectArea().members;
+  setAreaMembersOpen(false);$("deleteAreaBtn").classList.toggle("hidden",!(isAdmin()||isPastor()));preview()}
 async function removeAreaAccess(areaId,uids=null,emails=null){
   const targets=Array.isArray(uids)?uids:Object.keys(allowedUsers||{});
   const writes=[];
@@ -5179,26 +5503,40 @@ async function saveOwnerAccess(areaId,d,previousOwnerUid="",previousOwnerEmail="
 }
 $("saveAreaBtn").onclick=async()=>{
   if(!(isAdmin()||isPastor()))return;
-  const d=collectArea();
+  const d=collectArea(),rows=$("membersBox"),areaId=currentAreaId;
+  const changed=!miSame(d.members,rows.miInitial||{});
+  if([...rows.querySelectorAll(".mem")].some(input=>!input.value.trim()&&input.closest(".member-row").miOriginal.name)){
+    status($("managerStatus"),miText("Enter a name or remove the row.","សូមបញ្ចូលឈ្មោះ ឬលុបជួរ។"));return;
+  }
   if(!d.name||!d.pastorName){status($("managerStatus"),"បញ្ចូលវាលស្មៅ និងអ្នកគង្វាល។");return}
   if(isPastor()&&!isAdmin()&&!d.ownerEmail){d.ownerEmail=user.email||"";d.ownerName=user.displayName||user.email||"";d.ownerRole="pastor";d.ownerUid=user.uid||"";d.ownerPhotoURL=getProfilePhotoURL()}
   if(!d.ownerEmail){status($("managerStatus"),"Please enter the registered Google email.");return}
   if(currentAreaId&&!canEditArea(currentAreaId)){status($("managerStatus"),"You can edit only your church area.");return}
   const pastorValidation=await validatePastorAreaAssignment(d);
+  if(areaId!==currentAreaId||rows!==$("membersBox"))return;
   if(pastorValidation){status($("managerStatus"),pastorValidation);return}
   try{
     if(currentAreaId){
       const previousOwnerUid=fieldAreas[currentAreaId]?.ownerUid||"";
       const previousOwnerEmail=fieldAreas[currentAreaId]?.ownerEmail||"";
-      await set(ref(db,`fieldAreas/${currentAreaId}`),{...(fieldAreas[currentAreaId]||{}),...d});
-      await saveOwnerAccess(currentAreaId,d,previousOwnerUid,previousOwnerEmail);
-      fieldAreas[currentAreaId]={...(fieldAreas[currentAreaId]||{}),...d};
+      const result=await runTransaction(ref(db,`fieldAreas/${areaId}`),old=>{
+        if(!old||areaId!==currentAreaId||rows!==$("membersBox")||!canEditArea(areaId))return;
+        if(changed&&!miSame(old.members||{},rows.miBase||{}))return;
+        return {...old,...d,members:changed?d.members:old.members||{}};
+      },{applyLocally:false});
+      if(!result.committed){status($("managerStatus"),miConflict());return}
+      if(changed){rows.miInitial=d.members;rows.miBase=structuredClone(d.members)}
+      d.members=result.snapshot.val().members||{};
+      if(currentAreaId!==areaId||rows!==$("membersBox"))return;
+      fieldAreas[areaId]={...(fieldAreas[areaId]||{}),...d};
+      await saveOwnerAccess(areaId,d,previousOwnerUid,previousOwnerEmail);
       renderAreaList();renderPastorList();status($("managerStatus"),"Updated.",true);
     }else{
       const areaRef=push(ref(db,"fieldAreas"));
       currentAreaId=areaRef.key;
       const createdAt=Date.now();
       await set(areaRef,{...d,createdAt});
+      rows.miBase=structuredClone(d.members);rows.miInitial=d.members;
       await saveOwnerAccess(currentAreaId,d);
       fieldAreas[currentAreaId]={...d,createdAt};
       renderAreaList();renderPastorList();status($("managerStatus"),"Saved.",true);
