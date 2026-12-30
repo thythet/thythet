@@ -1,4 +1,4 @@
-name: Wavecut Apple Silicon with the latest macOS runner
+name: Wavecut Intel on native macOS 15
 on:
   push:
     branches: [integration/wavecut-preview8]
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest]
+        os: [macos-15-intel]
     timeout-minutes: 50
     env:
       CARGO_INCREMENTAL: '0'
@@ -47,9 +47,10 @@ jobs:
       - name: Download pinned notice catalog
         env:
           GH_TOKEN: ${{ github.token }}
-        run: test "$(uname -m)" = arm64 && gh run download 52543532693 -n notices -D notice-review
+        run: test "$(uname -m)" = x86_64 && gh run download 52543532693 -n notices -D notice-review
       - name: Build matching helper and collect its source locally
-        run: python3 ci/public_audio.py
+        timeout-minutes: 18
+        run: python3 -u ci/public_audio.py
       - name: Test the standalone audio program, then build a pinned desktop binary
         run: |
           python3 ci/public_runtime.py
