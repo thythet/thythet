@@ -176,6 +176,45 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Printer Info V2",
+      "short_name": "Printer Info V2",
+      "description": "Open Printer Info V2 in Tahoe.",
+      "url": "./?open=printer2",
+      "icons": [
+        {
+          "src": "../printer2/icons/ocean.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Printer Info Original",
+      "short_name": "Printer Info Original",
+      "description": "Open Printer Info Original in Tahoe.",
+      "url": "./?open=printer",
+      "icons": [
+        {
+          "src": "../printer/icons/ocean.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Paper Stock",
+      "short_name": "Paper Stock",
+      "description": "Open Paper Stock in Tahoe.",
+      "url": "./?open=paper",
+      "icons": [
+        {
+          "src": "../printer2/paper/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }

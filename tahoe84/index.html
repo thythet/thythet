@@ -1161,6 +1161,26 @@ body.theme-dark .bible-reader-head,body.theme-navy .bible-reader-head{background
 #pdfLauncher{left:1160px;bottom:max(22px,env(safe-area-inset-bottom));color:#e34760}
 #pdfLauncher img{width:42px;height:42px;object-fit:contain;border-radius:12px;pointer-events:none}
 #effectLauncher{left:1230px;bottom:max(22px,env(safe-area-inset-bottom));color:#8365eb}
+
+/* Tahoe office apps */
+.office-launcher[hidden]{display:none!important}
+.office-launcher img{width:42px;height:42px;object-fit:contain;border-radius:11px;pointer-events:none}
+.office-launcher span{position:absolute;bottom:-1px;right:-2px;min-width:24px;border:2px solid #fff;
+ padding:1px 4px;border-radius:11px;font:700 10px/14px Inter,system-ui,sans-serif;
+ color:white;background:#445669;box-shadow:0 1px 4px #00263636;pointer-events:none}
+#printer2Launcher span{background:#007984}
+.office-window .addon-title img{border-radius:4px}
+.office-window iframe{background:#00465a}
+@media(min-width:761px){
+ .desktop-app-window.office-window{width:430px;height:min(840px,92dvh);min-width:360px;min-height:min(470px,96dvh)}
+}
+@media(max-width:760px){
+ .office-window .addon-chrome{padding-inline:16px}
+ .office-window .addon-dot{position:relative}
+ .office-window .addon-dot::after{content:"";position:absolute;inset:-12px -4px}
+ .office-window .addon-dots{gap:14px}
+}
+
 #wavecutLauncher{left:14px;bottom:max(98px,env(safe-area-inset-bottom));color:#008e80}
 #effectLauncher img{width:42px;height:42px;object-fit:contain;border-radius:12px;pointer-events:none}
 #wavecutLauncher img{width:42px;height:42px;object-fit:contain;border-radius:12px;pointer-events:none}
@@ -4584,7 +4604,93 @@ async function powerslideFinderList(){
 }
 function openPowerslideProjectsFinder(){if(isProReadOnly()){desktopAppAction("powerslide","library");return}const folder=ffEnsurePowerslideFolder(true);openFinderWindow();ffNavigate(folder.id);focusTahoeWindow($("#finderWindow"))}
 
+
+/* Open the existing thythet.com apps, with their own sign-in and storage. */
+const officeApps=[
+ {id:"printer",title:"Printer Info Original",url:"../printer/",icon:"../printer/icons/ocean.svg",badge:"V1"},
+ {id:"printer2",title:"Printer Info V2",url:"../printer2/",icon:"../printer2/icons/ocean.svg",badge:"V2"},
+ {id:"paper",title:"Paper Stock",url:"../printer2/paper/",icon:"../printer2/paper/icon.svg"}
+];
+const officeLayoutKeys=officeApps.flatMap(({id})=>[id+"LauncherPos",id+"WindowState"]);
+let pendingOfficeApp=officeApps.find(app=>app.id===new URLSearchParams(location.search).get("open"))?.id;
+
+function installOfficeWindows(){
+ for(const {id,title,icon,url,badge} of officeApps){
+  $("#wavecutLauncher").insertAdjacentHTML("beforebegin",`
+   <button type="button" class="desktop-app-launcher office-launcher" id="${id}Launcher" hidden title="${title}" aria-label="Open ${title}">
+    <img src="${icon}" draggable="false" alt="">${badge?`<span aria-hidden="true">${badge}</span>`:""}
+   </button>`);
+  $("#wavecutWindow").insertAdjacentHTML("beforebegin",`
+   <section class="desktop-app-window tahoe-web-addon-window office-window" id="${id}Window" aria-label="${title}">
+    <header class="addon-chrome" data-app-drag>
+     <span class="addon-dots">
+      <button type="button" class="addon-dot close" id="${id}Close" aria-label="Close ${title}"><i class="ri-close-line"></i></button>
+      <button type="button" class="addon-dot minimize" id="${id}Min" aria-label="Minimize ${title}"><i class="ri-subtract-line"></i></button>
+      <button type="button" class="addon-dot zoom" id="${id}Zoom" aria-label="Zoom ${title}"><i class="ri-fullscreen-line"></i></button>
+     </span>
+     <span class="addon-title"><img src="${icon}" alt="">${title}</span>
+     <a class="addon-external" href="${url}" target="_blank" rel="noopener noreferrer" title="Open in new tab" aria-label="Open ${title} in new tab"><i class="ri-external-link-line"></i></a>
+    </header>
+    <iframe id="${id}Frame" src="about:blank" data-src="${url}" title="${title}" loading="lazy" allow="camera; fullscreen" allowfullscreen></iframe>
+    ${["n","e","s","w","nw","ne","sw","se"].map(dir=>`<i class="desktop-app-resize ${dir}" data-app-resize="${dir}"></i>`).join("")}
+   </section>`);
+ }
+}
+function closeOfficeWindow(id){
+ closeDesktopApp(id);
+ const frame=$(desktopApps[id].frame);
+ if(frame.getAttribute("src")!=="about:blank")frame.src="about:blank";
+}
+function bindOfficeWindows(){
+ window.addEventListener("resize",()=>{if(canUseDesktopApps())requestAnimationFrame(()=>{
+  for(const {id} of officeApps)placeAddonLauncher(id+"Launcher");
+ })});
+ for(const {id} of officeApps){
+  const app=desktopApps[id],launcher=$(app.launcher),frame=$(app.frame);
+  bindFloatingControl(launcher,app.launcherKey,()=>openDesktopApp(id));
+  launcher.addEventListener("click",e=>{if(e.detail===0)openDesktopApp(id)});
+  $("#"+id+"Close").onclick=()=>closeOfficeWindow(id);
+  $("#"+id+"Min").onclick=()=>closeDesktopApp(id);
+  $("#"+id+"Zoom").onclick=()=>zoomDesktopApp(id);
+  frame.addEventListener("load",()=>{
+   const doc=frame.contentDocument;
+   if(!doc||doc.URL==="about:blank")return;
+   doc.addEventListener("pointerdown",()=>focusTahoeWindow($(app.window)),true);
+   // Switch between the two running windows without replacing either document.
+   doc.addEventListener("click",e=>{
+    if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!canUseDesktopApps())return;
+    const target=id==="printer2"&&e.target.closest('a[href="./paper/"]')?"paper":
+     id==="paper"&&e.target.closest('button[data-do="printer"]')?"printer2":null;
+    if(!target)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    closeDesktopApp(id);
+    openDesktopApp(target);
+   },true);
+  });
+ }
+}
+function syncOfficeAccess(){
+ const allowed=canUseDesktopApps();
+ for(const {id} of officeApps){
+  const button=$(desktopApps[id].launcher);
+  if(!button)continue;
+  button.hidden=!allowed;
+  if(!allowed)closeOfficeWindow(id);
+ }
+ if(!allowed)return;
+ requestAnimationFrame(()=>{
+  if(!canUseDesktopApps())return;
+  for(const {id} of officeApps)placeAddonLauncher(id+"Launcher");
+  if(pendingOfficeApp){
+   const target=pendingOfficeApp;
+   pendingOfficeApp=null;
+   openDesktopApp(target);
+  }
+ });
+}
+
 const desktopApps={
+ ...Object.fromEntries(officeApps.map(({id,title})=>[id,{title,office:true,window:"#"+id+"Window",frame:"#"+id+"Frame",launcher:"#"+id+"Launcher",stateKey:id+"WindowState",launcherKey:id+"LauncherPos"}])),
  bible:{window:"#bibleWindow",frame:"#bibleFrame",launcher:"#bibleLauncher",toolbar:"#openBibleBtn",stateKey:"bibleWindowState",launcherKey:"bibleLauncherPos",title:"Bible 1954"},
  powerslide:{window:"#powerSlideWindow",frame:"#powerSlideFrame",launcher:"#powerSlideLauncher",toolbar:"#openPowerSlideBtn",stateKey:"powerSlideWindowState",launcherKey:"powerSlideLauncherPos",title:"PowerSlide"},
  deckcraft:{window:"#deckCraftWindow",frame:"#deckCraftFrame",launcher:"#deckCraftLauncher",stateKey:"deckCraftWindowState",launcherKey:"deckCraftLauncherPos",title:"PowerSlidePro"},
@@ -4625,14 +4731,19 @@ function themeBridgePayload(){
  }
 }
 function ensureDesktopAppLoaded(id){const c=desktopApps[id],f=$(c?.frame);if(!f)return;const src=f.dataset.src;if(src&&(!f.src||f.src==="about:blank")){if(id==="deckcraft"){const url=new URL(src,location.href);if($("#deckCraftWindow")?.classList.contains("powerslidesuper-mode")&&canUseDesktopApps())url.searchParams.set("super","1");f.src=url.href;}else f.src=src;f.dataset.loading="1"}}
-function sendDesktopAppTheme(id){if(["word","grid","effect","wavecut","pdf","photo","vector","posts","prayinfo","listenword","qt","bibleweb","holybible","kid3pro","allsongweb"].includes(id))return;const c=desktopApps[id],f=$(c?.frame);if(f?.contentWindow&&f.src!=="about:blank")try{f.contentWindow.postMessage(themeBridgePayload(),"*")}catch{}}
+function sendDesktopAppTheme(id){if(desktopApps[id]?.office||["word","grid","effect","wavecut","pdf","photo","vector","posts","prayinfo","listenword","qt","bibleweb","holybible","kid3pro","allsongweb"].includes(id))return;const c=desktopApps[id],f=$(c?.frame);if(f?.contentWindow&&f.src!=="about:blank")try{f.contentWindow.postMessage(themeBridgePayload(),"*")}catch{}}
 function syncAllAppThemes(){Object.keys(desktopApps).forEach(sendDesktopAppTheme)}
-function desktopAppAction(id,action,value){if(["word","grid","effect","wavecut","pdf","photo","vector","posts","prayinfo","listenword","qt","bibleweb","holybible","kid3pro","allsongweb"].includes(id))return;const c=desktopApps[id],f=$(c?.frame);if(!f?.contentWindow)return;f.contentWindow.postMessage({type:id==="bible"?"tahoe-bible-action":id==="powerslide"?"tahoe-powerslide-action":"tahoe-deckcraft-action",action,value},"*")}
+function desktopAppAction(id,action,value){if(desktopApps[id]?.office||["word","grid","effect","wavecut","pdf","photo","vector","posts","prayinfo","listenword","qt","bibleweb","holybible","kid3pro","allsongweb"].includes(id))return;const c=desktopApps[id],f=$(c?.frame);if(!f?.contentWindow)return;f.contentWindow.postMessage({type:id==="bible"?"tahoe-bible-action":id==="powerslide"?"tahoe-powerslide-action":"tahoe-deckcraft-action",action,value},"*")}
 function updateFullscreenUI(){Object.entries(desktopApps).forEach(([id,c])=>{const el=$(c.window),active=document.fullscreenElement===el||el?.classList.contains("app-fullscreen-fallback");if(id==="bible"){el?.classList.toggle("fullscreen-reading",active);const i=$("#bibleChromeFullscreen i");if(i)i.className=active?"ri-fullscreen-exit-line":"ri-fullscreen-line";desktopAppAction("bible","fullscreen-reader",active)}else if(id==="powerslide"){el?.classList.toggle("fullscreen-workspace",active);const i=$("#powerChromeFullscreen i");if(i)i.className=active?"ri-fullscreen-exit-line":"ri-fullscreen-line";desktopAppAction("powerslide","fullscreen-workspace",active)}else if(id==="deckcraft"){const i=$("#deckCraftFullscreen i");if(i)i.className=active?"ri-fullscreen-exit-line":"ri-fullscreen-line"}else if(id==="thechat"){const i=$("#theChatWinFullscreen i");if(i)i.className=active?"ri-fullscreen-exit-line":"ri-fullscreen-line"}})}
 async function toggleDesktopFullscreen(id){const c=desktopApps[id],el=$(c?.window);if(!el)return;try{if(document.fullscreenElement===el){await document.exitFullscreen();return}if(document.fullscreenElement)await document.exitFullscreen();if(el.requestFullscreen){await el.requestFullscreen({navigationUI:"hide"});return}}catch{}el.classList.toggle("app-fullscreen-fallback");updateFullscreenUI()}
 document.addEventListener("fullscreenchange",updateFullscreenUI);
 function restoreDesktopAppState(id){
  const c=desktopApps[id],el=$(c.window);let st=state.settings?.[c.stateKey];if(!el||!st||innerWidth<=760)return;
+ if(c.office){
+  const width=clamp(parseFloat(st.width)||430,360,innerWidth),height=clamp(parseFloat(st.height)||840,Math.min(470,innerHeight),innerHeight);
+  const left=clamp(parseFloat(st.left)||0,0,innerWidth-width),top=clamp(parseFloat(st.top)||0,0,innerHeight-height);
+  st={width:width+"px",height:height+"px",left:left+"px",top:top+"px",transform:"none"};
+ }
  if(id==="posts"&&st.postsFeedFitV3!==true){
    // Migrate the old 560-720px saved Posts width once. Do not reset later user resizes.
    const newWidth=Math.min(412,Math.max(360,innerWidth-24));
@@ -4718,16 +4829,21 @@ function unloadWavecut(force=false){
  launcher.classList.remove("recording");launcher.title="Wavecut";launcher.setAttribute("aria-label","Open Wavecut");
  return true;
 }
-function placeWavecut(){
- const item=desktopLauncherItems().find(m=>m.id==="wavecutLauncher");
+function placeWavecut(){placeAddonLauncher("wavecutLauncher")}
+function placeAddonLauncher(launcherId){
+ const item=desktopLauncherItems().find(m=>m.id===launcherId);
  if(!item)return;
  const prior=state.settings[item.key],size=item.el.offsetWidth||62;
- if(prior){setDesktopLauncherPoint(item,prior.left,prior.top,{persist:false,animate:false});return}
- const occupied=desktopLauncherItems().filter(m=>m!==item&&m.id!==item.id).map(m=>m.el.getBoundingClientRect());
+ if(prior&&launcherId==="wavecutLauncher"){setDesktopLauncherPoint(item,prior.left,prior.top,{persist:false,animate:false});return}
+ const occupied=desktopLauncherItems().filter(m=>m.id!==item.id).map(m=>m.el.getBoundingClientRect());
  const downloads=$("#pspro-desktop-get");
  if(downloads)occupied.push(downloads.getBoundingClientRect());
+ const free=(x,y,gap)=>occupied.every(r=>r.right+gap<=x||r.left>=x+size+gap||r.bottom+gap<=y||r.top>=y+size+gap);
+ if(prior&&prior.left>=0&&prior.top>=0&&prior.left+size<=innerWidth&&prior.top+size<=innerHeight&&free(prior.left,prior.top,-3)){
+  setDesktopLauncherPoint(item,prior.left,prior.top,{persist:false,animate:false});return;
+ }
  for(let y=innerHeight-size-22;y>=4;y-=size+10)for(let x=14;x+size<innerWidth;x+=size+10){
-   if(occupied.every(r=>r.right+4<x||r.left>x+size+4||r.bottom+4<y||r.top>y+size+4)){
+   if(free(x,y,4)){
      setDesktopLauncherPoint(item,x,y,{persist:false,animate:false});return;
    }
  }
@@ -4736,12 +4852,12 @@ function openDesktopApp(id,superMode=false){
  const c=desktopApps[id];if(!c)return;if(!canUseDesktopApps())return showToast("Pro access required");
  const el=$(c.window);
  if(id==="deckcraft"){if(!superMode)closeSuperScripture();el.classList.toggle("powerslidesuper-mode",superMode);el.setAttribute("aria-label",superMode?"PowerSlideSuper":"PowerSlidePro");$("#powerSlideSuperLauncher")?.classList.toggle("active",superMode);}
- if(id!=="wavecut"||el.dataset.zoomed!=="1")restoreDesktopAppState(id);el.classList.add("open");$(c.launcher)?.classList.toggle("active",id!=="deckcraft"||!superMode);focusTahoeWindow(el);
+ if((!c.office&&id!=="wavecut")||el.dataset.zoomed!=="1")restoreDesktopAppState(id);el.classList.add("open");$(c.launcher)?.classList.toggle("active",id!=="deckcraft"||!superMode);focusTahoeWindow(el);
  // WebGPU/WebGL canvases must be created after the app window has a real on-screen size.
  // Loading an iframe while its Tahoe window is display:none can leave PowerSlidePro at 0×0 and stuck during renderer startup.
- requestAnimationFrame(()=>{if(id==="wavecut"&&(!el.classList.contains("open")||!canUseDesktopApps()))return;ensureDesktopAppLoaded(id);setTimeout(()=>{sendDesktopAppTheme(id);if(id==="deckcraft")syncSuperScripture();},0)})
+ requestAnimationFrame(()=>{if((c.office||id==="wavecut")&&(!el.classList.contains("open")||!canUseDesktopApps()))return;ensureDesktopAppLoaded(id);setTimeout(()=>{sendDesktopAppTheme(id);if(id==="deckcraft")syncSuperScripture();},0)})
 }
-function closeDesktopApp(id){const c=desktopApps[id],el=$(c?.window);el?.classList.remove("open");$(c?.launcher)?.classList.remove("active");if(id==="deckcraft"){closeSuperScripture();el?.classList.remove("deckcraft-present-mode","app-fullscreen-fallback","powerslidesuper-mode");el?.setAttribute("aria-label","PowerSlidePro");$("#powerSlideSuperLauncher")?.classList.remove("active");syncSuperScripture();}if(["word","grid","effect","wavecut","pdf","photo","vector","thechat","posts","prayinfo","listenword","qt","bibleweb","holybible","kid3pro","allsongweb"].includes(id))el?.classList.remove("app-fullscreen-fallback")}
+function closeDesktopApp(id){const c=desktopApps[id],el=$(c?.window);el?.classList.remove("open");$(c?.launcher)?.classList.remove("active");if(id==="deckcraft"){closeSuperScripture();el?.classList.remove("deckcraft-present-mode","app-fullscreen-fallback","powerslidesuper-mode");el?.setAttribute("aria-label","PowerSlidePro");$("#powerSlideSuperLauncher")?.classList.remove("active");syncSuperScripture();}if(c?.office||["word","grid","effect","wavecut","pdf","photo","vector","thechat","posts","prayinfo","listenword","qt","bibleweb","holybible","kid3pro","allsongweb"].includes(id))el?.classList.remove("app-fullscreen-fallback")}
 function zoomDesktopApp(id){
  const c=desktopApps[id],el=$(c.window);if(!el)return;
  if(el.dataset.zoomed==="1"){el.dataset.zoomed="0";restoreDesktopAppState(id)}
@@ -4779,12 +4895,13 @@ function bindDesktopAppWindow(id){
  });
  $$("[data-app-resize]",el).forEach(h=>{
   h.onpointerdown=e=>{if(innerWidth<=760)return;e.preventDefault();e.stopPropagation();const r=pixel();resize={id:e.pointerId,dir:h.dataset.appResize,x:e.clientX,y:e.clientY,left:r.left,top:r.top,w:r.width,h:r.height};h.setPointerCapture(e.pointerId);el.classList.add("resizing");focusTahoeWindow(el)};
-  h.onpointermove=e=>{if(!resize||e.pointerId!==resize.id)return;const c0=resize,dx=e.clientX-c0.x,dy=e.clientY-c0.y;let l=c0.left,t=c0.top,w=c0.w,hg=c0.h;const minW=id==="posts"?360:720,minH=id==="posts"?470:500;if(c0.dir.includes("e"))w=Math.max(minW,c0.w+dx);if(c0.dir.includes("s"))hg=Math.max(minH,c0.h+dy);if(c0.dir.includes("w")){w=Math.max(minW,c0.w-dx);l=c0.left+(c0.w-w)}if(c0.dir.includes("n")){hg=Math.max(minH,c0.h-dy);t=c0.top+(c0.h-hg)}Object.assign(el.style,{left:l+"px",top:t+"px",width:Math.min(w,innerWidth-l)+"px",height:Math.min(hg,innerHeight-t)+"px"})};
+  h.onpointermove=e=>{if(!resize||e.pointerId!==resize.id)return;const c0=resize,dx=e.clientX-c0.x,dy=e.clientY-c0.y;let l=c0.left,t=c0.top,w=c0.w,hg=c0.h;const compact=c.office||id==="posts",minW=compact?360:720,minH=compact?470:500;if(c0.dir.includes("e"))w=Math.max(minW,c0.w+dx);if(c0.dir.includes("s"))hg=Math.max(minH,c0.h+dy);if(c0.dir.includes("w")){w=Math.max(minW,c0.w-dx);l=c0.left+(c0.w-w)}if(c0.dir.includes("n")){hg=Math.max(minH,c0.h-dy);t=c0.top+(c0.h-hg)}Object.assign(el.style,{left:l+"px",top:t+"px",width:Math.min(w,innerWidth-l)+"px",height:Math.min(hg,innerHeight-t)+"px"})};
   const end=e=>{if(!resize||e.pointerId!==resize.id)return;resize=null;el.classList.remove("resizing");saveDesktopAppState(id)};h.onpointerup=end;h.onpointercancel=end
  });
  el.addEventListener("pointerdown",()=>focusTahoeWindow(el),{capture:true});$(c.frame)?.addEventListener("load",()=>{delete $(c.frame).dataset.loading;sendDesktopAppTheme(id);if(id==="deckcraft")syncSuperScripture();if(id==="holybible")syncSuperBibleFonts()})
 }
 function bindDesktopApps(){
+ bindOfficeWindows();
  window.addEventListener("resize",()=>{if(!$("#wavecutLauncher").hidden)placeWavecut()});
  bindFloatingControl($("#bibleLauncher"),"bibleLauncherPos",()=>openDesktopApp("bible"),{left:92,bottom:22});
  bindFloatingControl($("#powerSlideLauncher"),"powerSlideLauncherPos",()=>openDesktopApp("powerslide"),{left:162,bottom:22});
@@ -5008,7 +5125,7 @@ dashboardResponsiveObserver.observe(win);
 addEventListener("resize",updateDashboardResponsiveState,{passive:true});
 requestAnimationFrame(updateDashboardResponsiveState);
 let tahoeFront="dashboard",tahoeZ=40;
-function allTahoeWindows(){return [win,$("#finderWindow"),$("#bibleWindow"),$("#powerSlideWindow"),$("#deckCraftWindow"),$("#theChatWindow"),$("#postsWindow"),$("#prayInfoWindow"),$("#listenWordWindow"),...["qtWindow","bibleWebWindow","holyBibleWindow","kid3ProWindow","allSongWebWindow"].map(x=>$("#"+x))].filter(Boolean)}
+function allTahoeWindows(){return [win,...officeApps.map(({id})=>$(desktopApps[id].window)),$("#finderWindow"),$("#bibleWindow"),$("#powerSlideWindow"),$("#deckCraftWindow"),$("#theChatWindow"),$("#postsWindow"),$("#prayInfoWindow"),$("#listenWordWindow"),...["qtWindow","bibleWebWindow","holyBibleWindow","kid3ProWindow","allSongWebWindow"].map(x=>$("#"+x))].filter(Boolean)}
 function focusTahoeWindow(target){
  tahoeZ++;
  allTahoeWindows().forEach(w=>{if(w!==target)w.style.zIndex="24"});
@@ -5425,6 +5542,7 @@ function updateShellAccess(){
  wavecut.hidden=!canUseDesktopApps();
  if(wavecut.hidden)unloadWavecut(true);
  else requestAnimationFrame(placeWavecut);
+ syncOfficeAccess();
  if(!canUseDesktopApps()){if($("#deckCraftWindow")?.classList.contains("powerslidesuper-mode"))closeDesktopApp("deckcraft");closeDesktopApp("holybible");closeDesktopApp("kid3pro");const frame=$("#kid3ProFrame");if(frame&&frame.getAttribute("src")!=="about:blank")frame.src="about:blank";}
  if(blocked){
    portal?.classList.remove("show");win.style.visibility="hidden";
@@ -5570,7 +5688,9 @@ function setCustomizeMode(on){
  customizeMode=!!on;applyCustomText();
  if(customizeMode)showToast("Customize mode on — click text to edit");else showToast("Customize mode off");
 }
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const DESKTOP_LAUNCHER_META=[
+ ...officeApps.map(({id,title})=>({id:id+"Launcher",key:id+"LauncherPos",name:title,type:"content"})),
  {id:"finderLauncher",key:"finderLauncherPos",name:"Finder",type:"system"},
  {id:"bibleNextLauncher",key:"bibleNextLauncherPos",name:"Bible 2",type:"content"},
  {id:"allSongNextLauncher",key:"allSongNextLauncherPos",name:"AllSong",type:"content"},
@@ -5636,7 +5756,7 @@ function arrangeDesktopIcons(mode="auto",sort="type"){
  state.settings.desktopArrangeMode=mode;state.settings.desktopArrangeSort=sort;save();showToast(mode==="auto"?"Desktop icons arranged":`Icons arranged ${mode}`)
 }
 function resetDesktopIconLayout(){
- const bottomOrder=["finderLauncher","bibleNextLauncher","allSongNextLauncher","powerSlideNextLauncher","deckCraftLauncher","vectorLauncher","photoLauncher","pdfLauncher","effectLauncher","wavecutLauncher","gridLauncher","wordLauncher","theChatLauncher","postsLauncher","prayInfoLauncher","listenWordLauncher","qtLauncher","bibleWebLauncher","holyBibleLauncher","kid3ProLauncher","allSongWebLauncher","powerSlideSuperLauncher","bibleLauncher","powerSlideLauncher"],mobile=innerWidth<=760,size=mobile?56:62,gap=mobile?8:10,left=mobile?14:14,bottom=mobile?14:22;
+ const bottomOrder=["finderLauncher","bibleNextLauncher","allSongNextLauncher","powerSlideNextLauncher","deckCraftLauncher","vectorLauncher","photoLauncher","pdfLauncher","effectLauncher","wavecutLauncher","gridLauncher","wordLauncher","theChatLauncher","postsLauncher","prayInfoLauncher","listenWordLauncher","qtLauncher","bibleWebLauncher","holyBibleLauncher","kid3ProLauncher","allSongWebLauncher","powerSlideSuperLauncher","bibleLauncher","powerSlideLauncher",...officeApps.map(({id})=>id+"Launcher")],mobile=innerWidth<=760,size=mobile?56:62,gap=mobile?8:10,left=mobile?14:14,bottom=mobile?14:22;
  const cols=Math.max(1,Math.floor((innerWidth-left*2+gap)/(size+gap)));
  bottomOrder.forEach((id,i)=>{const item=desktopLauncherItems(true).find(x=>x.id===id);if(!item)return;const el=item.el;const col=i%cols,row=Math.floor(i/cols);setDesktopLauncherPoint(item,left+col*(size+gap),Math.max(4,innerHeight-el.offsetHeight-bottom-row*(size+gap)),{persist:false,animate:true})});
  const dash=desktopLauncherItems(true).find(x=>x.id==="minimizedLauncher");if(dash)setDesktopLauncherPoint(dash,Math.max(4,innerWidth-(dash.el.offsetWidth||62)-(mobile?14:22)),mobile?14:22,{persist:false,animate:true});
@@ -5817,7 +5937,7 @@ function firebasePathURL(){
  return `${db}/${path}.json${auth}`;
 }
 function globalSettingsPayload(){
- const localOnly=new Set(["fastMode","vectorLauncherPos","photoLauncherPos","pdfLauncherPos","effectLauncherPos","wavecutLauncherPos","wavecutWindowState","gridLauncherPos","wordLauncherPos","postsLauncherPos","prayInfoLauncherPos","listenWordLauncherPos","qtLauncherPos","bibleWebLauncherPos","holyBibleLauncherPos","holyBibleWindowState","kid3ProLauncherPos","kid3ProWindowState","allSongWebLauncherPos","finderLauncherPos","bibleLauncherPos","powerSlideLauncherPos","bibleNextLauncherPos","powerSlideNextLauncherPos","allSongNextLauncherPos","deckCraftLauncherPos","powerSlideSuperLauncherPos","theChatLauncherPos","dashboardLauncherPos","desktopSnapToGrid","desktopArrangeMode","desktopArrangeSort","bibleWindowState","powerSlideWindowState","deckCraftWindowState","theChatWindowState","preZoomSize","preZoomDim","preZoomPos","iconEditorTarget","bibleLast"]);
+ const localOnly=new Set([...officeLayoutKeys,"fastMode","vectorLauncherPos","photoLauncherPos","pdfLauncherPos","effectLauncherPos","wavecutLauncherPos","wavecutWindowState","gridLauncherPos","wordLauncherPos","postsLauncherPos","prayInfoLauncherPos","listenWordLauncherPos","qtLauncherPos","bibleWebLauncherPos","holyBibleLauncherPos","holyBibleWindowState","kid3ProLauncherPos","kid3ProWindowState","allSongWebLauncherPos","finderLauncherPos","bibleLauncherPos","powerSlideLauncherPos","bibleNextLauncherPos","powerSlideNextLauncherPos","allSongNextLauncherPos","deckCraftLauncherPos","powerSlideSuperLauncherPos","theChatLauncherPos","dashboardLauncherPos","desktopSnapToGrid","desktopArrangeMode","desktopArrangeSort","bibleWindowState","powerSlideWindowState","deckCraftWindowState","theChatWindowState","preZoomSize","preZoomDim","preZoomPos","iconEditorTarget","bibleLast"]);
  return Object.fromEntries(Object.entries(state.settings||{}).filter(([k])=>!localOnly.has(k)));
 }
 function globalConfigPayload(){
@@ -5860,6 +5980,7 @@ function mergeGlobalConfig(g){
  if(g.customText)state.customText=g.customText;
  if(g.settings){
    const keepLocal={
+     ...Object.fromEntries(officeLayoutKeys.map(key=>[key,state.settings?.[key]])),
      fastMode:state.settings?.fastMode,
      finderLauncherPos:state.settings?.finderLauncherPos,
      bibleLauncherPos:state.settings?.bibleLauncherPos,
@@ -7176,10 +7297,11 @@ function handlePwaLaunchShortcut(){
 }
 window.addEventListener("load",handlePwaLaunchShortcut,{once:true});
 
-if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=84-wavecut8c',{scope:'./',updateViaCache:'none'}).catch(()=>{}),{once:true})}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=84-office1',{scope:'./',updateViaCache:'none'}).catch(()=>{}),{once:true})}
 
 /* Bind core controls before optional app modules: one failed module must never freeze Tahoe. */
 const tahoeSafeInit=(label,fn)=>{try{fn()}catch(e){console.error("[Tahoe startup] "+label,e);try{sessionStorage.setItem("tahoe.lastStartupError",label+": "+String(e?.message||e))}catch{}}};
+tahoeSafeInit("office windows",installOfficeWindows);
 tahoeSafeInit("dashboard",()=>{applyState();render();applyProfile();requestAnimationFrame(updateNavTextMasks)});
 tahoeSafeInit("main controls",()=>{
   $("#hideWindowBtn").onclick=minimizeWindow;
@@ -7291,7 +7413,6 @@ splitter.addEventListener("pointerup",endResize);splitter.addEventListener("poin
 
 /* ===== Resize the whole dashboard from any edge or corner ===== */
 let cornerResize=null,cornerRAF=0,cornerPending=null;
-const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 $$("[data-resize]").forEach(handle=>{
  handle.addEventListener("pointerdown",e=>{
    if(innerWidth<=860)return;
