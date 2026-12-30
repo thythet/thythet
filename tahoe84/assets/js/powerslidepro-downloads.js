@@ -64,7 +64,8 @@ const BIBLE_ASSETS=[
   }
 ];
 const BIBLE_CHECKSUM="https://github.com/thythet/thythet/releases/download/bibleapp-v0.1.1/SHA256SUMS.txt";
-function wavecutPanel(discovered){
+function wavecutPanel(){
+ // Pin this release so links work even if the GitHub discovery API is rate limited.
  const heading=el('div','sw-platform-heading','Audio editing');
  const app=el('section','sw-app'),icon=el('img','sw-logo'),info=el('div');
  app.id='wavecut-software';icon.src='wavecut/logo.svg';icon.alt='';
@@ -84,10 +85,6 @@ function wavecutPanel(discovered){
    ['ri-apple-fill','macOS 15+ · Apple Silicon','M-series · DMG','macOS-arm64.dmg'],
    ['ri-apple-fill','macOS 15+ · Intel','Intel processor · DMG','macOS-x86_64.dmg']
  ];
- discovered.then(list=>{
- const published=list.find(item=>item.tag_name===tag);
- const ready=name=>published?.assets?.some(file=>file.name===name&&file.state==='uploaded'&&file.size>0&&file.browser_download_url===base+name);
- if(!ready('SHA256SUMS.txt')||!assets.every(a=>ready('Wavecut-1.3.0-preview8-'+a[3])))return;
  for(const [icon,title,detail,suffix] of assets){
    const name='Wavecut-1.3.0-preview8-'+suffix;
    panel.append(bibleDownloadRow({icon,title,detail,name,url:base+name}));
@@ -96,7 +93,6 @@ function wavecutPanel(discovered){
  links.append(link('Verify SHA-256',base+'SHA256SUMS.txt'),link('Release & installation guide',release+'tag/'+tag));
  footer.append(el('p',null,'Test builds · Windows unsigned · macOS ad hoc signed and unnotarized'),links);
  panel.append(footer);
- });
  return panel;
 }
 function bibleDownloadRow(asset){
@@ -286,7 +282,7 @@ btn.addEventListener('click',()=>{
  checksum.target='_blank';checksum.rel='noopener noreferrer';
  links.append(releases,checksum);footer.append(links);
  const discovered=discoverReleases();
- d.append(x,app,heading,win,arm,intel,proHelp,bibleHeading,bibleApp,bibleRows,bibleVerify,bibleHelp,superHeading,superApp,superRows,superFooter,superHelp,wavecutPanel(discovered),keyboardHeading,keyboardApp,keyboardHelp,fontHeading,fontApp,fontHelp,footer);
+ d.append(x,app,heading,win,arm,intel,proHelp,bibleHeading,bibleApp,bibleRows,bibleVerify,bibleHelp,superHeading,superApp,superRows,superFooter,superHelp,wavecutPanel(),keyboardHeading,keyboardApp,keyboardHelp,fontHeading,fontApp,fontHelp,footer);
  overlay.append(d);document.body.append(overlay);
  overlay.onclick=e=>{if(e.target===overlay)close();};
  x.focus();loadReleases(discovered);refreshBibleRelease(discovered,overlay,bibleRows,bibleVersionBadge,bibleVerify);refreshSuperRelease(overlay,superRows,superBadge,superVerify,superRelease);
