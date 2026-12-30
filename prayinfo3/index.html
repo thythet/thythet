@@ -772,12 +772,19 @@ html[data-theme-mode=dark][data-pi-icons=pro] #openNewAreaBtn i::before{filter:b
 #pageManager .area-details{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:color-mix(in srgb,var(--ps-text) 80%,transparent)}
 #pageManager .area-count{font-weight:700;display:flex;gap:5px;align-items:center}
 #pageManager .area-count i{font-size:15px;line-height:1}
-#pageManager .area-owner{margin-top:3px;font-size:13px;font-weight:650}
+#pageManager .area-contact{display:flex;align-items:center;gap:7px;min-width:0}
+#pageManager .area-contact>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pageManager .area-email{font-size:12px;color:color-mix(in srgb,var(--ps-text) 75%,transparent)}
+#pageManager .area-owner{flex:none;max-width:100%;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--ps-tint);color:color-mix(in srgb,var(--ps-primary-strong) 68%,var(--ps-text))}
+#pageManager .area-email+.area-owner{max-width:48%}
 @media(max-width:355px){
  #pageManager #areaList .area-card{padding:12px;gap:9px!important}
  #pageManager .area-card-avatar{flex-basis:39px;width:39px;height:39px}
+ #pageManager .area-contact{gap:5px}
+ #pageManager .area-email{font-size:11.5px}
+ #pageManager .area-owner{padding-inline:5px}
 }
+@media(max-width:330px){#pageManager #areaList .area-card{padding-inline:8px;gap:7px!important}}
 #pageManager .panel{border-radius:var(--media-radius)!important;overflow:visible!important}
 #pageManager .panel.manager-workspace-panel{position:fixed!important;left:50%!important;top:188px!important;transform:translateX(-50%)!important;z-index:45!important;width:min(calc(100% - 28px),390px)!important;max-height:calc(100vh - 274px)!important;overflow:auto!important;background:#fff!important;border-radius:var(--card-radius)!important;box-shadow:0 18px 48px rgba(0,24,34,.28)!important}
 #pageManager .workspace{padding:0!important}
@@ -5396,8 +5403,14 @@ function renderAreaList(){
     group.setAttribute("aria-hidden","true");
     countLabel.prepend(group);
     appendTextNode(details,"span","area-church",church);
-    if(name)appendTextNode(copy,"div","area-owner",`${t("owner")} · ${name}`);
-    if(email)appendTextNode(copy,"div","area-email",email);
+    if(email||name){
+      const contact=appendTextNode(copy,"div","area-contact","");
+      if(email)appendTextNode(contact,"span","area-email",email).title=email;
+      if(name){
+        const ownerLabel=`${t("owner")} · ${name}`;
+        appendTextNode(contact,"span","area-owner",ownerLabel).title=ownerLabel;
+      }
+    }
     div.appendChild(copy);
     div.onclick=()=>{
       const selection=window.getSelection();
