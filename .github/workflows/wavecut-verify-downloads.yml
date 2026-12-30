@@ -1,4 +1,4 @@
-name: Verify the live Tahoe84 downloads anonymously
+name: Check the deployed Tahoe84 panel and signed-out launcher policy
 on:
   push:
     branches: [integration/wavecut-preview8]
@@ -28,7 +28,7 @@ jobs:
             const browser=await chromium.launch();
             try{
               const context=await browser.newContext({serviceWorkers:'block',viewport:{width:1360,height:820}});
-              const page=await context.newPage();
+              const shell=await context.newPage();
               // No sign-in, API lookup or production writes.
               await context.route('**/*',route=>{
                 const r=route.request();
@@ -39,16 +39,23 @@ jobs:
                 const r=await context.request.get(base+'?verify='+Date.now());
                 if(r.ok()&&(await r.text()).includes('wavecut8b'))break;
                 if(i===23)throw Error('Waiting for the new shell');
-                await page.waitForTimeout(15000);
+                await shell.waitForTimeout(15000);
               }
-              const response=page.waitForResponse(r=>r.url().includes('powerslidepro-downloads.js?v=wavecut8b'));
-              await page.goto(base+'?verify='+Date.now(),{waitUntil:'domcontentloaded'});
+              const response=shell.waitForResponse(r=>r.url().includes('powerslidepro-downloads.js?v=wavecut8b'));
+              await shell.goto(base+'?verify='+Date.now(),{waitUntil:'domcontentloaded'});
               assert.equal(await (await response).text(),expected);
-              assert.equal(await page.locator('#wavecutLauncher').count(),1);
-              assert.equal(await page.locator('#wavecutFrame').getAttribute('data-src'),'wavecut/');
+              assert.equal(await shell.locator('#wavecutLauncher').count(),1);
+              assert.equal(await shell.locator('#wavecutFrame').getAttribute('data-src'),'wavecut/');
+              assert(await shell.locator('#authGate').isVisible());
+              assert(!await shell.locator('#wavecutLauncher').isVisible());
+              console.log('PASS signed-out desktop preserves the access gate, deployed component matches GitHub');
+              // Exercise the published, standalone downloads component without signing into the production app.
+              const page=await context.newPage();
+              await page.setContent('<!doctype html><html><head><base href="'+base+'"><style>*{box-sizing:border-box}</style></head><body></body></html>');
+              await page.addScriptTag({content:await (await response).text()});
               await page.locator('#pspro-desktop-get').click({timeout:12000});
               await page.locator('#wavecut-software').scrollIntoViewIfNeeded();
-              const entries=await page.locator('#wavecut-software').evaluate(n=>Array.from(n.parentNode.querySelectorAll('a'),a=>a.href));
+              const entries=await shell.locator('#wavecut-software').evaluate(n=>Array.from(n.parentNode.querySelectorAll('a'),a=>a.href));
               const root='https://github.com/thythet/thythet/releases/',tag='wavecut-v1.3.0-preview8';
               const assets=['Windows-x64.msi','Windows-x64.zip','macOS-arm64.dmg','macOS-x86_64.dmg'].map(n=>'Wavecut-1.3.0-preview8-'+n);
               const wanted=[base+'wavecut/',...[...assets,'SHA256SUMS.txt'].map(n=>root+'download/'+tag+'/'+n),root+'tag/'+tag];
@@ -56,7 +63,7 @@ jobs:
               console.log('PASS live Get Software',entries);
               for(const width of [1280,375]){
                 await page.setViewportSize({width,height:780});
-                const overflow=await page.locator('#wavecut-software').evaluate(n=>n.parentNode.scrollWidth-n.parentNode.clientWidth);
+                const overflow=await shell.locator('#wavecut-software').evaluate(n=>n.parentNode.scrollWidth-n.parentNode.clientWidth);
                 assert(overflow<=2,'Panel overflow '+overflow);
               }
               console.log('PASS desktop and mobile download panel');
