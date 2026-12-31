@@ -1689,22 +1689,46 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
 #appDetailsTitle{margin-right:auto!important}
 #piInstall{width:100%;margin-top:12px}
 #piInstall[hidden]{display:none!important}
-#piPanel .pi-logo-head{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:linear-gradient(130deg,var(--ps-bg),var(--ps-bg2));color:white}
+/* Only the selected graphic needs a full-size file. The grid uses one sheet. */
+#piBody.pi-logos{padding-top:0;scroll-padding-block-start:213px;overflow-anchor:none}
+#piBody.pi-logos #piReset{display:none}
+#piPanel .pi-logo-stick{position:sticky;top:0;z-index:2;background:var(--ps-surface);padding:6px 0 9px}
+#piPanel .pi-logo-head{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:linear-gradient(130deg,var(--ps-bg),var(--ps-bg2));color:white}
 .pi-logo-head>div{flex:1;min-width:0}
-.pi-logo-head strong,.pi-logo-head small{display:block;overflow-wrap:anywhere}
-.pi-logo-head strong{font-size:16px;line-height:1.45}
-.pi-logo-head small{font-size:12px;color:#fffc;margin-bottom:3px}
-#piPanel .pi-logo-stick{position:sticky;top:0;background:var(--ps-surface);z-index:2;padding:5px 0 8px;border-bottom:1px solid var(--ps-line)}
-#piPanel [data-logo-default]{display:flex;align-items:center;background:var(--ps-surface-soft);width:100%;gap:10px;padding:8px 10px;margin:10px 0;text-align:left;border:1px solid var(--ps-line)}
-#piPanel [data-logo-default] span{margin-left:auto;font-size:12px;color:var(--ps-muted)}
-#piPanel .pi-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-#piPanel .pi-logo-grid button{position:relative;border:1px solid var(--ps-line);padding:5px 4px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;scroll-margin-block:122px 6px;font-size:11px;font-variant-numeric:tabular-nums}
-#piPanel .pi-logo-grid img{width:100%;height:auto;aspect-ratio:1}
+.pi-logo-head strong,.pi-logo-head small{display:block;overflow-wrap:anywhere;text-wrap:pretty}
+.pi-logo-head strong{font-size:16px;line-height:1.4}
+.pi-logo-head small{font-size:12px;color:#fffd;margin-bottom:3px}
+#piPanel .pi-logo-head [data-logo-restore]{display:grid;gap:4px;place-items:center;min-width:50px;min-height:50px;padding:6px;font-size:11px;color:white;background:#ffffff1c;border:1px solid #ffffff36}
+#piPanel .pi-logo-head [data-logo-restore]:focus-visible{outline-color:white}
+#piPanel .pi-logo-head+.pi-switch{padding:9px 2px;min-height:42px}
+#piPanel .pi-logo-filters{display:grid;grid-template-columns:1fr 1.32fr 1.85fr;gap:2px;border-radius:12px;background:var(--ps-surface-soft);padding:3px}
+#piPanel [data-logo-filter]{min-height:36px;line-height:1.3;overflow-wrap:anywhere;font-size:12px;border-radius:10px}
+#piPanel [data-logo-filter] span{font-size:.9em;font-variant-numeric:tabular-nums;color:var(--ps-muted);font-weight:550}
+#piPanel [data-logo-filter][aria-pressed=true]{background:var(--ps-surface);color:var(--ps-primary-strong);box-shadow:0 1px 4px #042e4324}
+#piLogoChoices h4{display:flex;align-items:baseline;gap:7px;margin:14px 2px 8px;font-weight:700}
+#piLogoChoices h4 span{font-size:11px;color:var(--ps-muted);font-weight:500}
+#piPanel .pi-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#piPanel [data-logo-pick]{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 4px 2px;border:1px solid var(--ps-line);border-radius:13px;font-size:11px;font-variant-numeric:tabular-nums}
+#piPanel .pi-logo-thumb{display:block;width:100%;aspect-ratio:1;background-image:url("./assets/logo/gallery-113.webp");background-size:1000% 1200%;background-repeat:no-repeat;border-radius:23%;box-shadow:0 1px 2px #00284318}
+#piPanel .pi-logo-thumb[data-family=shepherd]{background-color:#fff}
+#piPanel [data-logo-pick=original]{width:100%;padding:6px 10px;flex-direction:row;gap:10px;font-size:13px}
+#piPanel [data-logo-pick=original] .pi-logo-thumb{width:36px;flex:none}
+#piPanel [data-logo-pick=original] small{font-size:12px;font-weight:500;color:var(--ps-muted);margin-left:auto}
 #piPanel [data-logo-pick][aria-pressed=true]{background:var(--ps-tint);border-color:var(--ps-primary-strong);box-shadow:inset 0 0 0 1px var(--ps-primary-strong);color:var(--ps-primary-strong)}
-#piPanel .pi-logo-grid [aria-pressed=true]::after{content:'✓';position:absolute;top:-3px;right:-3px;display:grid;place-items:center;width:18px;height:18px;color:white;background:#006776;border-radius:50%;border:2px solid var(--ps-surface);font:700 13px/1 sans-serif}
-#piPanel .pi-logo-head+.pi-switch{padding:10px 2px 0;min-height:34px}
-#piPanel .pi-logo-grid+p{margin-bottom:0}
-#piBody.pi-logos{padding-top:0}
+#piPanel [data-logo-pick][aria-pressed=true]::after{content:'✓';position:absolute;top:-3px;right:-3px;display:grid;place-items:center;width:18px;height:18px;color:white;background:#006776;border-radius:50%;border:2px solid var(--ps-surface);font:700 13px/1 sans-serif}
+#piPanel [data-logo-pick]:focus-visible{outline-offset:1px}
+#piLogoChoices+p{margin-bottom:0}
+@media(hover:hover){#piPanel [data-logo-pick]:hover{border-color:var(--ps-primary-strong)}}
+@media(max-width:375px){
+ #piPanel .pi-logo-head{padding:9px;gap:8px}
+ #piPanel .pi-logo-head img{width:65px;height:65px}
+ #piPanel .pi-logo-head strong{font-size:14px}
+ #piPanel .pi-logo-head small{font-size:11px}
+ #piPanel [data-logo-filter]{font-size:11px}
+}
+@media(max-height:580px){
+ #piBody.pi-logos{scroll-padding-block-start:0}
+}
 #piLogoNotice,#piLogoStatus{font-size:12px;color:var(--ps-muted);text-align:center}
 #piLogoNotice:empty,#piLogoStatus:empty{display:none}
 @media(max-width:375px){
@@ -3430,22 +3454,48 @@ const appearanceUI=(()=>{
  const name=id=>id==='activity'?L('Notifications','ការជូនដំណឹង'):t(({formList:'forms',form:'createForm',manager:'manage',manageChurch:'church'})[id]||id);
  const title=id=>safe(name(id));
  const brand=()=>$('accountAppName').textContent||'Prayinfo Pro';
- // Only allow bundled logos. Keep appearance data partitioned by the authenticated UID.
- const logoNames=[["Embrace","ឱបក្រសោប"],["Ocean","មហាសមុទ្រ"],["Grace","ព្រះគុណ"],["Kindred","សាច់ញាតិ"],["Sanctuary","ទីបរិសុទ្ធ"],["Joy","អំណរ"],["Living Water","ទឹកជីវិត"],["Vespers","ការអធិស្ឋានពេលល្ងាច"],["Hillside","ជម្រាលភ្នំ"],["Violet Light","ពន្លឺស្វាយ"],["On His Shoulders","លើស្មាទ្រង់"],["Refuge","ទីជ្រកកោន"],["Living Word","ព្រះបន្ទូលដ៏រស់"],["Sunrise","ថ្ងៃរះ"],["House of Hope","ផ្ទះនៃក្ដីសង្ឃឹម"],["Compassion","ក្ដីមេត្តា"],["Stillness","ភាពស្ងប់ស្ងាត់"],["Meadow","វាលស្មៅ"],["Olive Crown","មកុដអូលីវ"],["Bethlehem","បេថ្លេហិម"],["Ocean Cross","ឈើឆ្កាងមហាសមុទ្រ"],["Tenderness","ភាពទន់ភ្លន់"],["Holy Flame","អណ្ដាតភ្លើងបរិសុទ្ធ"],["Still Waters","ទឹកស្ងប់"],["The Crook","ឈើច្រត់អ្នកគង្វាល"],["Halo","រស្មី"],["The Keeper","អ្នកថែរក្សា"],["River","ទន្លេ"],["Love","សេចក្ដីស្រឡាញ់"],["Daylight","ពន្លឺថ្ងៃ"],["New Life","ជីវិតថ្មី"],["Moonlight","ពន្លឺចន្ទ"],["Little Bell","កណ្ដឹងតូច"],["Silk","សូត្រ"],["Lantern","ចង្កៀង"],["First Light","ពន្លឺដំបូង"],["Checked In","បានពិនិត្យ"],["Wildflower","ផ្កាព្រៃ"],["Golden Cross","ឈើឆ្កាងមាស"],["Close to You","នៅជិតអ្នក"]];
- const logoIds=logoNames.map((_,i)=>String(i+1).padStart(2,'0'));
+ 
+ // The original 40 shepherd IDs and the dove ID must keep working across devices.
  const defaultLogo='69';
- const validLogo=id=>typeof id==='string'&&(id===defaultLogo||logoIds.includes(id));
- const logoName=id=>id===defaultLogo?L('Dove of Peace','ព្រាបសន្តិភាព'):L(...logoNames[Number(id)-1]);
+ const logoCatalog=new Map();
+ const groupLabel=k=>k==='christian'?L('Christian','គ្រីស្ទបរិស័ទ'):k==='shepherd'?L('Good Shepherd','អ្នកគង្វាលល្អ'):L('Original','រូបដើម');
+ function registerLogo(id,group,name,number='',vector=false){
+  logoCatalog.set(id,{group,name,number,vector,cell:logoCatalog.size});
+ }
+ // Cell order in gallery-113.webp is Original, Christian 01–72, Good Shepherd 01–40.
+ registerLogo('original','original',['House of Faith','ផ្ទះនៃជំនឿ']);
+ const christianNames=[["Faith in Print","ជំនឿក្នុងអក្សរ"],["Stained Glass","កញ្ចក់ពណ៌"],["White Dove","ព្រាបស"],["Calvary","កាល់វ៉ារី"],["Prayer","ការអធិស្ឋាន"],["Fellowship","ការប្រកបគ្នា"],["Holy Bible","ព្រះគម្ពីរបរិសុទ្ធ"],["Blue Chapel","ព្រះវិហារពណ៌ខៀវ"],["Heart of Faith","ដួងចិត្តនៃជំនឿ"],["Sacred Flame","អណ្ដាតភ្លើងបរិសុទ្ធ"],["House Church","ពួកជំនុំតាមផ្ទះ"],["Lighthouse","បង្គោលភ្លើងហ្វារ"],["Prayer Report","របាយការណ៍អធិស្ឋាន"],["Golden Branches","មែកឈើមាស"],["Conversation","ការសន្ទនា"],["Tree of Life","ដើមឈើជីវិត"],["Gathering Place","ទីជួបជុំ"],["Candlelight","ពន្លឺទៀន"],["The Way","ផ្លូវ"],["Blue Ribbon","ខ្សែបូខៀវ"],["Fish of Faith","ត្រីនៃជំនឿ"],["House of Peace","ផ្ទះសន្តិភាព"],["Guiding Star","ផ្កាយនាំផ្លូវ"],["Growing Word","ព្រះបន្ទូលលូតលាស់"],["Praise","ការសរសើរ"],["Layers","ស្រទាប់"],["Anchor of Hope","យុថ្កានៃក្ដីសង្ឃឹម"],["Pen","ប៊ិច"],["Trinity","ព្រះត្រីឯក"],["Rose Window","បង្អួចផ្កាកុលាប"],["Call","ការត្រាស់ហៅ"],["House P","ផ្ទះអក្សរ P"],["Messenger","អ្នកនាំសារ"],["Bloom","ផ្ការីក"],["Harvest","ការប្រមូលផល"],["Voyage","ដំណើរតាមទឹក"],["Promise","សេចក្ដីសន្យា"],["Open Book","សៀវភៅបើក"],["Community","សហគមន៍"],["Sunset Chapel","ព្រះវិហារពេលល្ងាច"],["Folded Cross","ឈើឆ្កាងបត់"],["Church Calendar","ប្រតិទិនពួកជំនុំ"],["Golden Quill","ស្លាបប៉ាកកាមាស"],["House of Love","ផ្ទះនៃក្ដីស្រឡាញ់"],["Sanctuary","ទីបរិសុទ្ធ"],["Kneeling Prayer","លុតជង្គង់អធិស្ឋាន"],["Shield of Faith","ខែលនៃជំនឿ"],["Connected Churches","បណ្ដាញពួកជំនុំ"],["Golden Monogram","អក្សរមាស"],["Wings of Peace","ស្លាបសន្តិភាព"],["Report and Pen","របាយការណ៍ និងប៊ិច"],["The Lamb","កូនចៀម"],["Mountain Light","ពន្លឺលើភ្នំ"],["United Hearts","ចិត្តរួមគ្នា"],["Fingerprint","ស្នាមម្រាមដៃ"],["Prayinfo","Prayinfo"],["Light of Faith","ពន្លឺនៃជំនឿ"],["Chapel on the Hill","ព្រះវិហារលើភ្នំ"],["Book of Grace","សៀវភៅនៃព្រះគុណ"],["Caring Hands","ដៃថែរក្សា"],["True Vine","ដើមទំពាំងបាយជូរពិត"],["Church Insights","ស្ថិតិពួកជំនុំ"],["Wings of Light","ស្លាបពន្លឺ"],["Key of Faith","កូនសោនៃជំនឿ"],["Ribbon Cross","ឈើឆ្កាងខ្សែបូ"],["Prayinfo House","ផ្ទះ Prayinfo"],["Home of Praise","ផ្ទះនៃការសរសើរ"],["Living Ink","ទឹកថ្នាំជីវិត"],["Dove of Peace","ព្រាបសន្តិភាព"],["Circle of Faith","រង្វង់ជំនឿ"],["Compass","ត្រីវិស័យ"],["Faithful Home","ផ្ទះស្មោះត្រង់"]];
+ const shepherdNames=[["Embrace","ឱបក្រសោប"],["Ocean","មហាសមុទ្រ"],["Grace","ព្រះគុណ"],["Kindred","សាច់ញាតិ"],["Sanctuary","ទីបរិសុទ្ធ"],["Joy","អំណរ"],["Living Water","ទឹកជីវិត"],["Vespers","ការអធិស្ឋានពេលល្ងាច"],["Hillside","ជម្រាលភ្នំ"],["Violet Light","ពន្លឺស្វាយ"],["On His Shoulders","លើស្មាទ្រង់"],["Refuge","ទីជ្រកកោន"],["Living Word","ព្រះបន្ទូលដ៏រស់"],["Sunrise","ថ្ងៃរះ"],["House of Hope","ផ្ទះនៃក្ដីសង្ឃឹម"],["Compassion","ក្ដីមេត្តា"],["Stillness","ភាពស្ងប់ស្ងាត់"],["Meadow","វាលស្មៅ"],["Olive Crown","មកុដអូលីវ"],["Bethlehem","បេថ្លេហិម"],["Ocean Cross","ឈើឆ្កាងមហាសមុទ្រ"],["Tenderness","ភាពទន់ភ្លន់"],["Holy Flame","អណ្ដាតភ្លើងបរិសុទ្ធ"],["Still Waters","ទឹកស្ងប់"],["The Crook","ឈើច្រត់អ្នកគង្វាល"],["Halo","រស្មី"],["The Keeper","អ្នកថែរក្សា"],["River","ទន្លេ"],["Love","សេចក្ដីស្រឡាញ់"],["Daylight","ពន្លឺថ្ងៃ"],["New Life","ជីវិតថ្មី"],["Moonlight","ពន្លឺចន្ទ"],["Little Bell","កណ្ដឹងតូច"],["Silk","សូត្រ"],["Lantern","ចង្កៀង"],["First Light","ពន្លឺដំបូង"],["Checked In","បានពិនិត្យ"],["Wildflower","ផ្កាព្រៃ"],["Golden Cross","ឈើឆ្កាងមាស"],["Close to You","នៅជិតអ្នក"]];
+ christianNames.forEach((name,i)=>{
+  const num=String(i+1).padStart(2,'0');
+  registerLogo(num===defaultLogo?num:'c'+num,'christian',name,num,num===defaultLogo||(i>=27&&i<36));
+ });
+ shepherdNames.forEach((name,i)=>{
+  const num=String(i+1).padStart(2,'0');
+  registerLogo(num,'shepherd',name,num,true);
+ });
+ const validLogo=id=>logoCatalog.has(id);
+ const logoName=id=>L(...logoCatalog.get(id).name);
+ const logoLabel=id=>{
+  const {group,number}=logoCatalog.get(id);
+  return groupLabel(group)+(number?' · #'+number:'');
+ };
  const logoFile=id=>'./assets/logo/'+id;
- const logoImg=(id,size)=>`<img class="pi-logo-img" width="${size}" height="${size}" src="${logoFile(id)}.svg" alt="">`;
+ const logoUrl=id=>logoFile(id)+(logoCatalog.get(id).vector?'.svg':'-192.png');
+ const logoImg=(id,size)=>`<img class="pi-logo-img" width="${size}" height="${size}" src="${logoUrl(id)}" alt="">`;
+ let logoFilter='all';
  let stopLogos,pendingLogo,deviceOnly=false,logoEdited=false;
  function displayLogo(id){
   const file=logoFile(id);
   const setAttr=(element,name,path)=>{
    if(element.getAttribute(name)!==path)element.setAttribute(name,path);
   };
-  for(const img of document.querySelectorAll('[data-app-logo]'))setAttr(img,'src',file+'.svg');
-  setAttr($('piFavicon'),'href',file+'.svg');
+
+  const src=logoUrl(id),mime=logoCatalog.get(id).vector?'image/svg+xml':'image/png';
+  for(const img of document.querySelectorAll('[data-app-logo]'))setAttr(img,'src',src);
+  setAttr($('piFavicon'),'type',mime);
+  setAttr($('piFavicon'),'sizes',mime==='image/png'?'192x192':'any');
+  setAttr($('piFavicon'),'href',src);
   setAttr($('piTouchIcon'),'href',file+(id===defaultLogo?'-touch':'-512')+'.png');
   const manifest=id===defaultLogo?'./manifest.webmanifest':file+'.webmanifest';
   if($('piManifest').getAttribute('href')!==manifest){
@@ -3480,6 +3530,7 @@ const appearanceUI=(()=>{
     draft.appLogo=value;
     if(tab==='logo')markLogo(value);
     else if(tab==='top')render();
+    else q('#piTabs [data-section=logo] img').src=logoUrl(value);
    }
    displayLogo(value);
    try{localStorage.setItem(key,JSON.stringify(current))}catch{}
@@ -3500,33 +3551,67 @@ const appearanceUI=(()=>{
   }catch{}
   syncStatus(failed,true);
  }
+
+ function logoTile(id,selected){
+  const {number,group,cell}=logoCatalog.get(id);
+  const label=logoLabel(id)+' · '+logoName(id);
+  const x=100*(cell%10)/9,y=100*Math.floor(cell/10)/11;
+  const thumbnail=`<span class="pi-logo-thumb" data-family="${group}" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`;
+  return `<button type="button" data-logo-pick="${id}" aria-pressed="${selected===id}" aria-label="${safe(label)}" title="${safe(label)}">
+    ${thumbnail}${number||`<span>${groupLabel(group)}</span><small>${logoName(id)}</small>`}
+   </button>`;
+ }
+ function logoOptions(selected){
+  const groups=['christian','shepherd'].filter(group=>logoFilter==='all'||logoFilter===group);
+  const original=logoFilter==='all'?logoTile('original',selected):'';
+  return original+groups.map(group=>{
+   const ids=Array.from(logoCatalog.keys()).filter(id=>logoCatalog.get(id).group===group);
+   return `<section aria-label="${groupLabel(group)}">
+     ${logoFilter==='all'?`<h4>${groupLabel(group)} <span>${ids.length}</span></h4>`:''}
+     <div class="pi-logo-grid">${ids.map(id=>logoTile(id,selected)).join('')}</div>
+    </section>`;
+  }).join('');
+ }
  function logoPanel(p){
+  const reset=L('Restore default logo','ស្ដាររូបសញ្ញាលំនាំដើម');
+  const filters=[['all',L('All','ទាំងអស់'),logoCatalog.size],['christian',groupLabel('christian'),christianNames.length],['shepherd',groupLabel('shepherd'),shepherdNames.length]];
   return `<div class="pi-logo-stick">
     <div class="pi-logo-head">
-     ${logoImg(p.appLogo,78)}
-     <div aria-live="polite"><small>${L('My app logo','រូបសញ្ញាកម្មវិធីរបស់ខ្ញុំ')}</small>
-      <strong>#${p.appLogo} · ${logoName(p.appLogo)}</strong></div>
+     ${logoImg(p.appLogo,76)}
+     <div aria-live="polite" aria-atomic="true">
+      <small>${logoLabel(p.appLogo)}</small>
+      <strong>${logoName(p.appLogo)}</strong>
+     </div>
+     <button type="button" data-logo-restore title="${reset}" aria-label="${reset} · 69">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></svg>
+      ${L('Default','លំនាំដើម')}
+     </button>
     </div>
     ${toggle('logo',p.top.logo,L('Show in top menu','បង្ហាញនៅម៉ឺនុយខាងលើ'))}
+    <div class="pi-logo-filters" role="group" aria-label="${L('Logo collection','កម្រងរូបសញ្ញា')}">
+     ${filters.map(([key,label,count])=>`<button type="button" data-logo-filter="${key}" aria-controls="piLogoChoices" aria-pressed="${logoFilter===key}">${label} <span>${count}</span></button>`).join('')}
+    </div>
    </div>
-   <button type="button" data-logo-pick="69" data-logo-default aria-pressed="${p.appLogo==='69'}">
-    ${logoImg('69',32)}${logoName('69')}<span>${L('Default','លំនាំដើម')} · 69</span>
-   </button>
-   <div class="pi-logo-grid" role="group" aria-label="${L('Good Shepherd logos','រូបសញ្ញាអ្នកគង្វាលល្អ')}">
-   ${logoIds.map(id=>`<button type="button" data-logo-pick="${id}" aria-label="${id} · ${logoName(id)}" title="${logoName(id)}" aria-pressed="${p.appLogo===id}">${logoImg(id,42)}${id}</button>`).join('')}
-   </div>
+   <div id="piLogoChoices">${logoOptions(p.appLogo)}</div>
    <p>${L('Chrome may ask you to approve changes to an installed icon.','Chrome អាចស្នើឱ្យអ្នកបញ្ជាក់ការផ្លាស់ប្ដូររូបតំណាងកម្មវិធីដែលបានដំឡើង។')}</p>
    <p id="piLogoStatus" role="status">${deviceOnly?localMessage():''}</p>`;
+ }
+ function filterLogos(filter){
+  if(!['all','christian','shepherd'].includes(filter))return;
+  logoFilter=filter;
+  for(const el of panel.querySelectorAll('[data-logo-filter]'))el.setAttribute('aria-pressed',String(filter===el.dataset.logoFilter));
+  $('piLogoChoices').innerHTML=logoOptions(draft.appLogo);
+  body.scrollTop=0;
  }
  function markLogo(id){
   if(!validLogo(id))return;
   for(const option of panel.querySelectorAll('[data-logo-pick]'))option.setAttribute('aria-pressed',String(option.dataset.logoPick===id));
-  const file=logoFile(id)+'.svg';
+  const file=logoUrl(id);
   panel.querySelector('.pi-logo-head img').src=file;
-  panel.querySelector('.pi-logo-head strong').textContent='#'+id+' · '+logoName(id);
+  panel.querySelector('.pi-logo-head small').textContent=logoLabel(id);
+  panel.querySelector('.pi-logo-head strong').textContent=logoName(id);
   q('#piTabs [data-section=logo] img').src=file;
  }
-
  const original={home:$('psHomeBtn'),activity:$('psActivityBtn'),formList:$('psFormsBtn')};
  const pages=Object.keys(icons);
  const available=id=>{
@@ -3956,7 +4041,7 @@ const appearanceUI=(()=>{
  function begin(open){
   if(open&&!draft){
    returnFocus=document.activeElement;
-   resetGallery();logoEdited=false;draft=copy(current);tab='style';render(true);
+   resetGallery();logoFilter='all';logoEdited=false;draft=copy(current);tab='style';render(true);
   }else if(!open&&draft){
    if(demo.open)demo.close();
    draft=null;apply();
@@ -3984,6 +4069,8 @@ const appearanceUI=(()=>{
   const btn=e.target.closest('button');
   if(!draft||!btn)return;
   const {choice,value,cardPick,switch:k,move}=btn.dataset;
+  if(tab==='logo'&&btn.dataset.logoFilter){filterLogos(btn.dataset.logoFilter);return}
+  if(tab==='logo'&&btn.dataset.logoRestore!==undefined){restoreLogo();return}
   if(tab==='logo'&&validLogo(btn.dataset.logoPick)){
    draft.appLogo=btn.dataset.logoPick;logoEdited=true;
    markLogo(draft.appLogo);return;
@@ -4016,11 +4103,14 @@ const appearanceUI=(()=>{
   draft.bottom.labels=value==='classic';
   draft.card=value==='pro'?'compact':'classic';
  }
+ function restoreLogo(){
+  draft.appLogo=defaultLogo;logoEdited=true;
+  if(logoFilter==='shepherd')filterLogos('all');
+  markLogo(defaultLogo);
+  body.scrollTop=0;
+ }
  $('piReset').onclick=()=>{
-  if(tab==='logo'){
-   logoEdited=true;draft.appLogo=defaultLogo;markLogo(defaultLogo);
-   body.scrollTop=0;panel.querySelector('[data-logo-default]').focus({preventScroll:true});return;
-  }
+  if(tab==='logo'){restoreLogo();return}
   const d=defaults();
   if(tab==='style'){chooseLayout('classic');draft.iconColor=d.iconColor}
   else if(tab==='colors'){setAppTheme('ocean',false);setRippleSize(100,false)}
