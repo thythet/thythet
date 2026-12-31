@@ -1,0 +1,10 @@
+{
+  "functions": [
+    {
+      "source": "transcript-service",
+      "codebase": "posts3-transcripts",
+      "runtime": "nodejs22",
+      "ignore": ["node_modules", ".git", ".env*", "*.log"]
+    }
+  ]
+}

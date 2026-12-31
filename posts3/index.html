@@ -5033,6 +5033,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="./transcripts.css">
 </head>
 
 <body class="auth-locked">
@@ -5150,6 +5151,11 @@
               </label>
             </div>
             <div class="field-help">Source: up to 250 MB. Converts to MP3 before upload. Output must be under 95 MB. Large recordings may require a desktop browser.</div>
+            <section id="tx-composer" class="tx-composer" hidden>
+              <label><input type="checkbox" id="tx-auto" checked> Transcribe new audio in Khmer</label>
+              <div id="tx-method" class="field-help" role="status"></div>
+              <label id="tx-share-row" hidden><input type="checkbox" id="tx-share"> Publish subtitles automatically</label>
+            </section>
             <div class="audio-convert-summary" id="audioConvertSummary" role="status" aria-live="polite"></div>
             <div class="audio-selected" id="audioSelectedText">No storage audio selected.</div>
             <div class="composer-actions">
@@ -6087,6 +6093,19 @@
     ];
 
     const feed = document.getElementById('feed');
+    // Keep the original player usable even if an old cached page misses the new files.
+    let transcripts;
+    const transcriptReady = import('./transcripts.js').then(({install}) => {
+      transcripts = install({
+        feed, user:() => currentUser, blocked:() => isBlockedUser(),
+        admin:() => !!isAdmin(), post:id => firebasePosts.find(p => p.id === id),
+        allowed:p => !!p && !isDeletedPost(p) && (isAdmin() || !p.blockedByAdmin)
+          && canViewPostAudience(p) && (p.status !== "pending" || isAdmin() || p.authorUid === currentUser?.uid),
+        project:firebaseConfig.projectId
+      });
+      transcripts.mount();
+      return transcripts;
+    }).catch(err => console.warn("Transcript controls unavailable", err));
     const composer = document.getElementById('composer');
     const roleCard = document.getElementById('roleCard');
     const adminRequestList = document.getElementById('adminRequestList');
@@ -8595,6 +8614,7 @@
       const blocked = isBlockedUser();
       document.body.classList.toggle('blocked-user', blocked);
       if(!blocked) return;
+      transcripts?.reset();
       document.body.classList.remove('auth-locked');
       authGate.classList.add('hidden');
       roleCard.classList.remove('show');
@@ -9995,13 +10015,13 @@
                 <div class="media-tools">
                   ${canSavePost ? `<button class="icon-tool save-post-btn ${saved ? "saved" : ""}" type="button" title="Save post" aria-label="Save post">${icons.bookmark}</button>` : ""}
                   <button class="icon-tool fullscreen-post-btn" type="button" title="Fullscreen" aria-label="Fullscreen">${icons.fullscreen}</button>
-                  ${canManagePost ? `
-                  <button class="icon-tool owner-menu-toggle" type="button" title="Post menu" aria-label="Post menu">
+                  ${canManagePost || audioUrls.length ? `
+                  <button class="icon-tool owner-menu-toggle ${canManagePost ? '' : 'tx-viewer-menu'}" type="button" title="Post menu" aria-label="Post menu">
                     <span class="menu-dots">${icons.ellipsis}</span>
                   </button>
                   <div class="owner-tools">
-                    <button class="icon-tool edit-post-btn" type="button" title="Edit post" aria-label="Edit post">${icons.edit}</button>
-                    <button class="icon-tool delete-post-btn" type="button" title="Delete post" aria-label="Delete post">${icons.trash}</button>
+                    ${canManagePost ? `<button class="icon-tool edit-post-btn" type="button" title="Edit post" aria-label="Edit post">${icons.edit}</button>
+                    <button class="icon-tool delete-post-btn" type="button" title="Delete post" aria-label="Delete post">${icons.trash}</button>` : ""}
                   </div>` : ""}
                   <div class="media-count">1/${Math.max(images.length,1)}</div>
                 </div>
@@ -10100,6 +10120,7 @@
       setupSliders();
       setupCaptions();
       setupAudio();
+      transcripts?.mount();
       setupPostViews();
       refreshSavedFavoriteUI();
     }
@@ -10152,6 +10173,7 @@
     }
 
     function renderPosts(posts, initialCount=FEED_INITIAL_RENDER_COUNT){
+      transcripts?.beforeRender();
       exitAppMediaFullscreen();
       stopFeedLoadObserver();
       feedRenderGeneration++;
@@ -10194,8 +10216,11 @@
       if(!state?.postId) return;
       const postEl = [...document.querySelectorAll('.post')]
         .find(el => el.dataset.postId === state.postId);
-      const audio = postEl?.querySelector('[data-audio-ui] audio');
+      const audio = [...(postEl?.querySelectorAll('[data-audio-ui] audio') || [])]
+        .find(a => !state.src || (a.currentSrc || a.src) === state.src);
       if(!audio) return;
+      const row = audio.closest('[data-audio-ui]');
+      if(row.parentElement.classList.contains('audio-scroll')) row.parentElement.scrollLeft = row.offsetLeft - row.parentElement.firstElementChild.offsetLeft;
       const currentSrc = audio.currentSrc || audio.src || "";
       if(state.src && currentSrc && currentSrc !== state.src) return;
       const syncPlayback = () => {
@@ -10636,6 +10661,7 @@
           if(action === "stop"){
             activeAudio.pause();
             activeAudio.currentTime = 0;
+            activeAudio.dispatchEvent(new Event('transcriptstop'));
             if(activeProgress) activeProgress.style.width = "0%";
             if(activeCurrent) activeCurrent.textContent = "00:00";
           }
@@ -11978,6 +12004,14 @@
           payload.authorPhoto = safeImageURL(editingPost.authorPhoto || "");
         }
         await fb.set(postRef, payload);
+        // Avoid re-transcribing a title edit or a reordered recording.
+        const previousAudio = new Set([...(editingPost?.audioUrls || []), editingPost?.audioUrl]);
+        const newAudio = payload.audioUrls.filter(url => !previousAudio.has(url));
+        if(newAudio.length) {
+          const automatic = document.getElementById('tx-auto').checked;
+          const share = document.getElementById('tx-share').checked;
+          if(automatic) transcriptReady.then(tx => tx?.published(savedPostId, newAudio, signedInUser.uid, share));
+        }
         if(!wasEditing && payload.status === "published"){
           await notifyFollowersOfPost(savedPostId, payload);
         }
@@ -12033,6 +12067,7 @@
     }
 
     function updateAuthUI(){
+      transcripts?.accountChanged();
       const loginBtn = document.getElementById('loginBtn');
       const profileHeaderLogoutBtn = document.getElementById('profileHeaderLogoutBtn');
       const profileAvatar = document.getElementById('profileAvatar');
@@ -13250,13 +13285,14 @@
       }
       const postEl = e.target.closest('.post');
       if(!postEl) return;
+      if(e.target.closest('[data-tx]')) return;
       if(!e.target.closest('[data-audio-tools]') && !e.target.closest('.time') && !e.target.closest('.track')){
         closeAudioToolboxes();
       }
       const id = postEl.dataset.postId;
       const post = firebasePosts.find(entry => entry.id === id);
       if(!currentUser && document.body.classList.contains('shared-preview')){
-        const audioTarget = e.target.closest('.audio, [data-audio-tools], .speaker, .track');
+        const audioTarget = e.target.closest('.audio, [data-audio-tools], .speaker, .track, .tx-viewer-menu');
         if(!audioTarget){
           await signInOrOut();
           return;
@@ -13453,7 +13489,7 @@
       }
     });
     document.addEventListener('keydown', event => {
-      if(event.key === "Escape") exitAppMediaFullscreen();
+      if(event.key === "Escape" && !document.querySelector(".tx-dialog[open]")) exitAppMediaFullscreen();
     });
     updateConnectionState(navigator.onLine !== false, false);
     renderAuthGate("checking");
