@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="40 11 692 692" role="img" aria-labelledby="title">
+  <title id="title">Prayinfo Pro — Dove of Peace</title>
+  <defs>
+    <linearGradient id="wine" x2="0" y2="1">
+      <stop stop-color="#8b104b"/><stop offset=".23" stop-color="#650331"/><stop offset=".55" stop-color="#570129"/><stop offset="1" stop-color="#41011e"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#220015" stop-opacity=".66"/><stop offset="1" stop-color="#360016" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1=".63" y1=".32" x2=".37" y2=".73">
+      <stop stop-color="#fff9ee"/><stop offset=".6" stop-color="#f4e6d2"/><stop offset="1" stop-color="#c4ae92"/>
+    </linearGradient>
+    <linearGradient id="breast" x1=".71" y1=".03" x2=".27" y2="1">
+      <stop stop-color="#fffcf3"/><stop offset=".55" stop-color="#faeedb"/><stop offset=".86" stop-color="#edddc7"/><stop offset="1" stop-color="#cdb89e"/>
+    </linearGradient>
+    <linearGradient id="tail" x1=".25" y1=".4" x2=".86" y2=".62">
+      <stop stop-color="#fff8eb"/><stop offset=".83" stop-color="#eee0cd"/><stop offset="1" stop-color="#d1bca5"/>
+    </linearGradient>
+    <linearGradient id="crease" x1=".43" y1="0" x2=".39" y2="1">
+      <stop stop-color="#d2bda4"/><stop offset=".55" stop-color="#e5d1b9"/><stop offset="1" stop-color="#f0e2cf"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1=".34" y1="1" x2=".72" y2=".22">
+      <stop stop-color="#fffbf2"/><stop offset=".6" stop-color="#fbf2e4"/><stop offset="1" stop-color="#eee2d0"/>
+    </linearGradient>
+    <linearGradient id="wing" x1=".25" y1="1" x2=".57" y2=".32">
+      <stop stop-color="#fff9ef"/><stop offset=".33" stop-color="#f8eddc"/><stop offset="1" stop-color="#fff7e9"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".2" y1=".16" x2=".57" y2=".94">
+      <stop stop-color="#fff477"/><stop offset=".5" stop-color="#ffe234"/><stop offset="1" stop-color="#f5b513"/>
+    </linearGradient>
+  </defs>
+  <rect id="tile" x="40" y="11" width="692" height="692" rx="172" fill="url(#wine)"/>
+  <ellipse cx="377" cy="380" rx="327" ry="252" fill="url(#shade)"/>
+  <g id="mark" stroke-linejoin="round" stroke-linecap="round">
+    <g id="dove" stroke-width="2.4">
+      <path fill="url(#far)" stroke="#f4e3cf" d="M208 246 197 93Q262 149 340 222Q351 232 357 242L417 351Z"/>
+      <path fill="url(#breast)" stroke="#f8ebd9" d="M280 472 409 347 448 291C472 255 512 249 538 278L572 311Q539 316 526 320C518 342 510 389 490 448Q477 480 435 504Q415 516 315 545Z"/>
+      <path fill="url(#tail)" stroke="#fff5e6" d="M127 536Q219 499 285 467L240 643Z"/>
+      <path fill="url(#crease)" stroke="#f4e3ce" d="M164 364 430 366 284 469Q168 371 164 364Z"/>
+      <path fill="url(#ivory)" stroke="#fff9f1" d="M240 643Q260 550 283 468Q354 424 430 366L364 485Z"/>
+      <path fill="url(#wing)" stroke="#fffaf3" d="M102 171C212 226 330 297 414 343L430 366C389 380 243 369 165 365Q152 359 102 171Z"/>
+    </g>
+    <g id="olive" fill="url(#gold)" stroke="#ffdd30" stroke-width="2.6">
+      <path fill="none" stroke-width="6" d="M562 359C565 312 608 284 646 213"/>
+      <path d="M643 218Q634 170 683 155Q686 201 643 218Z"/>
+      <path d="M615 251Q584 228 606 183Q638 212 615 251Z"/>
+      <path d="M623 257Q652 220 691 235Q669 274 623 257Z"/>
+      <path d="M586 289Q551 263 573 219Q605 247 586 289Z"/>
+      <path d="M595 299Q628 263 669 289Q638 323 595 299Z"/>
+    </g>
+  </g>
+</svg>

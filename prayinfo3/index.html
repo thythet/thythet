@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prayinfo Pro</title>
+<meta name="theme-color" content="#00465a">
+<meta name="apple-mobile-web-app-title" content="Prayinfo Pro">
+<link id="piFavicon" rel="icon" type="image/svg+xml" sizes="any" href="./assets/logo/69.svg">
+<link id="piTouchIcon" rel="apple-touch-icon" href="./assets/logo/69-touch.png">
+<link id="piManifest" rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
@@ -1078,7 +1083,7 @@ html[data-theme-mode=dark] .pro-pill{background:var(--ps-surface);color:var(--ps
 #app .ps-top-actions #psLanguageSwitch{order:6}
 #piBrand{display:flex;min-width:0;align-items:center;gap:6px;font-weight:800;color:white;font-size:15px}
 #piBrandName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#piLogo{font-size:19px;border-radius:10px;background:var(--ps-surface);color:var(--ps-primary-strong);display:grid;place-items:center;padding:5px}
+
 #app.app:has(>.ps-topbar[data-pi-style=pro]:not(.pi-off)){padding-top:0!important}
 #app .ps-topbar[data-pi-style=pro]{border-radius:0 0 20px 20px}
 #app .ps-topbar[data-pi-style=pro]:not(.profile-compact){padding-block:14px}
@@ -1154,7 +1159,7 @@ html[data-pi-layout=pro] #app .pro-account-list{overflow:hidden}
 #accountSettingsOverlay .settings-head>i{font-size:22px}
 #accountSettingsOverlay :is(button,select){cursor:pointer;font-family:inherit;line-height:1.45}
 #accountSettingsOverlay button:focus-visible,#piQuickWrap button:focus-visible{outline:2px solid var(--ps-primary-strong);outline-offset:-2px}
-#piTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:4px 12px 10px;border-bottom:1px solid var(--ps-line)}
+#piTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:4px 8px 10px;border-bottom:1px solid var(--ps-line)}
 #piTabs button,#piPanel button,#piReset,#piFooter button,#piPanel select{background:transparent;color:var(--ps-text);border:none;border-radius:11px;font-weight:700;padding:0;min-width:0;font-size:13px;box-shadow:none}
 #piTabs button{display:grid;place-items:center;gap:5px;padding:8px 1px 6px;font-size:11px}
 #piTabs i{font-size:20px;line-height:1}
@@ -1672,12 +1677,58 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
 @media(prefers-reduced-motion:reduce){#miTabs:before{transition:none}}
 }
 </style>
+<style>
+/* The selected logo stays in its own colors in both icon styles. */
+#piLogo,.pi-logo-img{display:block;flex:none;object-fit:contain}
+#piLogo{width:36px;height:36px}
+#piLogo:not([src$="/69.svg"]),.pi-logo-img:not([src$="/69.svg"]){background:white;border-radius:23%}
+#piBootLogo{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+#bootProgress.done+#piBootLogo,body:has(#loginScreen:not(.hidden),#app:not(.hidden)) #piBootLogo{display:none}
+#loginScreen .pi-logo-img{margin:0 auto 14px;width:clamp(54px,9vh,78px);height:auto}
+#loginScreen{justify-content:safe center!important}
+#appDetailsTitle{margin-right:auto!important}
+#piInstall{width:100%;margin-top:12px}
+#piInstall[hidden]{display:none!important}
+#piPanel .pi-logo-head{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:linear-gradient(130deg,var(--ps-bg),var(--ps-bg2));color:white}
+.pi-logo-head>div{flex:1;min-width:0}
+.pi-logo-head strong,.pi-logo-head small{display:block;overflow-wrap:anywhere}
+.pi-logo-head strong{font-size:16px;line-height:1.45}
+.pi-logo-head small{font-size:12px;color:#fffc;margin-bottom:3px}
+#piPanel .pi-logo-stick{position:sticky;top:0;background:var(--ps-surface);z-index:2;padding:5px 0 8px;border-bottom:1px solid var(--ps-line)}
+#piPanel [data-logo-default]{display:flex;align-items:center;background:var(--ps-surface-soft);width:100%;gap:10px;padding:8px 10px;margin:10px 0;text-align:left;border:1px solid var(--ps-line)}
+#piPanel [data-logo-default] span{margin-left:auto;font-size:12px;color:var(--ps-muted)}
+#piPanel .pi-logo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+#piPanel .pi-logo-grid button{position:relative;border:1px solid var(--ps-line);padding:5px 4px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;scroll-margin-block:122px 6px;font-size:11px;font-variant-numeric:tabular-nums}
+#piPanel .pi-logo-grid img{width:100%;height:auto;aspect-ratio:1}
+#piPanel [data-logo-pick][aria-pressed=true]{background:var(--ps-tint);border-color:var(--ps-primary-strong);box-shadow:inset 0 0 0 1px var(--ps-primary-strong);color:var(--ps-primary-strong)}
+#piPanel .pi-logo-grid [aria-pressed=true]::after{content:'✓';position:absolute;top:-3px;right:-3px;display:grid;place-items:center;width:18px;height:18px;color:white;background:#006776;border-radius:50%;border:2px solid var(--ps-surface);font:700 13px/1 sans-serif}
+#piPanel .pi-logo-head+.pi-switch{padding:10px 2px 0;min-height:34px}
+#piPanel .pi-logo-grid+p{margin-bottom:0}
+#piBody.pi-logos{padding-top:0}
+#piLogoNotice,#piLogoStatus{font-size:12px;color:var(--ps-muted);text-align:center}
+#piLogoNotice:empty,#piLogoStatus:empty{display:none}
+@media(max-width:375px){
+ #app .ps-topbar[data-pi-style=pro].pi-branded:not(.pi-no-photo) #psProfileChip:has(#piLogo:not(.pi-off)){min-width:75px;gap:6px}
+ #app .ps-topbar[data-pi-style=pro].pi-branded #psProfileChip:has(#piLogo:not(.pi-off)) .ps-profile-avatar{width:36px;height:36px;flex-basis:36px}
+ #piLogo{width:32px;height:32px}
+ #piPanel .pi-logo-grid{gap:5px}
+ #piTabs button{font-size:10px}
+}
+@media(max-height:580px){
+ #piPanel .pi-logo-head img{width:54px;height:54px}
+ #piPanel .pi-logo-stick{position:static}
+ #piTabs img{display:none}
+}
+@media print{#piBootLogo{display:none}}
+</style>
 </head>
 <body>
 <div id="bootProgress" class="boot-progress" role="progressbar" aria-label="Loading Prayinfo Pro" aria-valuetext="Loading"></div>
+<img id="piBootLogo" class="pi-logo-img" src="./assets/logo/69.svg" width="72" height="72" alt="" data-app-logo>
 <div id="loginScreen" class="login-wrap hidden">
   <button id="loginLanguageSwitch" class="ps-language-switch login-language-switch" type="button" aria-label="Switch to Khmer">EN</button>
   <div class="login-card glass">
+    <img class="pi-logo-img" src="./assets/logo/69.svg" width="72" height="72" alt="">
     <div id="loginBrand" class="brand">របាយការណ៍ពួកជំនុំតាមផ្ទះ PRO</div>
     <button id="loginCopyToggle" class="login-info-toggle" type="button" aria-expanded="false"><i class="ri-information-line"></i><span>Show info</span></button>
     <div id="loginCopy" class="login-copy hidden">សូមណូមពរអធិស្ឋាន និងបាយការណ៍ពួកជំនុំតាមផ្ទះ។<br>ចូលដោយប្រើគណនី Google ដែលបានចុះឈ្មោះជាមួយគ្រូគង្វាលរបស់អ្នក។ House Church prayer request and Report.<br>Sign in with your authorized Google account.</div>
@@ -1705,7 +1756,7 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
     <div class="ps-topbar-inner">
       <button id="psProfileChip" class="ps-profile-chip" type="button" aria-label="Open account">
         <div id="psProfileAvatar" class="ps-profile-avatar"><i class="ri-user-3-line"></i></div>
-<span id="piBrand" class="pi-off"><i id="piLogo" class="ri-community-line" aria-hidden="true"></i><span id="piBrandName"></span></span>
+<span id="piBrand" class="pi-off"><img id="piLogo" class="pi-logo-img" src="./assets/logo/69.svg" width="36" height="36" alt="" data-app-logo><span id="piBrandName"></span></span>
         <div class="ps-profile-copy">
           <div id="psProfileName" class="ps-profile-name">Prayinfo Pro</div>
           <div id="psProfileEmail" class="ps-profile-email">Church prayer reporting</div>
@@ -1961,6 +2012,7 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
         <button id="accountRecoveryRow" class="pro-account-row account-recovery-row" type="button" aria-expanded="false"><span>Recovery</span><b id="accountRecoveryCount">0 deleted</b><i class="ri-history-line" aria-hidden="true"></i></button>
         <button id="accountSettingsRow" class="pro-account-row account-settings-row" type="button" aria-haspopup="dialog" aria-expanded="false"><span>Settings</span><b id="accountThemeLabel">Ocean</b><i class="ri-settings-4-line" aria-hidden="true"></i></button>
       </div>
+      <div id="piLogoNotice" role="status"></div>
       <div id="accountAppBrandEditor" class="app-brand-settings pro-app-brand-editor hidden">
         <div class="settings-head">
           <h3>App Brand</h3>
@@ -2022,6 +2074,7 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
 <div id="appDetailsOverlay" class="account-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="appDetailsTitle">
   <div class="account-modal-dialog app-details-dialog">
     <div class="settings-head">
+      <img class="pi-logo-img" src="./assets/logo/69.svg" width="36" height="36" alt="" data-app-logo>
       <h3 id="appDetailsTitle">ព័ត៌មានកម្មវិធី</h3>
       <button id="closeAppDetailsBtn" class="glass-icon-btn manager-close-btn" type="button" aria-label="Close app details"><i class="ri-close-line"></i></button>
     </div>
@@ -2029,6 +2082,7 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
       <p>កម្មវិធីនេះត្រូវបានបង្កើតឡើងសម្រាប់ជួយសម្រួលដល់អ្នកគង្វាល ក្នុងការផ្ញើរបាយការណ៍ពួកជំនុំតាមផ្ទះ ទៅកាន់គ្រូគង្វាល និងរដ្ឋបាលក្រុម។</p>
       <p class="app-details-credit">បង្កើត ថ្ងៃអង្គារ ទី ០១ ខែ កញ្ញា ឆ្នាំ២០២៦<br>ដោយអ្នកគង្វាលថេត។ រក្សាសិទ្ធិ។</p>
     </div>
+    <button type="button" id="piInstall" class="btn primary" hidden>Install Prayinfo Pro</button>
   </div>
 </div>
 
@@ -2140,6 +2194,7 @@ function setControlLabel(id,key){
   button.appendChild(label);
 }
 function applyLanguage(){
+  $("piInstall").textContent=appLanguage==="kh"?"ដំឡើង Prayinfo Pro":"Install Prayinfo Pro";
   document.documentElement.lang=appLanguage==="kh"?"km":"en";
   const bindings=[
     ["#loginRoleLabel","selectRegisteredRole"],["#loginEditorLabel","editor"],["#loginPastorLabel","pastor"],["#loginGroupLabel","loginGroup"],
@@ -3351,6 +3406,20 @@ function toggleLanguage(){setAppLanguage(appLanguage==="en"?"kh":"en")}
 $("profileImageInput")?.addEventListener("change",uploadProfileImage);
 // Browser-local appearance settings and role-aware navigation.
 const appearanceUI=(()=>{
+ let installOffer;
+ const install=$('piInstall');
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  installOffer=event;
+  install.hidden=false;
+ });
+ install.onclick=async()=>{
+  if(!installOffer)return;
+  const offer=installOffer;
+  installOffer=null;install.hidden=true;
+  try{await offer.prompt()}catch{ /* Chrome may have dismissed the offer. */ }
+ };
+ window.addEventListener('appinstalled',()=>{install.hidden=true;installOffer=null});
  const root=document.documentElement, q=s=>document.querySelector(s);
  const top=q('.ps-topbar'), actions=q('.ps-top-actions'), bottom=q('.bottom-nav'), grid=q('#pageHome .pro-grid'), summary=q('.pro-summary');
  const overlay=$('accountSettingsOverlay'),panel=$('piPanel'),body=$('piBody');
@@ -3361,6 +3430,103 @@ const appearanceUI=(()=>{
  const name=id=>id==='activity'?L('Notifications','ការជូនដំណឹង'):t(({formList:'forms',form:'createForm',manager:'manage',manageChurch:'church'})[id]||id);
  const title=id=>safe(name(id));
  const brand=()=>$('accountAppName').textContent||'Prayinfo Pro';
+ // Only allow bundled logos. Keep appearance data partitioned by the authenticated UID.
+ const logoNames=[["Embrace","ឱបក្រសោប"],["Ocean","មហាសមុទ្រ"],["Grace","ព្រះគុណ"],["Kindred","សាច់ញាតិ"],["Sanctuary","ទីបរិសុទ្ធ"],["Joy","អំណរ"],["Living Water","ទឹកជីវិត"],["Vespers","ការអធិស្ឋានពេលល្ងាច"],["Hillside","ជម្រាលភ្នំ"],["Violet Light","ពន្លឺស្វាយ"],["On His Shoulders","លើស្មាទ្រង់"],["Refuge","ទីជ្រកកោន"],["Living Word","ព្រះបន្ទូលដ៏រស់"],["Sunrise","ថ្ងៃរះ"],["House of Hope","ផ្ទះនៃក្ដីសង្ឃឹម"],["Compassion","ក្ដីមេត្តា"],["Stillness","ភាពស្ងប់ស្ងាត់"],["Meadow","វាលស្មៅ"],["Olive Crown","មកុដអូលីវ"],["Bethlehem","បេថ្លេហិម"],["Ocean Cross","ឈើឆ្កាងមហាសមុទ្រ"],["Tenderness","ភាពទន់ភ្លន់"],["Holy Flame","អណ្ដាតភ្លើងបរិសុទ្ធ"],["Still Waters","ទឹកស្ងប់"],["The Crook","ឈើច្រត់អ្នកគង្វាល"],["Halo","រស្មី"],["The Keeper","អ្នកថែរក្សា"],["River","ទន្លេ"],["Love","សេចក្ដីស្រឡាញ់"],["Daylight","ពន្លឺថ្ងៃ"],["New Life","ជីវិតថ្មី"],["Moonlight","ពន្លឺចន្ទ"],["Little Bell","កណ្ដឹងតូច"],["Silk","សូត្រ"],["Lantern","ចង្កៀង"],["First Light","ពន្លឺដំបូង"],["Checked In","បានពិនិត្យ"],["Wildflower","ផ្កាព្រៃ"],["Golden Cross","ឈើឆ្កាងមាស"],["Close to You","នៅជិតអ្នក"]];
+ const logoIds=logoNames.map((_,i)=>String(i+1).padStart(2,'0'));
+ const defaultLogo='69';
+ const validLogo=id=>typeof id==='string'&&(id===defaultLogo||logoIds.includes(id));
+ const logoName=id=>id===defaultLogo?L('Dove of Peace','ព្រាបសន្តិភាព'):L(...logoNames[Number(id)-1]);
+ const logoFile=id=>'./assets/logo/'+id;
+ const logoImg=(id,size)=>`<img class="pi-logo-img" width="${size}" height="${size}" src="${logoFile(id)}.svg" alt="">`;
+ let stopLogos,pendingLogo,deviceOnly=false,logoEdited=false;
+ function displayLogo(id){
+  const file=logoFile(id);
+  const setAttr=(element,name,path)=>{
+   if(element.getAttribute(name)!==path)element.setAttribute(name,path);
+  };
+  for(const img of document.querySelectorAll('[data-app-logo]'))setAttr(img,'src',file+'.svg');
+  setAttr($('piFavicon'),'href',file+'.svg');
+  setAttr($('piTouchIcon'),'href',file+(id===defaultLogo?'-touch':'-512')+'.png');
+  const manifest=id===defaultLogo?'./manifest.webmanifest':file+'.webmanifest';
+  if($('piManifest').getAttribute('href')!==manifest){
+   installOffer=null;install.hidden=true;
+   setAttr($('piManifest'),'href',manifest);
+  }
+ }
+ function startLogoSession(uid){
+  stopLogos?.();stopLogos=null;pendingLogo=null;deviceOnly=false;
+  let cached;
+  try{if(uid)cached=JSON.parse(localStorage.getItem('prayinfo3:appearance:v1:'+uid))?.appLogo}catch{}
+  displayLogo(validLogo(cached)?cached:defaultLogo);
+ }
+ function logoStorage(uid){return ref(db,`userStorageSettings/${uid}/appLogo`)}
+ const localMessage=()=>L('Logo changes stay on this device.','ការផ្លាស់ប្ដូររូបសញ្ញាត្រូវបានរក្សាទុកតែលើឧបករណ៍នេះ។');
+ function syncStatus(local,saved=false){
+  deviceOnly=local;
+  if($('piLogoStatus'))$('piLogoStatus').textContent=local?localMessage():'';
+  if(saved)$('piLogoNotice').textContent=local?localMessage():'';
+ }
+ function subscribeLogo(){
+  const uid=user?.uid,ownerKey=key;
+  if(!uid||!ownerKey)return;
+  stopLogos?.();
+  try{if(localStorage.getItem(key+':localLogo')===current.appLogo)syncStatus(true)}catch{}
+  stopLogos=onValue(logoStorage(uid),snap=>{
+   if(user?.uid!==uid||ownerKey!==key||pendingLogo)return;
+   const value=snap.val();
+   if(!validLogo(value)||current.appLogo===value||deviceOnly)return;
+   current.appLogo=value;
+   if(draft&&!logoEdited){
+    draft.appLogo=value;
+    if(tab==='logo')markLogo(value);
+    else if(tab==='top')render();
+   }
+   displayLogo(value);
+   try{localStorage.setItem(key,JSON.stringify(current))}catch{}
+  },()=>{if(user?.uid===uid&&key===ownerKey)syncStatus(true)});
+ }
+ async function saveLogo(id){
+  const uid=user?.uid,ownerKey=key;
+  if(!uid||!ownerKey||!validLogo(id))return;
+  // Firebase may echo a local write and then roll it back before rejecting it.
+  const request=pendingLogo={};
+  let failed=false;
+  try{await set(logoStorage(uid),id)}catch{failed=true}
+  if(pendingLogo!==request||user?.uid!==uid||key!==ownerKey)return;
+  pendingLogo=null;
+  try{
+   if(failed)localStorage.setItem(key+':localLogo',id);
+   else localStorage.removeItem(key+':localLogo');
+  }catch{}
+  syncStatus(failed,true);
+ }
+ function logoPanel(p){
+  return `<div class="pi-logo-stick">
+    <div class="pi-logo-head">
+     ${logoImg(p.appLogo,78)}
+     <div aria-live="polite"><small>${L('My app logo','រូបសញ្ញាកម្មវិធីរបស់ខ្ញុំ')}</small>
+      <strong>#${p.appLogo} · ${logoName(p.appLogo)}</strong></div>
+    </div>
+    ${toggle('logo',p.top.logo,L('Show in top menu','បង្ហាញនៅម៉ឺនុយខាងលើ'))}
+   </div>
+   <button type="button" data-logo-pick="69" data-logo-default aria-pressed="${p.appLogo==='69'}">
+    ${logoImg('69',32)}${logoName('69')}<span>${L('Default','លំនាំដើម')} · 69</span>
+   </button>
+   <div class="pi-logo-grid" role="group" aria-label="${L('Good Shepherd logos','រូបសញ្ញាអ្នកគង្វាលល្អ')}">
+   ${logoIds.map(id=>`<button type="button" data-logo-pick="${id}" aria-label="${id} · ${logoName(id)}" title="${logoName(id)}" aria-pressed="${p.appLogo===id}">${logoImg(id,42)}${id}</button>`).join('')}
+   </div>
+   <p>${L('Chrome may ask you to approve changes to an installed icon.','Chrome អាចស្នើឱ្យអ្នកបញ្ជាក់ការផ្លាស់ប្ដូររូបតំណាងកម្មវិធីដែលបានដំឡើង។')}</p>
+   <p id="piLogoStatus" role="status">${deviceOnly?localMessage():''}</p>`;
+ }
+ function markLogo(id){
+  if(!validLogo(id))return;
+  for(const option of panel.querySelectorAll('[data-logo-pick]'))option.setAttribute('aria-pressed',String(option.dataset.logoPick===id));
+  const file=logoFile(id)+'.svg';
+  panel.querySelector('.pi-logo-head img').src=file;
+  panel.querySelector('.pi-logo-head strong').textContent='#'+id+' · '+logoName(id);
+  q('#piTabs [data-section=logo] img').src=file;
+ }
+
  const original={home:$('psHomeBtn'),activity:$('psActivityBtn'),formList:$('psFormsBtn')};
  const pages=Object.keys(icons);
  const available=id=>{
@@ -3394,8 +3560,8 @@ const appearanceUI=(()=>{
  const cardNames=Array.from(cardLabels.keys());
  const defaultTheme=appTheme,defaultRipple=rippleSize;
  const defaults=()=>({
-  layout:'pro',icons:'pro',iconColor:'theme',card:'compact',
-  top:{style:'pro',visible:true,photo:true,logo:false,name:false,language:true,badge:true,role:true,scroll:'none',slots:['home','activity','formList'],enabled:[true,true,true]},
+  layout:'pro',icons:'pro',iconColor:'theme',card:'compact',appLogo:defaultLogo,
+  top:{style:'pro',visible:true,photo:true,logo:true,name:false,language:true,badge:true,role:true,scroll:'none',slots:['home','activity','formList'],enabled:[true,true,true]},
   bottom:{style:'pro',visible:true,labels:false,scroll:'none',slots:['home','members','form','manager','account']},
   cards:{slots:['formList','members','dashboard','manager']},
   theme:defaultTheme,ripple:defaultRipple
@@ -3439,6 +3605,7 @@ const appearanceUI=(()=>{
   for(const k of ['layout','icons'])if(['classic','pro'].includes(raw[k]))p[k]=raw[k];
   if(['theme','teal'].includes(raw.iconColor))p.iconColor=raw.iconColor;
   if(cardNames.includes(raw.card))p.card=raw.card;
+  if(validLogo(raw.appLogo))p.appLogo=raw.appLogo;
   if(typeof raw.theme==='string')p.theme=getThemeDefinition(raw.theme).id;
   if(Number.isFinite(raw.ripple))p.ripple=normalizeRippleSize(raw.ripple);
   for(const area of ['top','bottom','cards']){
@@ -3537,7 +3704,6 @@ const appearanceUI=(()=>{
    btn.dataset.piPage=id;
   }
   actions.querySelectorAll('i').forEach(el=>el.dataset.piInk=head.style);
-  $('piLogo').dataset.piInk=head.style;
   if(!head.visible||!live.includes('activity'))$('notificationPopover').classList.add('hidden');
   bottom.classList.toggle('pi-off',!foot.visible);
   bottom.classList.toggle('pi-icons-only',!foot.labels);
@@ -3601,7 +3767,7 @@ const appearanceUI=(()=>{
  function apply(){
   if(appTheme!==current.theme)setAppTheme(current.theme,false);
   if(rippleSize!==current.ripple)setRippleSize(current.ripple,false);
-  colorIcons();reveal();refresh();
+  displayLogo(current.appLogo);colorIcons();reveal();refresh();
  }
  function load(){
   if(demo.open)demo.close();
@@ -3609,6 +3775,7 @@ const appearanceUI=(()=>{
   let raw;
   try{if(key)raw=JSON.parse(localStorage.getItem(key))}catch{}
   current=validated(raw);
+  subscribeLogo();
   delete root.dataset.piLayout;delete root.dataset.piIcons;
   $('piQuick').hidden=true;
   summary.classList.remove('hidden');
@@ -3618,6 +3785,7 @@ const appearanceUI=(()=>{
  const classic=()=>L('Classic','បែបដើម'),pro=()=>L('New Pro','Pro ថ្មី');
  const tabs=()=>[
   ['style','appearance','apps-line',L('Style','រចនា')],
+  ['logo','','',L('Logo','រូបសញ្ញា')],
   ['colors','language','stack-line',L('Colors','ពណ៌')],
   ['top','top','arrow-up-s-line',L('Top','ខាងលើ')],
   ['bottom','nav','arrow-down-s-line',L('Bottom','ខាងក្រោម')],
@@ -3652,7 +3820,7 @@ const appearanceUI=(()=>{
   const isTop=area==='top',b=p[area],ink=b.style;
   const items=slots(p,area).filter((id,i)=>id&&(!isTop||b.enabled[i]));
   const preview=isTop?`<div class="pi-mock-top" data-mode="${ink}">
-   ${b.photo?`<span class="pi-photo">${pic('account','pro')}</span>`:''}${b.logo?icon('community-line',ink):''}
+   ${b.photo?`<span class="pi-photo">${pic('account','pro')}</span>`:''}${b.logo?logoImg(p.appLogo,29):''}
    ${b.name?`<b>${safe(brand())}</b>`:''}<div></div>
    ${b.role&&isPastorAccount()&&!$('psPastorModeBtn').classList.contains('hidden')?pic('exchange-2-line',ink):''}
    ${items.map(id=>`<span>${pic(id,ink)}${id==='activity'&&b.badge?'<sup>1</sup>':''}</span>`).join('')}
@@ -3763,19 +3931,20 @@ const appearanceUI=(()=>{
   const oldScroll=body.scrollTop,open=panel.querySelector('details')?.open;
   const onCards=tab==='cards';
   body.classList.toggle('pi-gallery',onCards);
+  body.classList.toggle('pi-logos',tab==='logo');
   cardTools.hidden=cardSelection.hidden=!onCards;
   const active=document.activeElement;
   const focusAttr=['data-switch','data-slot','data-move','data-card-pick','data-choice'].find(a=>active?.hasAttribute(a));
-  $('piTabs').innerHTML=tabs().map(([k,art,ri,label])=>`<button type="button" aria-pressed="${tab===k}" data-section="${k}">${icon(ri,'pro',k==='colors'?'paper-stock':art)}<span>${label}</span></button>`).join('');
+  $('piTabs').innerHTML=tabs().map(([k,art,ri,label])=>`<button type="button" aria-pressed="${tab===k}" data-section="${k}">${k==='logo'?logoImg(draft.appLogo,20):icon(ri,'pro',k==='colors'?'paper-stock':art)}<span>${label}</span></button>`).join('');
   $('piColors').hidden=tab!=='colors';
   panel.hidden=tab==='colors';
-  panel.innerHTML=tab==='style'?stylePanel(draft):tab==='cards'?cardsPanel(draft):tab==='colors'?'':navPanel(draft,tab);
+  panel.innerHTML=tab==='logo'?logoPanel(draft):tab==='style'?stylePanel(draft):tab==='cards'?cardsPanel(draft):tab==='colors'?'':navPanel(draft,tab);
   const details=panel.querySelector('details');
   if(details&&open&&!reset)details.open=true;
   $('closeAccountSettingsBtn').setAttribute('aria-label',L('Close settings','បិទការកំណត់'));
   $('piSave').textContent=t('save');
   $('piCancel').textContent=L('Cancel','បោះបង់');
-  $('piReset').innerHTML=icon('restart-line','pro')+(tab==='style'?L('Restore Classic look','ស្ដាររចនាបែបដើម'):L('Reset this tab','កំណត់ផ្ទាំងនេះឡើងវិញ'));
+  $('piReset').innerHTML=icon('restart-line','pro')+(tab==='logo'?L('Restore default logo','ស្ដាររូបសញ្ញាលំនាំដើម'):tab==='style'?L('Restore Classic look','ស្ដាររចនាបែបដើម'):L('Reset this tab','កំណត់ផ្ទាំងនេះឡើងវិញ'));
   $('piMsg').textContent='';
   body.scrollTop=reset?(onCards?galleryScroll:0):oldScroll;
   if(reset&&active?.hasAttribute('data-section'))q(`#piTabs [data-section="${tab}"]`)?.focus({preventScroll:true});
@@ -3787,11 +3956,11 @@ const appearanceUI=(()=>{
  function begin(open){
   if(open&&!draft){
    returnFocus=document.activeElement;
-   resetGallery();draft=copy(current);tab='style';render(true);
+   resetGallery();logoEdited=false;draft=copy(current);tab='style';render(true);
   }else if(!open&&draft){
    if(demo.open)demo.close();
    draft=null;apply();
-   if(tab==='cards')panel.replaceChildren();
+   if(tab==='cards'||tab==='logo')panel.replaceChildren();
    if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
   }
  }
@@ -3815,6 +3984,14 @@ const appearanceUI=(()=>{
   const btn=e.target.closest('button');
   if(!draft||!btn)return;
   const {choice,value,cardPick,switch:k,move}=btn.dataset;
+  if(tab==='logo'&&validLogo(btn.dataset.logoPick)){
+   draft.appLogo=btn.dataset.logoPick;logoEdited=true;
+   markLogo(draft.appLogo);return;
+  }
+  if(tab==='logo'&&k==='logo'){
+   draft.top.logo=!draft.top.logo;
+   btn.setAttribute('aria-checked',String(draft.top.logo));return;
+  }
   if(btn.matches('.pi-language')){toggleLanguage();render();panel.querySelector('.pi-language')?.focus({preventScroll:true});return}
   if(choice==='layout'){
    if(draft.layout===value)return;
@@ -3840,6 +4017,10 @@ const appearanceUI=(()=>{
   draft.card=value==='pro'?'compact':'classic';
  }
  $('piReset').onclick=()=>{
+  if(tab==='logo'){
+   logoEdited=true;draft.appLogo=defaultLogo;markLogo(defaultLogo);
+   body.scrollTop=0;panel.querySelector('[data-logo-default]').focus({preventScroll:true});return;
+  }
   const d=defaults();
   if(tab==='style'){chooseLayout('classic');draft.iconColor=d.iconColor}
   else if(tab==='colors'){setAppTheme('ocean',false);setRippleSize(100,false)}
@@ -3853,7 +4034,9 @@ const appearanceUI=(()=>{
   const result=validated(draft);
   try{localStorage.setItem(key,JSON.stringify(result))}
   catch{$('piMsg').textContent=L('Cannot save. Allow site storage and try again.','មិនអាចរក្សាទុកបានទេ។ សូមអនុញ្ញាតឱ្យផ្ទុកទិន្នន័យ រួចព្យាយាមម្ដងទៀត។');return}
+  const updateLogo=logoEdited;
   current=result;setSettingsOpen(false);
+  if(updateLogo)saveLogo(result.appLogo);
  };
  overlay.addEventListener('keydown',e=>{
   if(e.key!=='Tab')return;
@@ -3861,7 +4044,7 @@ const appearanceUI=(()=>{
   if(e.shiftKey&&e.target===nodes[0]){e.preventDefault();nodes.at(-1)?.focus()}
   else if(!e.shiftKey&&e.target===nodes.at(-1)){e.preventDefault();nodes[0]?.focus()}
  });
- return {load,begin,refresh,active,reveal,colorIcons};
+ return {load,begin,refresh,active,reveal,colorIcons,startLogoSession};
 })();
 applyLanguage();
 
@@ -3910,6 +4093,8 @@ async function uploadProfileImage(event){
 }
 
 onAuthStateChanged(auth,async u=>{
+  appearanceUI.startLogoSession(u?.uid);
+  $('piLogoNotice').textContent='';
   clearSubscriptions();
   closeMemberWorkspace(false);
   currentMemberAreaId=null;

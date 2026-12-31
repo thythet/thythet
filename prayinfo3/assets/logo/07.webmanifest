@@ -1,0 +1,24 @@
+{
+  "name": "Prayinfo Pro",
+  "short_name": "Prayinfo",
+  "id": "/prayinfo3/",
+  "start_url": "../../",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#004457",
+  "theme_color": "#004457",
+  "icons": [
+    {
+      "src": "./07-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./07.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
