@@ -24,12 +24,24 @@ export async function draft(key,value) {
 
 // Process one recording at a time. Decode straight to 16 kHz, then transfer
 // only one short passage at a time to the worker to limit peak memory.
-export async function onDevice(url,signal,notify){
+export async function onDevice(url,signal,notify,{file}={}){
   notify('Preparing audio…');
-  const response=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
-  if(!response.ok) throw Error('Audio unavailable. Check the audio link or import a file.');
+  signal.throwIfAborted();
+  let encoded;
+  if(file){
+    try{encoded=await file.arrayBuffer();}
+    catch{ /* The original file may no longer be accessible. Use the uploaded audio. */ }
+  }
+  if(!encoded){
+    signal.throwIfAborted();
+    const response=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    if(!response.ok) throw Error('Audio unavailable. Check the audio link or import a file.');
+    encoded=await response.arrayBuffer();
+  }
+  signal.throwIfAborted();
   const ctx=new OfflineAudioContext(1,1,16000);
-  const audio=await ctx.decodeAudioData(await response.arrayBuffer());
+  const audio=await ctx.decodeAudioData(encoded);
+  encoded=null;
   signal.throwIfAborted();
   const worker=new Worker(new URL('./khmer-worker.js',import.meta.url),{type:'module'});
   const rows=[];

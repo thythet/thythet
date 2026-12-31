@@ -6095,13 +6095,14 @@
     const feed = document.getElementById('feed');
     // Keep the original player usable even if an old cached page misses the new files.
     let transcripts;
-    const transcriptReady = import('./transcripts.js').then(({install}) => {
+    const transcriptReady = import('./transcripts.js?v=free1').then(({install}) => {
       transcripts = install({
         feed, user:() => currentUser, blocked:() => isBlockedUser(),
         admin:() => !!isAdmin(), post:id => firebasePosts.find(p => p.id === id),
         allowed:p => !!p && !isDeletedPost(p) && (isAdmin() || !p.blockedByAdmin)
           && canViewPostAudience(p) && (p.status !== "pending" || isAdmin() || p.authorUid === currentUser?.uid),
-        project:firebaseConfig.projectId
+        project:firebaseConfig.projectId,
+        sharedTranscription:false
       });
       transcripts.mount();
       return transcripts;
@@ -11394,6 +11395,7 @@
 
     async function uploadAudioToCloudinary(file, button, index=0){
       if(!file) return;
+      const uploaderUid = currentUser?.uid;
       const audioExtOk = /\.(mp3|m4a|aac|wav|ogg|oga|webm)$/i.test(file.name || "");
       if(!file.type?.startsWith("audio/") && !audioExtOk){
         setComposerStatusMessage("Please choose an audio file.", "error");
@@ -11459,6 +11461,7 @@
         );
         setAudioProgressStage(progressId, "MP3 uploaded", 100);
         setAudioLinkAt(index, result.secure_url);
+        transcriptReady.then(tx => tx?.rememberUpload(result.secure_url, uploadFile, uploaderUid));
         if(audioFileNameInput) audioFileNameInput.value = result.original_filename || audioFileLabel(result.secure_url);
         updateAudioSelectedText();
         saveComposerDraft();
@@ -11829,6 +11832,7 @@
     }
 
     function resetComposer(){
+      transcripts?.clearUploads();
       document.getElementById('composerForm').reset();
       setAudioLinks([]);
       if(audioFileNameInput) audioFileNameInput.value = "";
@@ -12009,7 +12013,12 @@
         if(newAudio.length) {
           const automatic = document.getElementById('tx-auto').checked;
           const share = document.getElementById('tx-share').checked;
-          if(automatic) transcriptReady.then(tx => tx?.published(savedPostId, newAudio, signedInUser.uid, share));
+          transcriptReady.then(tx => {
+            if(automatic) tx?.published(savedPostId, newAudio, signedInUser.uid, share);
+            tx?.clearUploads();
+          });
+        }else{
+          transcripts?.clearUploads();
         }
         if(!wasEditing && payload.status === "published"){
           await notifyFollowersOfPost(savedPostId, payload);

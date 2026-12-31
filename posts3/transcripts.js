@@ -1,5 +1,5 @@
 import {clock,cues,locate,parseTranscript,preserveTiming,serialize,validate} from './transcript-service/timing.js';
-import {draft,onDevice} from './transcript-store.js';
+import {draft,onDevice} from './transcript-store.js?v=free1';
 
 const fonts=['Kantumruy Pro','Krasar','Noto Sans Khmer','Noto Serif Khmer','Battambang','Hanuman'];
 const colors=['#ffffff','#ffe27a','#8fdaff'];
@@ -54,7 +54,14 @@ export function install(api){
   const endpoint='https://asia-southeast1-'+api.project+'.cloudfunctions.net/posts3Transcript';
   const viewer=()=>api.user()?.uid||'guest';
   let uid,settings,storageKey,remote=false,active=null,opened=null,screen='',generation=0;
-  const memory=new Map(), jobs=new Map(), nodes=new WeakMap();
+  const memory=new Map(), jobs=new Map(), nodes=new WeakMap(), uploads=new Map();
+  // A short-lived reference to the actual MP3 avoids downloading it after publishing.
+  function rememberUpload(url,file,owner){
+    if(!owner||owner!==viewer()||!url||!file) return;
+    uploads.set(url,file);
+    if(uploads.size>10) uploads.delete(uploads.keys().next().value);
+  }
+  const clearUploads=()=>uploads.clear();
   let queue=Promise.resolve(),toastTimer;
   const notice=tag('div','tx-notice');notice.setAttribute('role','status');notice.hidden=true;
   const dialog=tag('dialog','tx-dialog');dialog.setAttribute('aria-label','Khmer transcript');
@@ -75,7 +82,7 @@ export function install(api){
     $('#tx-share-row').hidden=!remote||!auto.checked;
     method.textContent=!auto.checked?'Automatic transcription off. You can still import a transcript.':remote?
       'Groq · Audio is sent for Khmer transcription after publishing. Review the draft before sharing.':
-      'Free on this device · Downloads a speech model on first use. Keep the page open. Drafts stay in this browser.';
+      'Free on this device · No billing or API key needed. Keep this page open after publishing. First use downloads the speech model. Drafts stay in this browser.';
   }
   function accountChanged(){
     if(uid===viewer()) return;
@@ -97,16 +104,24 @@ export function install(api){
     if(dialog.open) dialog.close();
     dialog.replaceChildren();opened=active=null;notice.hidden=true;
     for(const j of jobs.values()) j.abort();
-    jobs.clear();memory.clear();
+    jobs.clear();memory.clear();clearUploads();
     all('.tx-overlay',feed).forEach(el=>{el.hidden=true;el.replaceChildren();});
   }
   accountChanged();
   auto.onchange=share.onchange=()=>{settings.auto=auto.defaultChecked=auto.checked;settings.share=share.defaultChecked=share.checked;save();methodLabel();};
-  // Probe without credentials. An undeployed function must never block the player.
-  const probe=new AbortController();
-  const timeout=setTimeout(()=>probe.abort(),5000);
-  const ready=fetch(endpoint,{signal:probe.signal,credentials:'omit',referrerPolicy:'no-referrer'})
-    .then(r=>r.ok?r.json():null).then(v=>remote=v?.version===1).catch(()=>false).finally(()=>{clearTimeout(timeout);methodLabel();});
+  // Cloud processing is an explicit deployment choice. In device mode there is
+  // no discovery request, no token request and no automatic switch to a paid API.
+  async function checkSharedService(){
+    if(api.sharedTranscription!==true) return;
+    const probe=new AbortController();
+    const timeout=setTimeout(()=>probe.abort(),5000);
+    try{
+      const res=await fetch(endpoint,{signal:probe.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      remote=res.ok&&(await res.json()).version===1;
+    }catch{remote=false;}
+    finally{clearTimeout(timeout);methodLabel();}
+  }
+  const ready=checkSharedService();
 
   const keyFor=(id,url)=>JSON.stringify([viewer(),id,url]);
   const manage=t=>!!api.user()&&(api.admin()||api.post(t.id)?.authorUid===viewer());
@@ -134,6 +149,7 @@ export function install(api){
     }
   }
   async function request(t,action,extra={}){
+    if(!remote||api.sharedTranscription!==true) throw Error('Shared transcription is off.');
     const user=api.user(), headers={'Content-Type':'application/json'};
     if(user) headers.Authorization='Bearer '+await user.getIdToken();
     if(t.key!==keyFor(t.id,t.url)) throw Error('Account changed.');
@@ -174,7 +190,7 @@ export function install(api){
     }catch(e){if(epoch===generation&&marker===state(t)) set(t,{status:'failed',error:e.message});}
   }
   function isBusy(t){return ['working','queued','waiting'].includes(state(t).status);}
-  async function start(t,shareNow=false,replace=false,device=!remote){
+  async function start(t,shareNow=false,replace=false,device=!remote,file=null){
     const epoch=generation;
     if(jobs.has(t.key)) return;
     const prev=state(t);
@@ -195,7 +211,7 @@ export function install(api){
         const run=async()=>{
           if(epoch!==generation) return;
           message('Transcribing on this device. Keep this page open.');
-          const rows=await onDevice(t.url,abort.signal,show);
+          const rows=await onDevice(t.url,abort.signal,show,{file});
           if(epoch!==generation) return;
           const data={rows,status:'draft',local:true,loaded:true};
           try{await draft(t.key,data);}catch{
@@ -216,7 +232,7 @@ export function install(api){
   }
   function published(id,urls,owner,shareNow){
     if(owner!==viewer()||api.blocked()) return;
-    for(const url of urls) start({id,url,key:keyFor(id,url)},shareNow,false,!remote);
+    for(const url of urls) start({id,url,key:keyFor(id,url)},shareNow,false,!remote,uploads.get(url));
   }
 
   function selection(post){
@@ -601,5 +617,5 @@ export function install(api){
     toggle('lit',sub?'Highlight current word':'Highlight current line');color('accent','Highlight');
     refresh();
   }
-  return {accountChanged,reset,beforeRender,mount,published};
+  return {accountChanged,reset,beforeRender,mount,published,rememberUpload,clearUploads};
 }

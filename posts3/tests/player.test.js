@@ -38,7 +38,7 @@ const fetch=async (endpoint,opts)=>{
 Object.assign(globalThis,{window,document,MutationObserver:window.MutationObserver,localStorage,fetch});
 test('real post template, caption and dialog interactions with a simulated player and service',async()=>{
   let person=user;
-  const api={feed,user:()=>person,blocked:()=>false,admin:()=>false,post:()=>post,allowed:()=>true,project:'demo'};
+  const api={feed,user:()=>person,blocked:()=>false,admin:()=>false,post:()=>post,allowed:()=>true,project:'demo',sharedTranscription:true};
   feed.innerHTML=html(post,user);
   const tx=install(api);
   const find=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
