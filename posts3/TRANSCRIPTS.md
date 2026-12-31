@@ -2,7 +2,7 @@
 
 ## Listening and reading
 
-Choose CC beside the duration. Set the number of words, font, size, weight, background, contrast, line spacing and placement. To read the whole sermon, open Transcript under the description. Select Aa for independent reading preferences. Each account keeps its preferences in that browser. Tap text to jump to its time. Scrolling by hand temporarily suspends automatic scrolling.
+Choose CC beside the duration. Set the number of words, font, size, weight, background, contrast, line spacing and placement. To read the whole sermon, tap the three dots or More beside the description, then choose Transcript. Tap the dots or Less to hide the row again. Select Aa for independent reading preferences. Each account keeps its preferences in that browser. Tap text to jump to its time. Scrolling by hand temporarily suspends automatic scrolling.
 
 Open the three dots on the image and choose the download icon, or choose Download in the reader. Plain TXT, timed TXT, SRT and VTT downloads follow the selected recording. The subtitle formats use the chosen caption length. The transcript stays separate from the post description.
 

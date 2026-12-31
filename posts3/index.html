@@ -5033,7 +5033,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./transcripts.css">
+  <link rel="stylesheet" href="./transcripts.css?v=2">
 </head>
 
 <body class="auth-locked">
@@ -10455,27 +10455,26 @@
         const btn = content.querySelector('.more-link');
         if(!text || !btn) return;
 
+        const hasAudio = !!content.closest('.post')?.querySelector('[data-audio-ui]');
+        const syncDetails = () => {
+          const expanded = line.classList.contains('expanded');
+          const needsMore = line.classList.contains('needs-more');
+          btn.innerHTML = needsMore ? (expanded ? "less" : "more") : lessIcon;
+          btn.setAttribute("aria-expanded", String(expanded));
+          const details = hasAudio ? "post details and transcript" : (needsMore ? "full caption" : "post date");
+          btn.setAttribute("aria-label", (expanded ? "Hide " : "Show ") + details);
+          content.classList.toggle('caption-below', expanded);
+          content.classList.toggle('caption-expanded', expanded);
+        };
         requestAnimationFrame(() => {
           const needsMore = text.scrollWidth > text.clientWidth + 2;
           line.classList.toggle('needs-more', needsMore);
-          if(!needsMore){
-            btn.innerHTML = lessIcon;
-            btn.setAttribute("aria-label", "Show post date");
-          }else{
-            btn.innerHTML = "more";
-            btn.setAttribute("aria-label", "Show full caption");
-          }
-          content?.classList.toggle('caption-below', line.classList.contains('expanded'));
-          content?.classList.toggle('caption-expanded', line.classList.contains('expanded'));
+          syncDetails();
         });
 
         btn.addEventListener('click', () => {
-          const expanded = line.classList.toggle('expanded');
-          const needsMore = line.classList.contains('needs-more');
-          btn.innerHTML = expanded && needsMore ? "less" : (needsMore ? "more" : lessIcon);
-          btn.setAttribute("aria-label", expanded ? "Hide post date" : (needsMore ? "Show full caption" : "Show post date"));
-          content?.classList.toggle('caption-below', expanded);
-          content?.classList.toggle('caption-expanded', expanded);
+          line.classList.toggle('expanded');
+          syncDetails();
         });
       });
     }
@@ -13293,7 +13292,8 @@
       const post = firebasePosts.find(entry => entry.id === id);
       if(!currentUser && document.body.classList.contains('shared-preview')){
         const audioTarget = e.target.closest('.audio, [data-audio-tools], .speaker, .track, .tx-viewer-menu');
-        if(!audioTarget){
+        const publicDetails = e.target.closest('.more-link') && postEl.querySelector('[data-audio-public="true"]');
+        if(!audioTarget && !publicDetails){
           await signInOrOut();
           return;
         }

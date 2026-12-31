@@ -37,14 +37,16 @@ body.shared-preview .post.audio-tools-open .top-info{opacity:0;pointer-events:no
 .tx-btn:disabled{opacity:.55}
 .tx-btn[aria-pressed=true]{background:#bbecff;color:#10354b;border-color:#d7f5ff}
 .tx-btn:focus-visible,.tx-dialog :focus-visible{outline:2px solid #88eff9;outline-offset:1px}
+.post-content:not(.caption-expanded) + .tx-open{display:none}
 .tx-open{width:100%;margin:-12px 0 1px;padding:8px 10px;justify-content:flex-start;color:#eaf8ff;border:0;
   background:#08182930;border-radius:12px}
 .tx-open svg:first-child{color:#a4e8ff}
 .tx-open svg:last-child{width:15px}
 .tx-status{margin-left:auto;font-size:12px;font-weight:400;color:#c4f5ff}
-.tx-cc{font:bold 13px/1 Arial,sans-serif;position:relative;min-height:23px;width:32px;padding:3px;
-  flex:none;letter-spacing:-.4px;border-radius:6px;border:1.5px solid white;background:transparent}
-.tx-cc::after{content:"";position:absolute;inset:-9px -5px}
+.tx-cc{font:bold 10px/1 Arial,sans-serif;position:relative;min-height:18px;width:24px;padding:1px;
+  flex:none;letter-spacing:-.3px;border-radius:4px;border:1px solid white;background:transparent}
+/* Keep a 42 × 44 tap area without overlapping the duration control. */
+.tx-cc::after{content:"";position:absolute;inset:-13px -12px -13px -6px}
 .tx-cc[aria-pressed=true]{color:#143854;background:#fff}
 .audio:has(.tx-cc){gap:clamp(6px,2.3vw,11px)}
 .media:has(.owner-tools.open .tx-download) .top-info .profile{display:none}

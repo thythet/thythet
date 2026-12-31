@@ -13,6 +13,10 @@ const post={id:'demo',authorUid:'me',title:'Khmer',images:['sample'],audioUrls,a
 const user={uid:'me',getIdToken:async()=>'token'};
 const feed=document.querySelector('#feed');
 const factory=src.slice(src.indexOf('function postHTML('),src.indexOf('function stopFeedLoadObserver('));
+const setupCaptions=new Function('requestAnimationFrame',
+  src.slice(src.indexOf('function setupCaptions('),src.indexOf('function setupAudio('))+'\nsetupCaptions();');
+const style=fs.readFileSync(new URL('../transcripts.css',import.meta.url),'utf8');
+const collapsedRule=style.match(/([^{}\n]*\+ \.tx-open)\{display:none\}/)[1];
 
 const html=new Function('post','currentUser',`
  const safeImageURL=String,safeAudioURL=String,escapeHTML=String,icons={},cleanImageViewEnabled=false;
@@ -43,6 +47,16 @@ test('real post template, caption and dialog interactions with a simulated playe
   assert.equal(all('.tx-open').length,1);
   assert.equal(all('.tx-cc').length,2);
   assert.equal(all('.owner-tools .tx-download').length,1);
+  const transcript=find('.tx-open'),details=find('.more-link');
+  setupCaptions(fn=>fn());
+  assert.ok(details.querySelector('svg'));
+  assert.equal(details.getAttribute('aria-expanded'),'false');
+  assert.ok(transcript.matches(collapsedRule));
+  details.click();
+  assert.equal(details.getAttribute('aria-expanded'),'true');
+  assert.ok(!transcript.matches(collapsedRule));
+  details.click();
+  assert.ok(transcript.matches(collapsedRule));
   const [a,b]=all('[data-audio-ui] audio');
   for(const audio of [a,b]){
     audio.duration=6;audio.currentTime=0;audio.paused=true;
@@ -55,6 +69,8 @@ test('real post template, caption and dialog interactions with a simulated playe
   a.currentTime=2.1;a.dispatchEvent(new window.Event('timeupdate'));
   assert.equal(overlay.textContent,rows[1].text);
   a.pause();assert.equal(overlay.hidden,false);
+  assert.ok(transcript.matches(collapsedRule));
+  details.click();
   find('.tx-open').click();await tick();
   assert.equal(d.open,true);
   assert.equal(all('.tx-line').length,2);
@@ -85,6 +101,16 @@ test('real post template, caption and dialog interactions with a simulated playe
   feed.innerHTML=html(post,null);tx.mount();
   assert.equal(all('.edit-post-btn').length,0);assert.equal(all('[data-audio-ui]').length,1);
   assert.equal(all('.tx-download').length,1);
+  Object.defineProperties(find('.caption-text'),{scrollWidth:{value:500},clientWidth:{value:150}});
+  setupCaptions(fn=>fn());
+  assert.equal(find('.more-link').textContent,'more');
+  assert.ok(find('.tx-open').matches(collapsedRule));
+  find('.more-link').click();
+  assert.equal(find('.more-link').textContent,'less');
+  assert.ok(!find('.tx-open').matches(collapsedRule));
+  find('.more-link').click();
+  assert.ok(find('.tx-open').matches(collapsedRule));
+  find('.more-link').click();
   find('.tx-open').click();await tick();
   assert.equal(payloads.at(-1).url,audioUrls[1]);assert.equal(all('.tx-manage').length,0);
   assert.equal(find('.tx-line span').textContent,'Second');
