@@ -4,7 +4,7 @@
   "id": "/prayinfo3/",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#004457",
   "theme_color": "#004457",
   "icons": [

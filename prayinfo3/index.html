@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prayinfo Pro</title>
+<script>
+(() => {
+ const capture=event=>{event.preventDefault();window.piEarlyInstall.offer=event};
+ window.piEarlyInstall={release:()=>window.removeEventListener('beforeinstallprompt',capture)};
+ window.addEventListener('beforeinstallprompt',capture);
+})();
+</script>
 <meta name="theme-color" content="#00465a">
 <meta name="apple-mobile-web-app-title" content="Prayinfo Pro">
 <link id="piFavicon" rel="icon" type="image/svg+xml" sizes="any" href="./assets/logo/69.svg">
@@ -1002,6 +1009,8 @@ try{
 i.status-clipboard{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22ink%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23005e79%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230096a5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill=%22url(%23ink)%22%20d=%22M8%205h1v2a3%203%200%200%200%203%203h8a3%203%200%200%200%203-3V5h1a4%204%200%200%201%204%204v17a4%204%200%200%201-4%204H8a4%204%200%200%201-4-4V9a4%204%200%200%201%204-4Z%22/%3E%3Cpath%20fill=%22%230cb7bf%22%20d=%22M12%208a1.5%201.5%200%200%201-1.5-1.5V5A1.5%201.5%200%200%201%2012%203.5h1a3%203%200%200%201%206%200h1A1.5%201.5%200%200%201%2021.5%205v1.5A1.5%201.5%200%200%201%2020%208Z%22/%3E%3Cpath%20fill=%22none%22%20stroke=%22white%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20stroke-width=%223%22%20d=%22m10.5%2019%203.6%203.6%207.4-7.4%22/%3E%3C/svg%3E");display:inline-block;flex:none;width:1em;height:1em;vertical-align:middle;background:var(--pi-art) center/contain no-repeat}
 .pastor-form-check:not(.checked) i.status-clipboard{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Cpath%20fill=%22none%22%20stroke=%22%2365818c%22%20stroke-width=%222.2%22%20stroke-linejoin=%22round%22%20d=%22M8%205h1v2a3%203%200%200%200%203%203h8a3%203%200%200%200%203-3V5h1a4%204%200%200%201%204%204v17a4%204%200%200%201-4%204H8a4%204%200%200%201-4-4V9a4%204%200%200%201%204-4Z%22/%3E%3Cpath%20fill=%22%23829ba6%22%20d=%22M12%208a1.5%201.5%200%200%201-1.5-1.5V5A1.5%201.5%200%200%201%2012%203.5h1a3%203%200%200%201%206%200h1A1.5%201.5%200%200%201%2021.5%205v1.5A1.5%201.5%200%200%201%2020%208Z%22/%3E%3C/svg%3E")}
 html[data-theme-mode=dark] .pastor-form-check:not(.checked) i.status-clipboard{filter:brightness(1.5)}
+i[data-art="install"][data-art]{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ink%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23005e79%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230096a5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%2222%22%20height%3D%2230%22%20rx%3D%225%22%20fill%3D%22url(%23ink)%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2221%22%20rx%3D%222%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M16%208v12m-5-5%205%205%205-5%22%20stroke%3D%22%230cb7bf%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%223.2%22%20fill%3D%22none%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2227%22%20width%3D%226%22%20height%3D%222%22%20rx%3D%221%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E")}
+i[data-art="signout"][data-art]{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ink%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23005e79%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230096a5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M17%206H7a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h10%22%20stroke%3D%22%23b82642%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M13%2016h16m-6-6%206%206-6%206%22%20stroke%3D%22%23ef4e65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E")}
 i[data-art="home"][data-art],i.ri-home-5-line,i.ri-home-9-line{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%20color=%22%230cb7bf%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22shortcut-ink%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23005e79%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230096a5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill=%22url(%23shortcut-ink)%22%20d=%22M4.5%2014%2016%205l11.5%209v12a3%203%200%200%201-3%203H20v-8a4%204%200%200%200-8%200v8H7.5a3%203%200%200%201-3-3Z%22/%3E%20%3Cpath%20fill=%22currentColor%22%20d=%22M1.7%2013%2014%202.8a3.1%203.1%200%200%201%204%200L30.3%2013a2.2%202.2%200%200%201-2.8%203.4L16%207%204.5%2016.4A2.2%202.2%200%200%201%201.7%2013Z%22/%3E%3C/svg%3E")}
 i[data-art="account"][data-art],i.ri-user-3-line{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%20color=%22%230cb7bf%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22shortcut-ink%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23005e79%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230096a5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx=%2216%22%20cy=%229%22%20r=%227%22%20fill=%22currentColor%22/%3E%20%3Cpath%20fill=%22url(%23shortcut-ink)%22%20d=%22M3%2026.5C3%2021%208%2018%2016%2018s13%203%2013%208.5A3.5%203.5%200%200%201%2025.5%2030h-19A3.5%203.5%200%200%201%203%2026.5Z%22/%3E%3C/svg%3E")}
 i[data-art="alerts"][data-art],i.ri-notification-3-line{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%20color=%22%230cb7bf%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22shortcut-ink%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23005e79%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230096a5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x=%2213%22%20y=%221%22%20width=%226%22%20height=%228%22%20rx=%223%22%20fill=%22currentColor%22/%3E%20%3Cpath%20d=%22M5.5%2015a10.5%2010.5%200%201%201%2021%200c0%203.1%201.2%205.1%202.4%206.5a2%202%200%200%201-1.5%203.4H4.6a2%202%200%200%201-1.5-3.4C4.3%2020.1%205.5%2018%205.5%2015%22%20fill=%22url(%23shortcut-ink)%22/%3E%20%3Cpath%20d=%22M11%2026.5a5.1%205.1%200%200%200%2010%200Z%22%20fill=%22currentColor%22/%3E%20%3Cpath%20d=%22M10%2014a6%206%200%200%201%205-5%22%20fill=%22none%22%20stroke=%22currentColor%22%20stroke-linecap=%22round%22%20stroke-width=%222.5%22/%3E%3C/svg%3E")}
@@ -1539,11 +1548,6 @@ html:lang(km) .pg-lab{font-weight:400;line-height:1.65}
 @media screen{
 html[data-pi-icons=pro] .entry-preview::after{content:"";background:var(--pi-art) center/contain no-repeat;width:16px;height:16px}
 #app .pro-summary-card:nth-child(3){border-right:0!important}
-#piWarning{border:0;border-radius:20px;width:min(340px,90vw);background:var(--ps-surface);color:var(--ps-text);padding:22px;text-align:center}
-#piWarning::backdrop{background:#0023319e;backdrop-filter:blur(4px)}
-#piWarning p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ps-muted)}
-#piWarning i{font-size:34px}
-#piWarning button{border:0;color:white;background:#007e92;padding:10px;width:100%;border-radius:12px}
 }
 @media screen{
 html[data-pi-layout=pro] #app .pro-pill-row{scrollbar-width:none;padding-inline:0;margin-inline:0}
@@ -1745,6 +1749,154 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
 }
 @media print{#piBootLogo{display:none}}
 </style>
+<style id="prayinfo-pro-controls">
+/* Home */
+@media screen{
+#loginLanguageSwitch,#app #psLanguageSwitch,#piPanel .pi-mock-top .pi-language{
+ border:1px solid #e1edf1!important;outline:1px solid #ffffffbf;outline-offset:2px;
+ background:#fff!important;color:#006b7e!important;box-shadow:0 1px 3px #00283926;border-radius:11px
+}
+#loginLanguageSwitch:focus-visible,#app #psLanguageSwitch:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:inset 0 0 0 2px #00687c}
+#app #pageHome:not(.home-loading) .pro-balance-mode-row{gap:6px;margin:7px 0 12px}
+#app #pageHome:not(.home-loading) .pro-balance-meta,
+#app #pageHome:not(.home-loading) #pastorMyAreaBtn{
+ box-sizing:border-box;min-height:32px;max-width:100%;border-radius:10px!important;padding:5px 10px;
+ font-size:13px;line-height:1.55;color:white!important;border:none!important;box-shadow:none
+}
+#app #pageHome:not(.home-loading) .pro-balance-meta,#piCardDemo p.pc-sample-role{
+ display:inline-flex;align-items:baseline;justify-content:center;flex-wrap:wrap;column-gap:5px;
+ background:linear-gradient(118deg,#008493,#006e83)!important;font-weight:500
+}
+#app #pageHome #homeRoleDisplay{font-size:14px;color:inherit!important;font-weight:800;line-height:1.55}
+#app #pageHome:not(.home-loading) #pastorMyAreaBtn{background:#cf2945!important}
+#app #pageHome #pastorMyAreaBtn:hover{filter:brightness(.91)}
+#app #pageHome #pastorMyAreaBtn:focus-visible{outline:2px solid white;outline-offset:-4px}
+#app #pageHome .pro-action{isolation:isolate;position:relative;overflow:hidden!important}
+#app #pageHome .pro-action>i:nth-of-type(2){
+ position:absolute!important;inset:auto 1px -7px auto!important;z-index:-1;transform:rotate(-13deg);
+ width:1.12em!important;height:1.12em!important;font-size:68px!important;line-height:1!important;
+ border:0!important;background:transparent!important;margin:0!important;padding:0!important;
+ opacity:.105;pointer-events:none;user-select:none
+}
+html[data-theme-mode=dark] #app #pageHome .pro-action>i:nth-of-type(2){opacity:.15}
+#app #pageHome.home-loading .pro-action>i:nth-of-type(2){visibility:hidden}
+@media(max-width:355px){
+ #app #pageHome:not(.home-loading) .pro-balance-meta,#app #pageHome:not(.home-loading) #pastorMyAreaBtn{font-size:12px;padding-inline:7px}
+ #app #pageHome #homeRoleDisplay{font-size:13px}
+ #app #pageHome .pro-action>i:nth-of-type(2){font-size:57px!important}
+}
+
+#piCardDemo p.pc-sample-role{color:white!important;padding:5px 10px;border-radius:10px;font-size:13px}
+#app #pageHome:not(.home-loading) #pastorMyAreaBtn{min-height:32px;line-height:1.67}
+#app #pageHome:not(.home-loading) #pastorMyAreaBtn span{color:inherit}
+/* Account */
+#app #pcTitle{color:white;font-size:22px;line-height:1.4;font-weight:750;margin:0 0 13px}
+#app #pageAccount .pro-account{
+ display:flex;flex-direction:column;gap:10px;padding:0!important;min-width:0;
+ background:transparent!important;border:0!important;box-shadow:none!important
+}
+#app #pageAccount :is(.pc-group,.pro-profile){
+ color:var(--ps-text);background:var(--ps-surface)!important;
+ border:0!important;border-radius:18px!important;box-shadow:0 2px 7px #00222d10!important
+}
+#app #pageAccount .pro-profile{padding:17px 18px!important;gap:16px!important}
+#app #pageAccount .pro-profile-name{line-height:1.42!important;font-size:18px!important;overflow-wrap:anywhere}
+#app #pageAccount .pro-profile-email{color:var(--ps-muted)!important;font-size:13px!important}
+#app #pageAccount .pro-avatar{border-radius:50%!important}
+#app #pageAccount .avatar-edit-btn{top:auto;right:-3px;bottom:-1px}
+#profileUploadStatus:empty{display:none}
+#profileUploadStatus:not(:empty){background:var(--ps-surface);color:var(--ps-text);padding:8px 13px;border-radius:12px;margin:0}
+#pcConnection{display:inline-flex;align-items:center;gap:5px}
+#pcConnection::before{content:"";width:7px;height:7px;border-radius:50%;background:#1d9c69}
+#pcConnection.pc-offline::before{background:var(--ps-muted)}
+.pc-meta{margin-top:5px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--ps-muted);font-size:12px}
+#accountRole{padding:2px 9px;font-weight:700;border-radius:16px;color:var(--ps-primary-strong);background:var(--ps-tint);line-height:1.55}
+.pc-group{overflow:hidden;isolation:isolate}
+#pageAccount .pc-row{
+ position:relative;display:flex;align-items:center;gap:11px;min-width:0;width:100%;
+ padding:11px 17px;min-height:50px;text-align:left;border:0;background:transparent;
+ color:var(--ps-text);font:inherit;font-weight:650;font-size:15px;line-height:1.5
+}
+#pageAccount .pc-row[hidden],#pcFloating[hidden]{display:none!important}
+#pageAccount .pc-row+.pc-row::before{position:absolute;inset:0 16px auto 51px;height:1px;background:var(--ps-line);content:""}
+#pageAccount .pc-row>i[data-art],#pcLogoThumb{flex:none;width:23px;height:23px;font-size:21px;line-height:1;border-radius:6px}
+#pageAccount .pc-row>span{margin-right:auto;overflow-wrap:anywhere}
+#pageAccount .pc-row>b{font-weight:500;color:var(--ps-muted);font-size:13px;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pageAccount #accountChurch{white-space:normal;overflow-wrap:anywhere;text-align:right}
+#pageAccount #accountRecoveryRow.has-items b,#pageAccount #pcCardValue{color:var(--ps-primary-strong)}
+#pageAccount .pc-arrow{width:7px;height:7px;flex:none;transform:rotate(45deg);border:solid var(--ps-muted);border-width:1.5px 1.5px 0 0;margin:0 3px 0 1px}
+#pageAccount #accountRecoveryRow[aria-expanded=true] .pc-arrow{transform:rotate(135deg)}
+#pageAccount .account-app-row.editable .pc-arrow{display:none}
+#pageAccount .account-app-edit{margin:-7px;padding:7px;font-size:19px}
+#pageAccount button:is(.pc-row,.pc-toggle){cursor:pointer;touch-action:manipulation}
+#pageAccount button.pc-row:is(:hover,:focus-visible,.active){background:var(--ps-tint)!important}
+#pageAccount button:focus-visible,#pcFloating:focus-visible{outline:2px solid var(--ps-primary-strong);outline-offset:-4px}
+#pageAccount .pc-split{display:flex;align-items:center}
+#pageAccount .pc-split .pc-row{flex:1}
+#pageAccount .pc-split>.pc-toggle{width:69px;height:48px;position:relative;display:grid;place-content:center;border:0;background:transparent}
+#pageAccount .pc-split>.pc-toggle::before{content:"";position:absolute;inset:11px auto 11px 0;width:1px;background:var(--ps-line)}
+#pageAccount .pc-toggle::after{
+ display:block;content:"";width:42px;height:24px;box-sizing:border-box;border-radius:22px;
+ background:radial-gradient(circle at 12px 50%,white 9px,transparent 10px),#808c92
+}
+#pageAccount [aria-checked=true].pc-toggle::after,#pageAccount [aria-checked=true] .pc-toggle::after{
+ background:radial-gradient(circle at 30px 50%,white 9px,transparent 10px),var(--ps-primary)
+}
+#app #pageAccount #accountLogoutBtn{margin:0!important;border:none!important;background:#d72e49!important;border-radius:16px!important;font-weight:750!important;color:#fff!important}
+#pageAccount :is(#accountRecoveryPanel,#accountAppBrandEditor){margin-block:0!important}
+#pageAccount #piLogoNotice:not(:empty){color:white}
+#app #pcFloating{
+ position:fixed;right:max(6px,calc(50% - 202px));bottom:calc(76px + env(safe-area-inset-bottom));z-index:50;
+ height:40px;width:40px;display:grid;place-items:center;cursor:pointer;border:0;padding:0;
+ border-radius:50%;background:transparent;touch-action:manipulation
+}
+#app #pcFloating.pc-low{bottom:calc(17px + env(safe-area-inset-bottom))}
+#app #piQuickWrap:not([hidden])+#pcFloating{right:max(60px,calc(50% - 141px))}
+#pcFloating::before{content:"";width:15px;height:15px;box-sizing:border-box;background:#008ba1;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px #00324170}
+#pcFloating[aria-pressed=true]::before{background:white;border-color:#008ba1}
+body:is(.account-modal-open,.paper-fullscreen) #pcFloating,body:has(dialog[open]) #pcFloating,#app:has(#pageHome.home-loading.active) #pcFloating{display:none!important}
+@media(max-width:355px){
+ #pageAccount .pc-row{padding-inline:13px;gap:8px;font-size:14px}
+ #app #pageAccount .pro-profile{padding:14px!important}
+}
+}
+@media print{#pcFloating,#proDialog{display:none!important}}
+
+body:has(#proDialog[open]){overflow:hidden}
+#proDialog{
+ --pd-action:#00798c;--pd-tint:var(--ps-tint);
+ position:fixed;inset:0;margin:auto;padding:0;border:1px solid var(--ps-line);
+ width:min(362px,calc(100vw - 34px));max-height:calc(100dvh - 38px);border-radius:23px;
+ color:var(--ps-text);background:var(--ps-surface);text-align:center;box-shadow:0 22px 76px #00172155;
+ overscroll-behavior:contain
+}
+#proDialog::backdrop{background:rgba(0,25,36,.56);backdrop-filter:blur(5px)}
+#proDialog [hidden]{display:none!important}
+#proDialog[data-tone=danger],#proDialog[data-tone=error]{--pd-action:#cc2944;--pd-tint:#f0486020}
+#proDialog[data-tone=warning]{--pd-action:#965307;--pd-tint:#eba12926}
+#proDialog[data-tone=success]{--pd-action:#007553;--pd-tint:#11b0781e}
+#pdForm{padding:23px 20px 20px;margin:0}
+#proDialog .pd-symbol{
+ background:var(--pd-tint);border-radius:18px;display:grid;place-items:center;
+ width:55px;height:55px;margin:0 auto 14px
+}
+#pdBadge{display:grid;font-size:29px;line-height:1}
+#proDialog h2{font-size:19px;line-height:1.45;font-weight:750;color:inherit;margin:0}
+#pdBody{color:var(--ps-muted);font-size:14px;line-height:1.65;margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#proDialog :is(input,textarea){font:inherit;font-size:16px;line-height:1.55;border:1px solid var(--ps-line);background:var(--ps-control);color:var(--ps-text);margin:14px 0 0;padding:11px 13px;border-radius:12px;resize:vertical;width:100%;display:block;box-sizing:border-box}
+#proDialog .pd-buttons{display:flex;gap:10px;margin-top:21px}
+#proDialog button{font:inherit;flex:1;cursor:pointer;min-width:0;border:0;font-size:15px;font-weight:700;border-radius:13px;min-height:46px;line-height:1.45;background:var(--pd-action);padding:9px;color:white}
+#proDialog #pdCancel{background:var(--ps-tint);color:var(--ps-text)}
+#proDialog button:disabled{opacity:.5;cursor:default}
+#proDialog :focus-visible{outline:2px solid var(--ps-primary-strong);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ #proDialog[open]{animation:pdIn .17s ease-out}
+ @keyframes pdIn{from{opacity:.1;transform:translateY(8px) scale(.985)}}
+}
+
+#proDialog #pdBadge[data-art="ok"]{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%20color=%22%230cb7bf%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22shortcut-ink%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23006c52%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2308aa76%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx=%2216%22%20cy=%2216%22%20r=%2214%22%20fill=%22url(%23shortcut-ink)%22/%3E%3Cpath%20d=%22M9%2016L14%2021L23%2011%22%20fill=%22none%22%20stroke=%22white%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20stroke-width=%223%22/%3E%3C/svg%3E")}
+#proDialog #pdBadge[data-art="warn"]{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%20color=%22%230cb7bf%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22shortcut-ink%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23b05403%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e99413%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill=%22url(%23shortcut-ink)%22%20fill-rule=%22evenodd%22%20d=%22M13%204Q16%20-1%2019%204L31%2026Q32%2030%2028%2030H4Q0%2030%201%2026Z%22/%3E%3Cpath%20d=%22M16%2011V19%22%20fill=%22none%22%20stroke=%22white%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20stroke-width=%223%22/%3E%3Ccircle%20cx=%2216%22%20cy=%2224%22%20r=%221.6%22%20fill=%22white%22/%3E%3C/svg%3E")}
+</style>
 </head>
 <body>
 <div id="bootProgress" class="boot-progress" role="progressbar" aria-label="Loading Prayinfo Pro" aria-valuetext="Loading"></div>
@@ -1760,7 +1912,7 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
   <div class="login-role-card glass">
     <div id="loginRoleLabel" class="login-role-label">Select your registered role</div>
     <div class="login-role-grid">
-      <label class="login-role-option"><input type="radio" name="loginRole" value="editor"><span class="login-role-check"></span><span id="loginEditorLabel">Editor</span></label>
+      <label class="login-role-option"><input type="radio" name="loginRole" value="editor"><span class="login-role-check"></span><span id="loginEditorLabel">Shepherd</span></label>
       <label class="login-role-option"><input type="radio" name="loginRole" value="pastor"><span class="login-role-check"></span><span id="loginPastorLabel">Pastor</span></label>
       <label class="login-role-option"><input type="radio" name="loginRole" value="groupManager"><span class="login-role-check"></span><span id="loginGroupLabel">Group</span></label>
     </div>
@@ -1832,10 +1984,10 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
       </div>
     </div>
     <div class="pro-grid">
-      <button class="pro-action" data-go="formList"><i class="ri-file-list-3-line"></i><b>Forms</b><span>Create, edit and print prayer reports.</span></button>
-      <button class="pro-action" data-go="members"><i class="ri-group-line"></i><b>Members</b><span>View and manage members by area.</span></button>
-      <button class="pro-action admin-only" data-go="dashboard"><i class="ri-bar-chart-box-line"></i><b>Dashboard</b><span>Overview and recent activity.</span></button>
-      <button class="pro-action admin-only" data-go="manager"><i class="ri-settings-3-line"></i><b>Manage</b><span>Areas, users and church settings.</span></button>
+      <button class="pro-action" data-go="formList"><i class="ri-file-list-3-line"></i><i aria-hidden="true" class="ri-file-list-3-line"></i><b>Forms</b><span>Create, edit and print prayer reports.</span></button>
+      <button class="pro-action" data-go="members"><i class="ri-group-line"></i><i aria-hidden="true" class="ri-group-line"></i><b>Members</b><span>View and manage members by area.</span></button>
+      <button class="pro-action admin-only" data-go="dashboard"><i class="ri-bar-chart-box-line"></i><i aria-hidden="true" class="ri-bar-chart-box-line"></i><b>Dashboard</b><span>Overview and recent activity.</span></button>
+      <button class="pro-action admin-only" data-go="manager"><i class="ri-settings-3-line"></i><i aria-hidden="true" class="ri-settings-3-line"></i><b>Manage</b><span>Areas, users and church settings.</span></button>
 <div id="piGrid"></div>
     </div>
     <div id="homeAreaCarouselSection" class="home-area-carousel-section hidden">
@@ -2018,23 +2170,26 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
     <div class="dash-grid"><div class="panel glass"><div class="panel-head panel-head-actions"><h3>Recent Activity</h3><button id="clearActivityBtn" class="clear-activity-btn">Clear Activity</button></div><div class="panel-body"><div id="activityList" class="list"></div></div></div><div class="panel glass"><div class="panel-head"><h3>Overview</h3></div><div id="dashboardOverview" class="panel-body card-meta">Dashboard stats update from Firebase.</div></div></div>
   </section>
   <section id="pageAccount" class="page">
+    <h2 id="pcTitle">Account</h2>
     <div class="pro-account">
       <div class="pro-profile">
         <div class="pro-avatar-wrap">
           <div id="accountAvatar" class="pro-avatar"><i class="ri-user-3-line"></i></div>
           <label class="avatar-edit-btn" for="profileImageInput" title="Update profile image"><i class="ri-pencil-line"></i></label>
         </div>
-        <div class="pro-profile-copy"><div id="accountName" class="pro-profile-name">Google User</div><div id="accountEmail" class="pro-profile-email"></div></div>
+        <div class="pro-profile-copy">
+          <div id="accountName" class="pro-profile-name">Google User</div>
+          <div id="accountEmail" class="pro-profile-email"></div>
+          <div class="pc-meta"><b id="accountRole"></b><span id="pcConnection"></span></div>
+        </div>
       </div>
       <input id="profileImageInput" class="hidden" type="file" accept="image/*">
       <div id="profileUploadStatus" class="profile-upload-status"></div>
-      <div class="pro-account-list">
-        <div class="pro-account-row"><span>Role</span><b id="accountRole">viewer</b></div>
-        <div class="pro-account-row"><span>Church</span><b id="accountChurch">—</b></div>
-        <button id="accountAppBrandRow" class="pro-account-row account-app-row" type="button" aria-haspopup="dialog" aria-expanded="false"><span>App</span><b id="accountAppName">Prayinfo Pro</b><i class="ri-edit-2-line account-app-edit" aria-hidden="true"></i></button>
-        <button id="accountStorageRow" class="pro-account-row account-storage-row" type="button" aria-expanded="false"><span>Storage</span><b id="accountStorageLabel">Set Up Storage</b><i class="ri-cloud-line" aria-hidden="true"></i></button>
-        <button id="accountRecoveryRow" class="pro-account-row account-recovery-row" type="button" aria-expanded="false"><span>Recovery</span><b id="accountRecoveryCount">0 deleted</b><i class="ri-history-line" aria-hidden="true"></i></button>
-        <button id="accountSettingsRow" class="pro-account-row account-settings-row" type="button" aria-haspopup="dialog" aria-expanded="false"><span>Settings</span><b id="accountThemeLabel">Ocean</b><i class="ri-settings-4-line" aria-hidden="true"></i></button>
+      <div class="pc-group">
+        <div class="pc-row"><i data-pi-ink="pro" data-art="church" aria-hidden="true"></i><span id="pcChurchLabel">Church</span><b id="accountChurch">—</b></div>
+        <button id="accountAppBrandRow" class="pc-row account-app-row" type="button" aria-haspopup="dialog" aria-expanded="false"><i data-pi-ink="pro" data-art="info" aria-hidden="true"></i><span>App</span><b id="accountAppName"></b><i class="ri-edit-2-line account-app-edit" data-pi-ink="pro" aria-hidden="true"></i><i class="pc-arrow" aria-hidden="true"></i></button>
+        <button id="accountStorageRow" class="pc-row" type="button" aria-haspopup="dialog" aria-expanded="false"><i data-pi-ink="pro" data-art="cloud" aria-hidden="true"></i><span>Storage</span><b id="accountStorageLabel"></b><i class="pc-arrow" aria-hidden="true"></i></button>
+        <button id="accountRecoveryRow" class="pc-row" type="button" aria-expanded="false" aria-controls="accountRecoveryPanel"><i data-pi-ink="pro" data-art="recovery" aria-hidden="true"></i><span>Recovery</span><b id="accountRecoveryCount"></b><i class="pc-arrow" aria-hidden="true"></i></button>
       </div>
       <div id="piLogoNotice" role="status"></div>
       <div id="accountAppBrandEditor" class="app-brand-settings pro-app-brand-editor hidden">
@@ -2055,7 +2210,20 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
         <div id="accountRecoveryList" class="recovery-list"></div>
         <div id="accountRecoveryStatus" class="status"></div>
       </div>
+      <div class="pc-group">
+        <button id="accountSettingsRow" class="pc-row" type="button" aria-haspopup="dialog" aria-expanded="false"><i data-pi-ink="pro" data-art="appearance" aria-hidden="true"></i><span>Appearance</span><b id="accountThemeLabel"></b><i class="pc-arrow" aria-hidden="true"></i></button>
+        <button id="pcLanguage" class="pc-row" type="button" ><i data-pi-ink="pro" data-art="language" aria-hidden="true"></i><span>Language</span><b id="pcLanguageValue"></b><i class="pc-arrow" aria-hidden="true"></i></button>
+        <button id="pcInstall" class="pc-row" type="button" hidden><i data-pi-ink="pro" data-art="install" aria-hidden="true"></i><span>Add to phone</span><i class="pc-arrow" aria-hidden="true"></i></button>
+      </div>
       <button id="accountLogoutBtn" class="btn danger" style="width:100%;margin-top:14px;min-height:48px">Sign out</button>
+      <div class="pc-group pc-split"><button id="pcBottom" class="pc-row" type="button" aria-haspopup="dialog"><i data-pi-ink="pro" data-art="nav" aria-hidden="true"></i><span>Bottom navigation</span><i class="pc-arrow" aria-hidden="true"></i></button><button type="button" class="pc-toggle" role="switch" aria-checked="false" aria-label="Bottom navigation" id="pcBottomSwitch"></button></div>
+      <div class="pc-group pc-split"><button id="pcTop" class="pc-row" type="button" aria-haspopup="dialog"><i data-pi-ink="pro" data-art="top" aria-hidden="true"></i><span>Top menu</span><i class="pc-arrow" aria-hidden="true"></i></button><button type="button" class="pc-toggle" role="switch" aria-checked="false" aria-label="Top menu" id="pcTopSwitch"></button></div>
+      <div class="pc-group"><button id="pcCards" class="pc-row" type="button" aria-haspopup="dialog"><i data-pi-ink="pro" data-art="cards" aria-hidden="true"></i><span>Card settings</span><b id="pcCardValue"></b><i class="pc-arrow" aria-hidden="true"></i></button></div>
+      <div class="pc-group"><button id="pcLogo" class="pc-row" type="button" aria-haspopup="dialog"><img id="pcLogoThumb" data-app-logo alt="" width="23" height="23"><span>App logo</span><b id="pcLogoValue"></b><i class="pc-arrow" aria-hidden="true"></i></button></div>
+      <div class="pc-group">
+        <button id="pcScreen" class="pc-row" type="button" aria-pressed="false"><i data-pi-ink="pro" data-art="expand" aria-hidden="true"></i><span>Full screen</span><b id="pcScreenState"></b><i class="pc-arrow" aria-hidden="true"></i></button>
+        <button id="pcDot" class="pc-row" type="button" role="switch" aria-checked="false"><i data-pi-ink="pro" data-art="eye" aria-hidden="true"></i><span>Show full-screen dot</span><i class="pc-toggle" aria-hidden="true"></i></button>
+      </div>
     </div>
   </section>
 
@@ -2068,6 +2236,7 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
 <div id="piBottom"></div>
   </nav>
 <div id="piQuickWrap" hidden><div id="piQuick" hidden></div><button type="button" id="piLauncher" aria-haspopup="true"><i class="ri-apps-line" aria-hidden="true"></i></button></div>
+<button id="pcFloating" type="button" aria-pressed="false" hidden></button>
 </div>
 
 <div id="accountStorageSetup" class="account-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="storageSetupTitle">
@@ -2145,7 +2314,20 @@ html[data-theme-mode=dark] #miDialog{color-scheme:dark}
 </div>
 
 <dialog id="piCardDemo" aria-labelledby="piDemoTitle"></dialog>
-<dialog id="piWarning"><i class="ri-information-line" data-art="warn" aria-hidden="true"></i><h3></h3><p></p><form method="dialog"><button>OK</button></form></dialog>
+<dialog id="proDialog" aria-labelledby="pdTitle" aria-describedby="pdBody">
+  <form id="pdForm">
+    <div class="pd-symbol"><i id="pdBadge" data-art="info" data-pi-ink="pro" aria-hidden="true"></i></div>
+    <h2 id="pdTitle"></h2>
+    <p id="pdBody"></p>
+    <input id="pdInput" type="text" hidden autocomplete="off" autocapitalize="words">
+    <textarea id="pdList" rows="5" hidden></textarea>
+    <div class="pd-buttons">
+      <button id="pdCancel" type="button"></button>
+      <button id="pdAccept" type="submit"></button>
+    </div>
+  </form>
+</dialog>
+
 <div id="printArea" class="print-only"></div>
 
 <script type="module">
@@ -2199,7 +2381,7 @@ let appTheme=document.documentElement.dataset.theme||"ocean";
 let rippleSize=Math.round((Number(document.documentElement.dataset.rippleScale)||1)*100);
 try{appLanguage=localStorage.getItem(LANGUAGE_STORAGE_KEY)==="kh"?"kh":"en"}catch(e){}
 const UI_TEXT={
-  en:{yourRole:"Your role",switchRole:"Switch role",switchLanguage:"Switch to Khmer",searchAction:"Search",owner:"Owner",pastor:"Pastor",editor:"Editor",admin:"Admin",groupManager:"Group Manager",viewer:"Viewer",reports:"Reports",areas:"Areas",members:"Members",forms:"Forms",dashboard:"Dashboard",manage:"Manage",home:"Home",member:"Member",createForm:"Create Form",account:"Account",activity:"Activity",church:"Church",groupManagers:"Group Managers",switchChurch:"Switch Church",reportsManagement:"Reports & Management",formList:"Form List",search:"Search...",newArea:"New Area",newChurch:"New Church",new:"New",save:"Save",delete:"Delete",update:"Update",edit:"Edit",exportPdf:"Export PDF",exit:"Exit",submit:"Submit",submitted:"Submitted",allForms:"All Forms",all:"All",role:"Role",app:"App",storage:"Storage",setupStorage:"Set Up Storage",connected:"Storage Ready",recovery:"Recovery",settings:"Settings",appearance:"Appearance",chooseTheme:"Choose a theme for Prayinfo Pro.",rippleTouch:"Ripple touch",rippleTouchCopy:"Adjust the size of touch feedback.",small:"Small",defaultSize:"Default",large:"Large",themeOcean:"Ocean",themeForest:"Forest",themeRose:"Rose",themeMidnight:"Midnight",deletedForms:"Deleted Forms",deletedCount:"{count} deleted",noDeletedForms:"No deleted forms.",deletedForm:"Deleted form",deleted:"Deleted",restoreForm:"Restore form",noDate:"No date",signOut:"Sign out",entries:"Entries",logs:"Logs",recentActivity:"Recent Activity",clearActivity:"Clear Activity",overview:"Overview",selectForm:"Select entry or create new form.",noFormsInYear:"No forms in {year}.",noAreaForms:"No forms for this area yet.",noFormsYet:"No forms yet.",noAreasYet:"No areas yet.",noAreaName:"No area name",groupManagersNote:"Assign church areas for each Group Manager to view.",switchChurchNote:"Choose which church the admin is working inside.",selectPastorCard:"Select a card or copy a week.",showInfo:"Show info",hideInfo:"Hide info",selectRegisteredRole:"Select your registered role",loginGroup:"Group",continueGoogle:"Continue with Google",secureSignIn:"Secure Firebase sign-in",loginInfoCopy:"House Church prayer requests and reports.\nSign in with the Google account registered by your Pastor.",openingGoogle:"Opening Google sign-in...",checkingAdmin:"Checking Admin account...",selectRoleFirst:"Please select your role first.",notRegistered:"You're not registered yet. Please check with your Pastor.",roleMismatch:"Selected role does not match your registered role. Please choose {role}.",unauthorizedDomain:"Add this website domain in Firebase Authentication settings.",googleFailed:"Google sign-in failed. Please try again."},
+  en:{yourRole:"Your role",switchRole:"Switch role",switchLanguage:"Switch to Khmer",searchAction:"Search",owner:"Owner",pastor:"Pastor",editor:"Shepherd",admin:"Admin",groupManager:"Group Manager",viewer:"Viewer",reports:"Reports",areas:"Areas",members:"Members",forms:"Forms",dashboard:"Dashboard",manage:"Manage",home:"Home",member:"Member",createForm:"Create Form",account:"Account",activity:"Activity",church:"Church",groupManagers:"Group Managers",switchChurch:"Switch Church",reportsManagement:"Reports & Management",formList:"Form List",search:"Search...",newArea:"New Area",newChurch:"New Church",new:"New",save:"Save",delete:"Delete",update:"Update",edit:"Edit",exportPdf:"Export PDF",exit:"Exit",submit:"Submit",submitted:"Submitted",allForms:"All Forms",all:"All",role:"Role",app:"App",storage:"Storage",setupStorage:"Set Up Storage",connected:"Storage Ready",recovery:"Recovery",settings:"Settings",appearance:"Appearance",chooseTheme:"Choose a theme for Prayinfo Pro.",rippleTouch:"Ripple touch",rippleTouchCopy:"Adjust the size of touch feedback.",small:"Small",defaultSize:"Default",large:"Large",themeOcean:"Ocean",themeForest:"Forest",themeRose:"Rose",themeMidnight:"Midnight",deletedForms:"Deleted Forms",deletedCount:"{count} deleted",noDeletedForms:"No deleted forms.",deletedForm:"Deleted form",deleted:"Deleted",restoreForm:"Restore form",noDate:"No date",signOut:"Sign out",entries:"Entries",logs:"Logs",recentActivity:"Recent Activity",clearActivity:"Clear Activity",overview:"Overview",selectForm:"Select entry or create new form.",noFormsInYear:"No forms in {year}.",noAreaForms:"No forms for this area yet.",noFormsYet:"No forms yet.",noAreasYet:"No areas yet.",noAreaName:"No area name",groupManagersNote:"Assign church areas for each Group Manager to view.",switchChurchNote:"Choose which church the admin is working inside.",selectPastorCard:"Select a card or copy a week.",showInfo:"Show info",hideInfo:"Hide info",selectRegisteredRole:"Select your registered role",loginGroup:"Group",continueGoogle:"Continue with Google",secureSignIn:"Secure Firebase sign-in",loginInfoCopy:"House Church prayer requests and reports.\nSign in with the Google account registered by your Pastor.",openingGoogle:"Opening Google sign-in...",checkingAdmin:"Checking Admin account...",selectRoleFirst:"Please select your role first.",notRegistered:"You're not registered yet. Please check with your Pastor.",roleMismatch:"Selected role does not match your registered role. Please choose {role}.",unauthorizedDomain:"Add this website domain in Firebase Authentication settings.",googleFailed:"Google sign-in failed. Please try again."},
   kh:{yourRole:"តួនាទីរបស់អ្នកជា",switchRole:"ប្ដូរតួនាទី",switchLanguage:"ប្ដូរទៅភាសាអង់គ្លេស",searchAction:"ស្វែងរក",owner:"ម្ចាស់",pastor:"គ្រូគង្វាល",editor:"អ្នកគង្វាល",admin:"អ្នកគ្រប់គ្រង",groupManager:"រដ្ឋបាល",viewer:"អ្នកមើល",reports:"របាយ",areas:"វាលស្មៅ",members:"សមាជិក",forms:"បញ្ជី",dashboard:"ផ្ទាំងសង្ខេប",manage:"គ្រប់គ្រង",home:"ទំព័រដើម",member:"សមាជិក",createForm:"បង្កើតរបាយ",account:"គណនី",activity:"សកម្មភាព",church:"ពួកជំនុំ",groupManagers:"អ្នកគ្រប់គ្រងក្រុម",switchChurch:"ប្ដូរពួកជំនុំ",reportsManagement:"របាយ និងការគ្រប់គ្រង",formList:"បញ្ជីរបាយ",search:"ស្វែងរក...",newArea:"បង្កើតវាលស្មៅ",newChurch:"បង្កើតពួកជំនុំ",new:"បង្កើតថ្មី",save:"រក្សាទុក",delete:"លុប",update:"ធ្វើបច្ចុប្បន្នភាព",edit:"កែ",exportPdf:"នាំចេញ PDF",exit:"ចាកចេញ",submit:"ដាក់ស្នើ",submitted:"បានដាក់ស្នើ",allForms:"របាយទាំងអស់",all:"ទាំងអស់",role:"តួនាទី",app:"កម្មវិធី",storage:"កន្លែងផ្ទុក",setupStorage:"រៀបចំកន្លែងផ្ទុក",connected:"រួចរាល់",recovery:"ស្ដារឡើងវិញ",settings:"ការកំណត់",appearance:"រូបរាង",chooseTheme:"ជ្រើសរើសរូបរាងសម្រាប់ Prayinfo Pro។",rippleTouch:"ការប៉ះរលក",rippleTouchCopy:"កែទំហំប្រតិកម្មពេលប៉ះ។",small:"តូច",defaultSize:"លំនាំដើម",large:"ធំ",themeOcean:"សមុទ្រ",themeForest:"ព្រៃបៃតង",themeRose:"ផ្កាឈូក",themeMidnight:"រាត្រី",deletedForms:"របាយដែលបានលុប",deletedCount:"បានលុប {count}",noDeletedForms:"មិនមានរបាយដែលបានលុប។",deletedForm:"របាយដែលបានលុប",deleted:"បានលុប",restoreForm:"ស្ដាររបាយ",noDate:"គ្មានកាលបរិច្ឆេទ",signOut:"ចាកចេញ",entries:"របាយ",logs:"កំណត់ត្រា",recentActivity:"សកម្មភាពថ្មីៗ",clearActivity:"សម្អាតសកម្មភាព",overview:"ទិដ្ឋភាពទូទៅ",selectForm:"ជ្រើសរបាយ ឬបង្កើតរបាយថ្មី។",noFormsInYear:"មិនមានរបាយក្នុងឆ្នាំ {year}។",noAreaForms:"វាលស្មៅនេះមិនទាន់មានរបាយ។",noFormsYet:"មិនទាន់មានរបាយ។",noAreasYet:"មិនទាន់មានវាលស្មៅ។",noAreaName:"គ្មានឈ្មោះវាលស្មៅ",groupManagersNote:"កំណត់វាលស្មៅឱ្យអ្នកគ្រប់គ្រងក្រុមមើល។",switchChurchNote:"ជ្រើសពួកជំនុំដែលអ្នកគ្រប់គ្រងកំពុងធ្វើការ។",selectPastorCard:"ជ្រើសកាត ឬចម្លងរបាយប្រចាំសប្ដាហ៍។",showInfo:"បង្ហាញព័ត៌មាន",hideInfo:"លាក់ព័ត៌មាន",selectRegisteredRole:"ជ្រើសរើសតួនាទីដែលបានចុះឈ្មោះ",loginGroup:"រដ្ឋបាល",continueGoogle:"បន្តជាមួយ Google",secureSignIn:"ការចូលតាម Firebase ដោយសុវត្ថិភាព",loginInfoCopy:"សំណូមពរអធិស្ឋាន និងរបាយការណ៍ពួកជំនុំតាមផ្ទះ។\nចូលដោយប្រើគណនី Google ដែលបានចុះឈ្មោះជាមួយគ្រូគង្វាលរបស់អ្នក។",openingGoogle:"កំពុងបើកការចូលតាម Google...",checkingAdmin:"កំពុងពិនិត្យគណនីអ្នកគ្រប់គ្រង...",selectRoleFirst:"សូមជ្រើសរើសតួនាទីរបស់អ្នកជាមុន។",notRegistered:"អ្នកមិនទាន់បានចុះឈ្មោះទេ។ សូមទាក់ទងគ្រូគង្វាលរបស់អ្នក។",roleMismatch:"តួនាទីដែលបានជ្រើសមិនត្រូវនឹងតួនាទីដែលបានចុះឈ្មោះទេ។ សូមជ្រើស {role}។",unauthorizedDomain:"សូមបន្ថែមដូម៉ែននេះក្នុងការកំណត់ Firebase Authentication។",googleFailed:"ការចូលតាម Google មិនបានជោគជ័យ។ សូមព្យាយាមម្ដងទៀត។"}
 };
 Object.assign(UI_TEXT.en,{themeSky:"Sky",themeMint:"Mint",themeCoral:"Coral",themeLavender:"Lavender",themeMono:"Monochrome",themeAppleDark:"Apple Dark",themeAmoled:"AMOLED",themeGraphite:"Graphite",themeAurora:"Aurora",themeCrimsonNight:"Crimson Night",themeEmeraldGold:"Emerald Gold",themeRoyalGold:"Royal Gold",themeBlackGold:"Black Gold"});
@@ -2227,7 +2409,7 @@ function applyLanguage(){
     ["#homeAreaCarouselSection .home-area-carousel-title","areas"],["#homeEditorMemberCarouselSection .home-area-carousel-title","members"],[".pro-pill[data-go='pastor'] span","pastor"],[".pro-pill[data-go='dashboard'] span","activity"],["#homeGroupManagersBtn span","groupManagers"],[".pro-pill[data-go='manageChurch'] span","church"],[".pro-home-section-title","reportsManagement"],
     ["#pageFormList .form-list-title","forms"],["#formListAreaCarouselSection .home-area-carousel-title","areas"],["#pageMembers .home-area-carousel-title-label","members"],["#pageForm .empty div","selectForm"],
     ["#pageDashboard .stat:nth-child(1) small","entries"],["#pageDashboard .stat:nth-child(2) small","areas"],["#pageDashboard .stat:nth-child(3) small","members"],["#pageDashboard .stat:nth-child(4) small","logs"],["#pageDashboard .panel-head-actions h3","recentActivity"],["#pageDashboard .dash-grid .panel:nth-child(2) h3","overview"],
-    ["#pageAccount .pro-account-list>.pro-account-row:nth-child(1)>span","role"],["#pageAccount .pro-account-list>.pro-account-row:nth-child(2)>span","church"],["#accountAppBrandRow>span","app"],["#accountStorageRow>span","storage"],["#accountRecoveryRow>span","recovery"],["#accountSettingsRow>span","settings"],["#accountRecoveryPanel .settings-head h3","deletedForms"],["#accountSettingsTitle","appearance"],["#appearanceIntro","chooseTheme"],["#rippleTouchTitle","rippleTouch"],["#rippleTouchCopy","rippleTouchCopy"],["#rippleSmallLabel","small"],["#rippleDefaultLabel","defaultSize"],["#rippleLargeLabel","large"],
+    ["#pcTitle","account"],["#pcChurchLabel","church"],["#accountAppBrandRow>span","app"],["#accountStorageRow>span","storage"],["#accountRecoveryRow>span","recovery"],["#accountSettingsRow>span","appearance"],["#accountRecoveryPanel .settings-head h3","deletedForms"],["#accountSettingsTitle","appearance"],["#appearanceIntro","chooseTheme"],["#rippleTouchTitle","rippleTouch"],["#rippleTouchCopy","rippleTouchCopy"],["#rippleSmallLabel","small"],["#rippleDefaultLabel","defaultSize"],["#rippleLargeLabel","large"],
     [".bottom-tab[data-go='home'] span","home"],["#bottomMembers span","member"],[".bottom-tab.create-tab span","createForm"],[".bottom-tab[data-go='account'] span","account"],
     ["#pageGroupManagers .gm-panel-title","groupManagers"],["#pageGroupManagers .gm-panel-note","groupManagersNote"],["#pageSwitchChurch .gm-panel-title","switchChurch"],["#pageSwitchChurch .gm-panel-note","switchChurchNote"]
   ];
@@ -2557,9 +2739,9 @@ function setAppTheme(themeId,persist=true){
   if(persist)try{localStorage.setItem(THEME_STORAGE_KEY,theme.id)}catch(e){}
   renderAppearanceSettings();
 }
-function setSettingsOpen(open){
+function setSettingsOpen(open,section="style"){
   settingsOpen=!!open;
-appearanceUI.begin(settingsOpen);
+appearanceUI.begin(settingsOpen,section);
   if(settingsOpen&&appBrandEditorOpen)setAppBrandEditor(false);
   if(settingsOpen&&storageSetupOpen)setStorageSetupOpen(false);
   if(settingsOpen&&recoveryOpen)setRecoveryOpen(false);
@@ -3228,8 +3410,80 @@ $("googleLoginBtn").onclick=async()=>{
     finishBootProgress();
   }finally{btn.disabled=false}
 };
-$("logoutBtn").onclick=()=>{if(confirm("Sign out of Prayinfo Pro?"))signOut(auth)};
-$("accountLogoutBtn").onclick=()=>{if(confirm("Sign out of Prayinfo Pro?"))signOut(auth)};
+
+ // Application dialogs keep the originating screen in place until a choice is made.
+ const proDialogs=(()=>{
+  const box=$('proDialog'),title=$('pdTitle'),body=$('pdBody'),cancel=$('pdCancel'),accept=$('pdAccept');
+  const input=$('pdInput'),list=$('pdList'),badge=$('pdBadge');
+  let active=null;
+  const queue=[];
+  function finish(ok){
+   if(!active)return;
+   const {field,resolve,origin}=active;
+   const result=field?field.value.trim():true;
+   if(ok&&!result){field.focus();return}
+   active=null;
+   if(box.open)box.close();
+   if(origin?.isConnected)origin.focus({preventScroll:true});
+   input.value=list.value='';
+   resolve(ok?result:false);
+   next();
+  }
+  function next(){
+   if(active||!queue.length)return;
+   active=queue.shift();
+   const {type,icon,heading,copy,action,entry,cancellable}=active;
+   active.origin=document.activeElement;
+   active.field=entry==='multi'?list:entry?input:null;
+   box.dataset.tone=type;
+   badge.dataset.art=icon;
+   title.textContent=heading;body.textContent=copy;
+   body.hidden=!copy;
+   input.hidden=active.field!==input;list.hidden=active.field!==list;
+   if(active.field){
+    active.field.setAttribute('aria-label',heading);
+    active.field.placeholder=entry==='multi'?miText('One name per line','ឈ្មោះមួយក្នុងមួយបន្ទាត់'):miText('Full name','ឈ្មោះពេញ');
+   }
+   accept.textContent=action||miText('OK','យល់ព្រម');
+   accept.disabled=!!entry;
+   cancel.textContent=miText('Cancel','បោះបង់');
+   cancel.hidden=!cancellable;
+   box.showModal();
+   (active.field||(cancellable?cancel:accept)).focus({preventScroll:true});
+  }
+  box.addEventListener('cancel',ev=>{ev.preventDefault();finish(false)});
+  box.addEventListener('keydown',ev=>{ev.stopPropagation()});
+  box.addEventListener('close',()=>{if(!box.open&&active)finish(false)});
+  $('pdForm').onsubmit=ev=>{ev.preventDefault();finish(true)};
+  cancel.onclick=()=>finish(false);
+  for(const el of [input,list])el.oninput=()=>{accept.disabled=!el.value.trim()};
+  return {
+   open:options=>new Promise(resolve=>{queue.push({...options,resolve});next()}),
+   dismiss(){for(const item of queue.splice(0))item.resolve(false);finish(false)}
+  };
+ })();
+ function proNotice(type,heading,copy,icon){
+  return proDialogs.open({type,icon:icon||({success:'ok',error:'cross',warning:'warn',info:'info'})[type],heading,copy});
+ }
+ function proConfirm(heading,copy,action,icon='bin',type='danger'){
+  return proDialogs.open({type,icon,heading,copy,action,cancellable:true});
+ }
+ function proNames(multiple=false){
+  return proDialogs.open({type:'info',icon:'plusperson',cancellable:true,entry:multiple?'multi':'single',
+   heading:multiple?miText('Add members','បន្ថែមសមាជិក'):miText('Add participant','បន្ថែមអ្នកចូលរួម'),
+   copy:multiple?miText('Paste one name per line.','បិទភ្ជាប់ឈ្មោះមួយក្នុងមួយបន្ទាត់។'):miText('Enter a new name.','បញ្ចូលឈ្មោះថ្មី។'),
+   action:miText('Add','បន្ថែម')});
+ }
+ async function askSignOut(){
+  const uid=user?.uid;
+  if(!uid||!await proConfirm(miText('Sign out?','ចាកចេញពីគណនី?'),miText('Sign out of Prayinfo Pro on this device?','តើអ្នកចង់ចាកចេញពី Prayinfo Pro នៅលើឧបករណ៍នេះទេ?'),t('signOut'),'signout')||uid!==user?.uid)return;
+  try{await signOut(auth)}catch(e){
+   await proNotice('error',miText('Could not sign out','មិនអាចចាកចេញបាន'),miText('Please try again.','សូមព្យាយាមម្ដងទៀត។'));
+  }
+ }
+
+$("logoutBtn").onclick=askSignOut;
+$("accountLogoutBtn").onclick=askSignOut;
 $("accountAppBrandRow")?.addEventListener("click",event=>{
   if(isAdmin()&&event.target.closest(".account-app-edit")){setAppBrandEditor(!appBrandEditorOpen);return}
   setAppDetailsOpen(true);
@@ -3430,20 +3684,71 @@ function toggleLanguage(){setAppLanguage(appLanguage==="en"?"kh":"en")}
 $("profileImageInput")?.addEventListener("change",uploadProfileImage);
 // Browser-local appearance settings and role-aware navigation.
 const appearanceUI=(()=>{
- let installOffer;
- const install=$('piInstall');
- window.addEventListener('beforeinstallprompt',event=>{
+
+ // A browser may offer installation before the Firebase imports finish.
+ const install=$('piInstall'),phone=$('pcInstall'),dot=$('pcFloating'),screenRow=$('pcScreen');
+ const fullMode=window.matchMedia('(display-mode: fullscreen)'),appMode=window.matchMedia('(display-mode: standalone)');
+ const fullElement=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ const launchFull=()=>fullMode.matches&&!fullElement();
+ let installedHere=false,installOffer=window.piEarlyInstall?.offer;
+ window.piEarlyInstall?.release();delete window.piEarlyInstall;
+ function updateInstall(){
+  const installed=installedHere||navigator.standalone||appMode.matches||launchFull();
+  phone.hidden=!!installed;
+  install.hidden=!!installed||!installOffer;
+ }
+ function receiveOffer(event){
   event.preventDefault();
-  installOffer=event;
-  install.hidden=false;
- });
- install.onclick=async()=>{
-  if(!installOffer)return;
+  installOffer=event;installedHere=false;
+  updateInstall();
+ }
+ window.addEventListener('beforeinstallprompt',receiveOffer);
+ window.addEventListener('appinstalled',()=>{installedHere=true;installOffer=null;updateInstall()});
+ function installHelp(){
+  const apple=/iPhone|iPod|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const android=/Android/.test(navigator.userAgent);
+  const message=apple?
+    L('Open this page in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown and tap Add.','បើកទំព័រនេះក្នុង Safari ចុច Share រួចជ្រើស Add to Home Screen។ បើមាន Open as Web App សូមបើកវា រួចចុច Add។'):
+    android?L('In Chrome, tap ⋮ and choose Add to Home screen, then Install. If the app is already installed, open it from your home screen.','ក្នុង Chrome ចុច ⋮ ហើយជ្រើស Add to Home screen រួចចុច Install។ បើដំឡើងរួច សូមបើកពីអេក្រង់ដើម។'):
+    L('In Chrome, open ⋮ → Cast, save, and share → Install page as app. If already installed, open Prayinfo Pro from your apps.','ក្នុង Chrome បើក ⋮ → Cast, save, and share → Install page as app។ បើដំឡើងរួច សូមបើក Prayinfo Pro ពីបញ្ជីកម្មវិធី។');
+  return proNotice('info',L('Install Prayinfo Pro','ដំឡើង Prayinfo Pro'),message,'install');
+ }
+ install.onclick=phone.onclick=async()=>{
   const offer=installOffer;
-  installOffer=null;install.hidden=true;
-  try{await offer.prompt()}catch{ /* Chrome may have dismissed the offer. */ }
+  if(!offer)return installHelp();
+  installOffer=null;updateInstall();
+  try{await offer.prompt()}catch{return installHelp()}
  };
- window.addEventListener('appinstalled',()=>{install.hidden=true;installOffer=null});
+ function updateScreen(){
+  const active=!!(fullElement()||fullMode.matches);
+  const description=active?L('Exit full screen','ចេញពីអេក្រង់ពេញ'):L('Enter full screen','បើកអេក្រង់ពេញ');
+  for(const el of [dot,screenRow]){
+   el.title=description;
+   el.setAttribute('aria-pressed',String(active));
+  }
+  dot.setAttribute('aria-label',description);
+  screenRow.querySelector('i').dataset.art=active?'collapse':'expand';
+  $('pcScreenState').textContent=active?L('On','បើក'):L('Off','បិទ');
+  updateInstall();
+ }
+ for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,updateScreen);
+ for(const mode of [fullMode,appMode])mode.addEventListener?.('change',updateScreen);
+ screenRow.onclick=dot.onclick=async()=>{
+  try{
+   if(fullElement()){
+    await (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+   }else if(launchFull()){
+    await proNotice('info',L('Already in full screen','កំពុងប្រើអេក្រង់ពេញ'),L('Your device controls this full-screen mode. Swipe from the edge for system controls, or press F11 on a computer.','ឧបករណ៍របស់អ្នកគ្រប់គ្រងរបៀបនេះ។ អូសពីគែមអេក្រង់ដើម្បីបង្ហាញប៊ូតុងប្រព័ន្ធ ឬចុច F11 លើកុំព្យូទ័រ។'),'collapse');
+   }else if(document.documentElement.requestFullscreen){
+    await document.documentElement.requestFullscreen({navigationUI:'hide'});
+   }else if(document.documentElement.webkitRequestFullscreen){
+    await document.documentElement.webkitRequestFullscreen();
+   }else throw Error('unsupported');
+  }catch{
+   await proNotice('info',L('Full screen unavailable','មិនអាចបើកអេក្រង់ពេញបានទេ'),L('Try opening the app from your home screen. Some devices keep the system bars visible.','សូមសាកល្បងបើកកម្មវិធីពីអេក្រង់ដើម។ ឧបករណ៍ខ្លះនៅតែបង្ហាញរបារប្រព័ន្ធ។'),'expand');
+  }finally{updateScreen()}
+ };
+
  const root=document.documentElement, q=s=>document.querySelector(s);
  const top=q('.ps-topbar'), actions=q('.ps-top-actions'), bottom=q('.bottom-nav'), grid=q('#pageHome .pro-grid'), summary=q('.pro-summary');
  const overlay=$('accountSettingsOverlay'),panel=$('piPanel'),body=$('piBody');
@@ -3493,6 +3798,7 @@ const appearanceUI=(()=>{
 
   const src=logoUrl(id),mime=logoCatalog.get(id).vector?'image/svg+xml':'image/png';
   for(const img of document.querySelectorAll('[data-app-logo]'))setAttr(img,'src',src);
+  $('pcLogoValue').textContent=logoLabel(id);
   setAttr($('piFavicon'),'type',mime);
   setAttr($('piFavicon'),'sizes',mime==='image/png'?'192x192':'any');
   setAttr($('piFavicon'),'href',src);
@@ -3645,7 +3951,7 @@ const appearanceUI=(()=>{
  const cardNames=Array.from(cardLabels.keys());
  const defaultTheme=appTheme,defaultRipple=rippleSize;
  const defaults=()=>({
-  layout:'pro',icons:'pro',iconColor:'theme',card:'compact',appLogo:defaultLogo,
+  layout:'pro',icons:'pro',iconColor:'theme',card:'fold',showDot:true,appLogo:defaultLogo,
   top:{style:'pro',visible:true,photo:true,logo:true,name:false,language:true,badge:true,role:true,scroll:'none',slots:['home','activity','formList'],enabled:[true,true,true]},
   bottom:{style:'pro',visible:true,labels:false,scroll:'none',slots:['home','members','form','manager','account']},
   cards:{slots:['formList','members','dashboard','manager']},
@@ -3690,6 +3996,7 @@ const appearanceUI=(()=>{
   for(const k of ['layout','icons'])if(['classic','pro'].includes(raw[k]))p[k]=raw[k];
   if(['theme','teal'].includes(raw.iconColor))p.iconColor=raw.iconColor;
   if(cardNames.includes(raw.card))p.card=raw.card;
+  if(typeof raw.showDot==='boolean')p.showDot=raw.showDot;
   if(validLogo(raw.appLogo))p.appLogo=raw.appLogo;
   if(typeof raw.theme==='string')p.theme=getThemeDefinition(raw.theme).id;
   if(Number.isFinite(raw.ripple))p.ripple=normalizeRippleSize(raw.ripple);
@@ -3731,7 +4038,8 @@ const appearanceUI=(()=>{
   if(!id)return '';
   const cls=area==='top'?'ps-circle-btn':area==='bottom'?'bottom-tab pi-tab':'pro-action';
   const tag=area==='cards'?'b':'span';
-  return `<button type="button" class="${cls}" data-pi-go="${id}" title="${title(id)}" aria-label="${title(id)}">${icon(id,ink,id==='form'&&ink==='pro'?'new-report':'')}${area==='top'?'':`<${tag}>${title(id)}</${tag}>`}</button>`;
+  const glyph=icon(id,ink,id==='form'&&ink==='pro'?'new-report':'');
+  return `<button type="button" class="${cls}" data-pi-go="${id}" title="${title(id)}" aria-label="${title(id)}">${glyph}${area==='cards'?glyph:''}${area==='top'?'':`<${tag}>${title(id)}</${tag}>`}</button>`;
  }
  const last=new WeakMap();
  function replaceIfChanged(node,html){
@@ -3756,9 +4064,60 @@ const appearanceUI=(()=>{
    return `<div class="pg-stat" style="--amount:${fill}%"><span class="pg-glyph">${art}</span><strong class="pg-num">${vals[i]}</strong><span class="pg-lab">${label}</span><span class="pg-graph" aria-hidden="true">${units}</span></div>`;
   }).join('')}</div>`;
  }
+
+ function pcNetwork(){
+  const online=navigator.onLine!==false;
+  $('pcConnection').textContent=online?L('Online','លើបណ្ដាញ'):L('Offline','ក្រៅបណ្ដាញ');
+  $('pcConnection').classList.toggle('pc-offline',!online);
+ }
+ function syncAccount(p){
+  const label=(id,value)=>$(id).querySelector('span').textContent=value;
+  pcNetwork();
+  label('pcLanguage',L('Language','ភាសា'));
+  $('pcLanguageValue').textContent=L('English','ខ្មែរ');
+  label('pcInstall',L('Add to phone','បន្ថែមទៅទូរសព្ទ'));
+  label('pcCards',L('Card settings','ការកំណត់កាត'));
+  $('pcCardValue').textContent=cardTitle(p.card);
+  label('pcLogo',L('App logo','រូបសញ្ញាកម្មវិធី'));
+  $('pcLogoValue').textContent=logoLabel(p.appLogo);
+  for(const [id,area,title] of [
+   ['pcTop','top',L('Top menu','ម៉ឺនុយខាងលើ')],
+   ['pcBottom','bottom',L('Bottom navigation','ម៉ឺនុយខាងក្រោម')]
+  ]){
+   label(id,title);
+   $(id+'Switch').setAttribute('aria-checked',String(p[area].visible));
+   $(id+'Switch').setAttribute('aria-label',L('Show ','បង្ហាញ')+title);
+  }
+  label('pcScreen',L('Full screen','អេក្រង់ពេញ'));
+  label('pcDot',L('Show full-screen dot','បង្ហាញចំណុចអេក្រង់ពេញ'));
+  $('pcDot').setAttribute('aria-checked',String(p.showDot));
+  dot.hidden=!p.showDot;
+  dot.classList.toggle('pc-low',!p.bottom.visible);
+  updateScreen();
+ }
+ function changeShortcut(area){
+  if(!key||!user)return;
+  const next=copy(current);
+  if(area==='dot')next.showDot=!next.showDot;
+  else next[area].visible=!next[area].visible;
+  try{localStorage.setItem(key,JSON.stringify(next))}
+  catch{return proNotice('error',L('Could not save','មិនអាចរក្សាទុកបានទេ'),L('Allow site storage and try again.','សូមអនុញ្ញាតឱ្យផ្ទុកទិន្នន័យ រួចព្យាយាមម្ដងទៀត។'))}
+  current=next;apply();
+ }
+ window.addEventListener('online',pcNetwork);
+ window.addEventListener('offline',pcNetwork);
+ $('pcLanguage').onclick=toggleLanguage;
+ for(const [id,section] of [['pcBottom','bottom'],['pcTop','top'],['pcCards','cards'],['pcLogo','logo']]){
+  $(id).onclick=()=>setSettingsOpen(true,section);
+ }
+ $('pcTopSwitch').onclick=()=>changeShortcut('top');
+ $('pcBottomSwitch').onclick=()=>changeShortcut('bottom');
+ $('pcDot').onclick=()=>changeShortcut('dot');
+
  function refresh(){
   if(!key||!user)return;
   const p=current,head=p.top,foot=p.bottom;
+  syncAccount(p);
   root.dataset.piLayout=p.layout;root.dataset.piIcons=p.icons;
   top.dataset.piStyle=head.style;bottom.dataset.piStyle=foot.style;
   const tops=slots(p,'top'),bots=slots(p,'bottom'),cards=slots(p,'cards');
@@ -3990,10 +4349,10 @@ const appearanceUI=(()=>{
  function previewCard(){
   const hidden=summary.classList.contains('hidden');
   const church=hidden?L('Home','ទំព័រដើម'):$('homeChurchDisplay').textContent;
-  const role=hidden?L('Sample counts','ទិន្នន័យគំរូ'):$('homeRoleLabel').textContent+' '+$('homeRoleDisplay').textContent;
+  const role=hidden?safe(L("Sample counts","ទិន្នន័យគំរូ")):safe($("homeRoleLabel").textContent)+" <strong>"+safe($("homeRoleDisplay").textContent)+"</strong>";
   demo.innerHTML=`<div class="pg-head"><span id="piDemoTitle">${L('Home','ទំព័រដើម')} · ${cardTitle(draft.card)}</span>
     <button type="button" aria-label="${L('Close','បិទ')}">${icon('close-line','pro')}</button></div>
-   <div class="pg-sample"><article><h3>${safe(church)}</h3><p>${safe(role)}</p>${stats(draft,counts(true))}</article></div>
+   <div class="pg-sample"><article><h3>${safe(church)}</h3><p class="pc-sample-role">${role}</p>${stats(draft,counts(true))}</article></div>
    <div class="pg-actions"><button type="button">${L('Back to cards','ត្រឡប់ទៅកាត')}</button><button type="button" data-demo-save>${L('Save settings','រក្សាទុកការកំណត់')}</button></div>`;
   demo.showModal();
  }
@@ -4038,10 +4397,10 @@ const appearanceUI=(()=>{
    panel.querySelector(sel)?.focus({preventScroll:true});
   }
  }
- function begin(open){
+ function begin(open,section="style"){
   if(open&&!draft){
    returnFocus=document.activeElement;
-   resetGallery();logoFilter='all';logoEdited=false;draft=copy(current);tab='style';render(true);
+   resetGallery();logoFilter='all';logoEdited=false;draft=copy(current);tab=section;render(true);
   }else if(!open&&draft){
    if(demo.open)demo.close();
    draft=null;apply();
@@ -4101,7 +4460,7 @@ const appearanceUI=(()=>{
  function chooseLayout(value){
   draft.layout=draft.icons=draft.top.style=draft.bottom.style=value;
   draft.bottom.labels=value==='classic';
-  draft.card=value==='pro'?'compact':'classic';
+  draft.card=value==='pro'?'fold':'classic';
  }
  function restoreLogo(){
   draft.appLogo=defaultLogo;logoEdited=true;
@@ -4183,6 +4542,7 @@ async function uploadProfileImage(event){
 }
 
 onAuthStateChanged(auth,async u=>{
+  proDialogs.dismiss();
   appearanceUI.startLogoSession(u?.uid);
   $('piLogoNotice').textContent='';
   clearSubscriptions();
@@ -4234,7 +4594,7 @@ appearanceUI.load();
     $("loginScreen").classList.remove("hidden");
     sessionStorage.removeItem("prayinfoLoginRolePending");
     status($("loginStatus"),t("selectRoleFirst"));
-    alert(t("selectRoleFirst"));
+    await proNotice("warning",t("selectRegisteredRole"),t("selectRoleFirst"));
     finishBootProgress();
     try{await signOut(auth)}catch(e){console.warn("Sign out after missing role failed",e)}
     return;
@@ -4557,7 +4917,7 @@ function bindForm(){
     let n=$("participantSelect").value;
     let manuallyAdded=false;
     if(!n){
-      n=prompt("បញ្ចូលឈ្មោះថ្មី");
+      n=await proNames();
       if(n){
         n=n.trim();
         manuallyAdded=!!n && !availableMembers.includes(n);
@@ -4591,10 +4951,10 @@ function collect(){
 }
 async function saveCurrentEntry(){
   if(!canEditFormArea()){status($("formStatus"),"អ្នកអាចកែបានតែវាលស្មៅរបស់អ្នកប៉ុណ្ណោះ។");return false}
-  const d=collect();
+  const d=collect(),startingEntryId=currentEntryId,startingArea=selectedAreaId;
   if(!d.fieldArea||!d.currentDate){status($("formStatus"),"ជ្រើសវាលស្មៅ និងកាលបរិច្ឆេទ។");return false}
-  if(!String(d.offering||"").trim())alert("សូមបញ្ចូល ចំនួនដង្វាយ!");
-  const startingEntryId=currentEntryId;
+  if(!String(d.offering||"").trim()&&!await proConfirm(miText("Save without an offering?","រក្សាទុកដោយមិនបញ្ចូលដង្វាយ?"),miText("The offering amount is empty.","មិនទាន់បានបញ្ចូលចំនួនដង្វាយទេ។"),miText("Continue","បន្ត"),"warn","warning"))return false;
+  if(currentEntryId!==startingEntryId||selectedAreaId!==startingArea||!canEditFormArea())return false;
   let savedEntryId=startingEntryId;
   try{
     if(savedEntryId){
@@ -4651,9 +5011,10 @@ async function submitCurrentEntryToPastor(){
   }finally{if(button)button.disabled=false}
 }
 async function deleteEntryById(entryId){
-  const old=entries[entryId];
+  let old=entries[entryId];
   if(!entryId||!canDeleteEntryRecord(old))return false;
-  if(!confirm("Delete this form? You can restore it from Account → Recovery."))return false;
+  if(!await proConfirm(miText("Delete this form?","លុបរបាយនេះ?"),miText("You can restore it from Account → Recovery.","អ្នកអាចស្ដារវាឡើងវិញពី គណនី → ស្ដារឡើងវិញ។"),t("delete"))||!canDeleteEntryRecord(entries[entryId]))return false;
+  old=entries[entryId];
   const area=fieldAreas[old.fieldAreaId]||{};
   const backup={...old,deletedAt:Date.now(),deletedBy:user?.email||"",deletedByUid:user?.uid||"",deletedAreaOwnerUid:area.ownerUid||"",deletedAreaOwnerEmail:area.ownerEmail||"",deletedChurchId:old.churchId||area.churchId||""};
   try{
@@ -5096,7 +5457,7 @@ function fillPreviewPaper(container,e,{editing=false}={}){
     select.onchange=editing?()=>insertPreviewParticipant(select.value):null;
   };
   const addPreviewParticipant=async()=>{
-    const name=String(prompt("បញ្ចូលឈ្មោះថ្មី")||"").trim();
+    const name=await proNames();
     if(!name||participants.includes(name))return;
     const addButton=$p("#addParticipantBtn");
     if(addButton)addButton.disabled=true;
@@ -5485,7 +5846,9 @@ $("saveChurchBtn")?.addEventListener("click",async()=>{
 $("deleteChurchBtn")?.addEventListener("click",async()=>{
   if(!isAdmin()||!currentChurchId)return;
   if(Object.values(fieldAreas||{}).some(a=>a.churchId===currentChurchId)){status($("churchStatus"),"Move this church's areas before deleting.");return}
-  if(!confirm("Delete church?"))return;
+  const targetChurch=currentChurchId;
+  if(!await proConfirm(miText("Delete this church?","លុបពួកជំនុំនេះ?"),miText("This action cannot be undone.","មិនអាចស្ដារវិញបានទេ។"),t("delete")))return;
+  if(!isAdmin()||currentChurchId!==targetChurch||Object.values(fieldAreas||{}).some(a=>a.churchId===targetChurch))return;
   const removedChurch=pastorChurches[currentChurchId]||{};
   if(removedChurch.ownerEmail){
     const pastorPath=`allowedEmails/${emailKey(removedChurch.ownerEmail)}`;
@@ -5497,8 +5860,8 @@ $("deleteChurchBtn")?.addEventListener("click",async()=>{
     await set(ref(db,`allowedUsers/${removedChurch.ownerUid}/churchId`),"");
     await set(ref(db,`allowedUsers/${removedChurch.ownerUid}/fieldAreas`),null);
   }
-  await remove(ref(db,`pastorChurches/${currentChurchId}`));
-  delete pastorChurches[currentChurchId];currentChurchId=null;selectedChurchId="";renderChurchList();renderChurchManager();renderSwitchChurchList();queueRefreshAfterDataChange();$("deleteChurchBtn")?.classList.add("hidden");closeChurchWorkspace(false);status($("churchStatus"),"Deleted.",true);
+  await remove(ref(db,`pastorChurches/${targetChurch}`));
+  delete pastorChurches[targetChurch];currentChurchId=null;selectedChurchId="";renderChurchList();renderChurchManager();renderSwitchChurchList();queueRefreshAfterDataChange();$("deleteChurchBtn")?.classList.add("hidden");closeChurchWorkspace(false);status($("churchStatus"),"Deleted.",true);
 });
 // Both directories use the original member keys. Sorting a birthday card never changes its target.
 function miText(en,kh){return appLanguage==="kh"?kh:en}
@@ -5843,7 +6206,9 @@ function miEdit(id){
   if(!ctx)return;
   const form=$("miForm");
   const del=form.querySelector('[data-mi="delete"]');
-  if(del)del.onclick=()=>{if(confirm(miText("Remove this member?","លុបសមាជិកនេះ?")))miSave(ctx,null)};
+  if(del)del.onclick=async()=>{
+    if(await proConfirm(miText("Remove this member?","លុបសមាជិកនេះ?"),miText("The member will be removed from this area.","សមាជិកនេះនឹងត្រូវលុបចេញពីវាលស្មៅនេះ។"),t("delete"))&&miCurrent(ctx))miSave(ctx,null);
+  };
   form.onsubmit=e=>{
     e.preventDefault();if(ctx.busy)return;
     const name=$("miName").value.trim(),birthDay=$("miDay").value,birthMonth=$("miMonth").value;
@@ -5891,12 +6256,12 @@ function miViewer(id,which){
        ${active?`<span class="mi-tag">${miIcon("checkmark")}${miText("Profile photo","រូបប្រវត្តិរូប")}</span>`:miButton("primary",miText("Set as profile photo","ដាក់ជារូបប្រវត្តិរូប"),"account")}</div>`:""}`;
     const selected=viewer.querySelector('[aria-current="true"]');
     selected.focus({preventScroll:true});selected.scrollIntoView({block:"nearest",inline:"nearest"});
-    viewer.onclick=e=>{
+    viewer.onclick=async e=>{
       const b=e.target.closest("button");if(!b||ctx.busy||!miCurrent(ctx))return;
       if(b.dataset.index!=null){index=+b.dataset.index;display();return}
       if(!editable)return;
       if(b.dataset.mi==="primary")miSave(ctx,{photoURL:url,galleryURLs:urls});
-      if(b.dataset.mi==="remove"&&confirm(miText("Remove from this gallery? The file stays in Cloudinary.","លុបពីវិចិត្រសាលនេះ? ឯកសារនៅតែមានក្នុង Cloudinary។"))){
+      if(b.dataset.mi==="remove"&&await proConfirm(miText("Remove this photo?","លុបរូបថតនេះ?"),miText("It will leave the gallery. The file stays in Cloudinary.","រូបថតនឹងត្រូវលុបពីវិចិត្រសាល។ ឯកសារនៅតែមានក្នុង Cloudinary។"),miText("Remove","ដកចេញ"))&&miCurrent(ctx)){
         const keep=urls.filter(photo=>photo!==url);
         miSave(ctx,{photoURL:active?keep[0]||null:miPrimary(m),galleryURLs:keep.length?keep:null});
       }
@@ -5950,14 +6315,14 @@ function miUploadDialog(id){
 
 function renderAreaManager(){
   if(!(isAdmin()||isPastor())){if($("managerBox"))$("managerBox").textContent="";return;}
-  $("managerBox").innerHTML=`<div class="manager-card"><div class="grid2"><div><label class="light-label">វាលស្មៅ</label><input id="areaName" class="input-light"></div><div><label class="light-label">អ្នកគង្វាល</label><input id="areaPastor" class="input-light"></div><input id="areaOwnerUid" class="hidden" type="hidden"><input id="areaOwnerName" class="hidden" type="hidden"><div><label class="light-label">Owner Email</label><input id="areaOwnerEmail" class="input-light" placeholder="example@email.com"></div><div><label class="light-label">Owner Role</label><select id="areaOwnerRole" class="input-light"><option value="editor">Editor</option><option value="viewer">Viewer</option><option value="groupManager">Group Manager</option><option value="pastor">Pastor</option></select></div><div><label class="light-label">Church</label><input id="areaChurchDisplay" class="input-light" disabled></div><div><label class="light-label">Move Area To Church</label><div class="btn-row"><select id="areaMoveChurch" class="input-light"></select><button id="moveAreaChurchBtn" class="btn small primary" type="button">Move</button></div></div></div><div class="section area-members-section"><button id="toggleAreaMembersBtn" class="area-members-toggle" type="button"><span>Members</span><i class="ri-arrow-down-s-line"></i></button><div id="areaMembersPanel" class="area-members-panel hidden"><div class="btn-row area-members-tools"><button id="addMember" class="btn small primary" type="button">Add</button><button id="pasteMembers" class="btn small" type="button">Paste List</button></div><div id="membersBox"></div></div></div><pre id="preview" class="json-box">{}</pre></div>`;
+  $("managerBox").innerHTML=`<div class="manager-card"><div class="grid2"><div><label class="light-label">វាលស្មៅ</label><input id="areaName" class="input-light"></div><div><label class="light-label">អ្នកគង្វាល</label><input id="areaPastor" class="input-light"></div><input id="areaOwnerUid" class="hidden" type="hidden"><input id="areaOwnerName" class="hidden" type="hidden"><div><label class="light-label">Owner Email</label><input id="areaOwnerEmail" class="input-light" placeholder="example@email.com"></div><div><label class="light-label">Owner Role</label><select id="areaOwnerRole" class="input-light"><option value="editor">${t("editor")}</option><option value="viewer">Viewer</option><option value="groupManager">Group Manager</option><option value="pastor">Pastor</option></select></div><div><label class="light-label">Church</label><input id="areaChurchDisplay" class="input-light" disabled></div><div><label class="light-label">Move Area To Church</label><div class="btn-row"><select id="areaMoveChurch" class="input-light"></select><button id="moveAreaChurchBtn" class="btn small primary" type="button">Move</button></div></div></div><div class="section area-members-section"><button id="toggleAreaMembersBtn" class="area-members-toggle" type="button"><span>Members</span><i class="ri-arrow-down-s-line"></i></button><div id="areaMembersPanel" class="area-members-panel hidden"><div class="btn-row area-members-tools"><button id="addMember" class="btn small primary" type="button">Add</button><button id="pasteMembers" class="btn small" type="button">Paste List</button></div><div id="membersBox"></div></div></div><pre id="preview" class="json-box">{}</pre></div>`;
   renderAreaChurchControls();
   const pastorRoleOption=$("areaOwnerRole")?.querySelector('option[value="pastor"]');
   if(pastorRoleOption&&isPastor()&&!isAdmin()){pastorRoleOption.disabled=true;pastorRoleOption.title="Only Admin can assign the Pastor role"}
   setAreaMembersOpen(areaMembersOpen);
   $("toggleAreaMembersBtn").onclick=()=>setAreaMembersOpen(!areaMembersOpen);
   $("addMember").onclick=()=>addMemberRow("");
-  $("pasteMembers").onclick=()=>{let raw=prompt("Paste names, one per line");if(!raw)return;raw.split("\n").map(x=>x.trim()).filter(Boolean).forEach(name=>addMemberRow(name));preview()};
+  $("pasteMembers").onclick=async()=>{let raw=await proNames(true);if(!raw)return;raw.split("\n").map(x=>x.trim()).filter(Boolean).forEach(name=>addMemberRow(name));preview()};
   ["areaName","areaOwnerUid","areaOwnerEmail","areaOwnerRole"].forEach(id=>$(id).oninput=preview);$("areaPastor").oninput=()=>{$("areaOwnerName").value=$("areaPastor").value;preview()};
   preview();
   // Group Manager assignment is now in separate tab.
@@ -6009,7 +6374,7 @@ async function moveCurrentAreaToChurch(){
     status($("managerStatus"),`${movedAreaName} moved to ${churchName(churchId)}.`,true);
   }catch(e){status($("managerStatus"),`Move failed: ${e.message||String(e)}`)}
 }
-function addMemberRow(v,key=push(ref(db,"fieldAreas")).key){let data=miRecord(v);let row=document.createElement("div");row.className="member-row editing";row.dataset.memberKey=key;row.miOriginal=data;let input=document.createElement("input");input.className="input-light member-name mem";input.value=data.name||"";let birth=document.createElement("div");birth.className="birth-wrap";birth.innerHTML=`<i class="ri-cake-line"></i><input class="input-light birth-input birth-day" type="number" min="1" max="31" placeholder="Day"><select class="input-light birth-input birth-month-select birth-month">${monthOptions(memberBirthMonthNumber(data))}</select>`;birth.querySelector(".birth-day").value=data.birthDay||"";let button=document.createElement("button");button.type="button";button.className="member-remove editing";button.setAttribute("aria-label","Remove member");button.innerHTML=`<i class="ri-close-circle-line"></i>`;button.onclick=()=>{if(!confirm("Are you sure to delete?"))return;row.remove();preview()};input.oninput=preview;birth.querySelectorAll("input,select").forEach(i=>i.oninput=preview);row.append(input,birth,button);$("membersBox").appendChild(row)}
+function addMemberRow(v,key=push(ref(db,"fieldAreas")).key){let data=miRecord(v);let row=document.createElement("div");row.className="member-row editing";row.dataset.memberKey=key;row.miOriginal=data;let input=document.createElement("input");input.className="input-light member-name mem";input.value=data.name||"";let birth=document.createElement("div");birth.className="birth-wrap";birth.innerHTML=`<i class="ri-cake-line"></i><input class="input-light birth-input birth-day" type="number" min="1" max="31" placeholder="Day"><select class="input-light birth-input birth-month-select birth-month">${monthOptions(memberBirthMonthNumber(data))}</select>`;birth.querySelector(".birth-day").value=data.birthDay||"";let button=document.createElement("button");button.type="button";button.className="member-remove editing";button.setAttribute("aria-label","Remove member");button.innerHTML=`<i class="ri-close-circle-line"></i>`;button.onclick=async()=>{if(!await proConfirm(miText("Remove this row?","លុបជួរនេះ?"),input.value.trim(),miText("Remove","ដកចេញ")))return;row.remove();preview()};input.oninput=preview;birth.querySelectorAll("input,select").forEach(i=>i.oninput=preview);row.append(input,birth,button);$("membersBox").appendChild(row)}
 function collectArea(){
   const members=Object.create(null);
   document.querySelectorAll("#membersBox .member-row").forEach(row=>{
@@ -6212,7 +6577,9 @@ $("saveAreaBtn").onclick=async()=>{
     status($("managerStatus"),`Save failed: ${e.message||String(e)}`);
   }
 };
-$("deleteAreaBtn").onclick=async()=>{if(!(isAdmin()||isPastor())||!currentAreaId||!canEditArea(currentAreaId))return;if(confirm("Delete area?")){let areaId=currentAreaId;let ownerEmail=fieldAreas[areaId]?.ownerEmail||"";await removeAreaAccess(areaId,null,ownerEmail?[ownerEmail]:[]);await remove(ref(db,`fieldAreas/${areaId}`));currentAreaId=null;renderAreaManager();$("managerWorkspacePanel")?.classList.add("hidden");$("deleteAreaBtn").classList.add("hidden")}};
+$("deleteAreaBtn").onclick=async()=>{if(!(isAdmin()||isPastor())||!currentAreaId||!canEditArea(currentAreaId))return;const areaId=currentAreaId;
+  if(await proConfirm(miText("Delete this area?","លុបវាលស្មៅនេះ?"),miText("This will also remove access to the area.","សិទ្ធិចូលប្រើវាលស្មៅនេះក៏នឹងត្រូវដកចេញដែរ។"),t("delete"))&&areaId===currentAreaId&&(isAdmin()||isPastor())&&canEditArea(areaId)){
+    let ownerEmail=fieldAreas[areaId]?.ownerEmail||"";await removeAreaAccess(areaId,null,ownerEmail?[ownerEmail]:[]);await remove(ref(db,`fieldAreas/${areaId}`));currentAreaId=null;renderAreaManager();$("managerWorkspacePanel")?.classList.add("hidden");$("deleteAreaBtn").classList.add("hidden")}};
 
 
 /* ===== GM SYSTEM START - FIXED SAVE + REALTIME LOCK ===== */
@@ -6271,7 +6638,7 @@ function getGMCheckedData(uid){
 }
 async function saveGMUserData(uid,{silent=false}={}){
   if(!(isAdmin()||isPastor())){
-    if(!silent) alert("Church administrator only.");
+    if(!silent)await proNotice("warning",miText("Access restricted","ការចូលប្រើមានកំណត់"),miText("Only a church administrator can make this change.","មានតែអ្នកគ្រប់គ្រងពួកជំនុំប៉ុណ្ណោះដែលអាចកែប្រែបាន។"),"shield");
     return;
   }
   setGMStatus(uid,"Saving to Firebase...");
@@ -6298,13 +6665,7 @@ async function saveGMUserData(uid,{silent=false}={}){
       const areaName=fieldAreas[conflict.areaId]?.name||conflict.areaId;
       const ownerName=getGMDisplayName(conflict.ownerUid,conflict.owner);
       setGMStatus(uid,`Not saved: ${areaName} is already assigned to ${ownerName}.`);
-      if(!silent&&document.documentElement.dataset.piIcons==="pro"&&$("piWarning").showModal){
- const dialog=$("piWarning");
- dialog.querySelector("h3").textContent=appLanguage==="kh"?"តំបន់នេះបានកំណត់រួចហើយ":"Area already assigned";
- dialog.querySelector("p").textContent=areaName+"\n"+(appLanguage==="kh"?"ម្ចាស់":"Owner")+" · "+ownerName;
- dialog.querySelector("button").textContent=appLanguage==="kh"?"យល់ព្រម":"OK";
- dialog.showModal();
-}else if(!silent) alert(`⚠ Area already assigned:\n${areaName}\n\nOwner: ${ownerName}`);
+      if(!silent)await proNotice("warning",miText("Area already assigned","តំបន់នេះបានកំណត់រួចហើយ"),areaName+"\n"+t("owner")+" · "+ownerName);
       renderGMUsers();
       return;
     }
@@ -6355,7 +6716,7 @@ async function saveGMUserData(uid,{silent=false}={}){
     if(!verified){
       console.warn("GM save verification failed",{uid,wanted:data,saved:savedData,mirrorKeys});
       setGMStatus(uid,"Save failed: Firebase did not keep the selected areas.");
-      if(!silent) alert("Save failed: Firebase did not keep the selected areas. Please check Firebase rules / UID.");
+      if(!silent)await proNotice("error",miText("Areas not saved","មិនអាចរក្សាទុកវាលស្មៅបានទេ"),miText("Check the Firebase rules and user ID, then try again.","សូមពិនិត្យច្បាប់ Firebase និងលេខសម្គាល់អ្នកប្រើ រួចព្យាយាមម្ដងទៀត។"));
       return;
     }
 
@@ -6365,7 +6726,7 @@ async function saveGMUserData(uid,{silent=false}={}){
   }catch(e){
     console.error("GM save error",e);
     setGMStatus(uid,`Save failed: ${e.message||String(e)}`);
-    if(!silent) alert(e.message||String(e));
+    if(!silent)await proNotice("error",miText("Could not save changes","មិនអាចរក្សាទុកការកែប្រែបានទេ"),e.message||String(e));
   }
 }
 window.saveGMUser=saveGMUserData;
@@ -6532,10 +6893,11 @@ function renderStats(){
 }
 async function restoreDeletedEntry(entryId){
   if(!entryId)return false;
-  const old=deletedEntries[entryId];
+  let old=deletedEntries[entryId];
   if(!old){status($("accountRecoveryStatus"),"Deleted form backup not found.");return false}
   if(!canRecoverDeletedEntry(old)){status($("accountRecoveryStatus"),"You can restore only forms from your own area.");return false}
-  if(entries[entryId]&&!confirm("This form already exists. Restore and overwrite it?"))return false;
+  if(entries[entryId]&&(!await proConfirm(miText("Replace this form?","ជំនួសរបាយនេះ?"),miText("Restoring the backup will overwrite the current form.","ការស្ដារឯកសារបម្រុងនឹងជំនួសរបាយបច្ចុប្បន្ន។"),miText("Restore","ស្ដារឡើងវិញ"),"recovery","warning")||!canRecoverDeletedEntry(deletedEntries[entryId])))return false;
+  old=deletedEntries[entryId];
   const restored={...old,restoredAt:Date.now(),restoredBy:user?.email||""};
   delete restored.deletedAt;
   delete restored.deletedBy;
@@ -6633,24 +6995,21 @@ renderAreaManager();
 
   document.addEventListener("pointerdown",createRipple,{capture:true,passive:true});
 })();
-</script>
-
-<script>
-(function(){
+;(function(){
   async function clearActivityLogs(){
     if(!(window.prayInfoIsAdmin && window.prayInfoIsAdmin())){
-      alert("Admin only.");
+      await proNotice("warning",miText("Access restricted","ការចូលប្រើមានកំណត់"),miText("Only an administrator can clear activity.","មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលអាចលុបសកម្មភាពបាន។"),"shield");
       return;
     }
 
-    const ok = confirm("Clear all activity logs? This will delete auditLogs from Firebase.");
-    if(!ok) return;
+    const ok=await proConfirm(miText("Clear all activity?","លុបសកម្មភាពទាំងអស់?"),miText("This permanently deletes the activity history for everyone.","ប្រវត្តិសកម្មភាពរបស់អ្នកទាំងអស់នឹងត្រូវលុបជាអចិន្ត្រៃយ៍។"),miText("Clear all","លុបទាំងអស់"));
+    if(!ok||!window.prayInfoIsAdmin?.())return;
 
     try{
       if(window.db && window.ref && window.remove){
         await window.remove(window.ref(window.db, "auditLogs"));
       }else{
-        alert("Firebase database is not available.");
+        await proNotice("error",miText("Could not clear activity","មិនអាចលុបសកម្មភាពបានទេ"),miText("The database is unavailable. Try again later.","មិនអាចភ្ជាប់មូលដ្ឋានទិន្នន័យបានទេ។ សូមព្យាយាមម្ដងទៀត។"));
         return;
       }
 
@@ -6666,9 +7025,9 @@ renderAreaManager();
       const statLogs = document.getElementById("statLogs");
       if(statLogs) statLogs.textContent = "0";
 
-      alert("Activity cleared successfully.");
+      await proNotice("success",miText("Activity cleared","បានលុបសកម្មភាព"),miText("All activity records have been deleted.","កំណត់ត្រាសកម្មភាពទាំងអស់ត្រូវបានលុប។"));
     }catch(err){
-      alert("Clear activity error: " + (err.message || err));
+      await proNotice("error",miText("Could not clear activity","មិនអាចលុបសកម្មភាពបានទេ"),String(err.message||err));
     }
   }
 
