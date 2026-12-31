@@ -1897,6 +1897,81 @@ body:has(#proDialog[open]){overflow:hidden}
 #proDialog #pdBadge[data-art="ok"]{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%20color=%22%230cb7bf%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22shortcut-ink%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23006c52%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2308aa76%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx=%2216%22%20cy=%2216%22%20r=%2214%22%20fill=%22url(%23shortcut-ink)%22/%3E%3Cpath%20d=%22M9%2016L14%2021L23%2011%22%20fill=%22none%22%20stroke=%22white%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20stroke-width=%223%22/%3E%3C/svg%3E")}
 #proDialog #pdBadge[data-art="warn"]{--pi-art:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%20color=%22%230cb7bf%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22shortcut-ink%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20stop-color=%22%23b05403%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e99413%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill=%22url(%23shortcut-ink)%22%20fill-rule=%22evenodd%22%20d=%22M13%204Q16%20-1%2019%204L31%2026Q32%2030%2028%2030H4Q0%2030%201%2026Z%22/%3E%3Cpath%20d=%22M16%2011V19%22%20fill=%22none%22%20stroke=%22white%22%20stroke-linejoin=%22round%22%20stroke-linecap=%22round%22%20stroke-width=%223%22/%3E%3Ccircle%20cx=%2216%22%20cy=%2224%22%20r=%221.6%22%20fill=%22white%22/%3E%3C/svg%3E")}
 </style>
+<style id="home-order-ui">
+/* Home layout editing. Keep the original card layout outside the editor. */
+#phStack>.ph-part{display:contents}
+#phStack{position:relative}
+#phStack,#phTools{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#phStack .pro-action:active{transform:none!important}
+#phStack img{-webkit-user-drag:none}
+#phStack .ph-grip,#phTools[hidden],#phStack>.ph-part[hidden],
+#phStack .pro-pill-row:not(:has(>.pro-pill:not(.hidden))){display:none!important}
+#phStart:not(:focus),#phAnnounce{
+ position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0
+}
+#phStart:focus{display:block;padding:10px 16px;margin:8px auto;border-radius:13px;color:var(--ps-text);background:var(--ps-surface)}
+#phStack:is(.ph-sorted,.ph-editing){
+ display:flex;flex-direction:column;gap:13px;min-width:0;overflow-anchor:none
+}
+#app #phStack:is(.ph-sorted,.ph-editing) .ph-part>:first-child{margin:0!important;min-width:0}
+#app #phStack:is(.ph-sorted,.ph-editing) .pro-pill-row{border:0;padding:2px 0}
+#app #phStack:is(.ph-sorted,.ph-editing) .pro-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#app #phStack .ph-part[data-part=reports]>.pro-home-section-title{line-height:1.45}
+#phStack.ph-editing{padding:3px 0 calc(82px + env(safe-area-inset-bottom))}
+#app #phStack.ph-editing>.ph-part{
+ display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;
+ position:relative;gap:7px;min-height:46px;scroll-margin-block:100px 165px
+}
+#app #phStack.ph-editing .ph-grip{
+ align-self:stretch;display:grid!important;place-items:center;border-radius:14px;
+ color:white;border:0;min-height:46px;touch-action:none;cursor:grab;padding:0;
+ background:transparent;-webkit-tap-highlight-color:transparent
+}
+#phStack .ph-grip::before{
+ content:"";display:block;width:34px;height:42px;border-radius:12px;
+ background:radial-gradient(circle,currentColor 1.8px,transparent 2.2px) left top / 8px 8px repeat content-box,#ffffff21;
+ padding:9px;box-sizing:border-box;box-shadow:inset 0 0 0 1px #ffffff3b
+}
+#app #phStack .ph-grip[aria-pressed=true]::before{
+ background:radial-gradient(circle,var(--ps-primary-strong) 1.8px,transparent 2.2px) left top / 8px 8px repeat content-box,var(--ps-surface);
+ box-shadow:0 2px 12px #00253638
+}
+#app #phStack .ph-grip:focus-visible{outline:2px solid white;outline-offset:-1px}
+#app #phStack .ph-lift{z-index:5;filter:drop-shadow(0 9px 12px #00182070);will-change:transform}
+#app #phStack .ph-lift .ph-grip{cursor:grabbing}
+#app #phStack.ph-dragging>.ph-part:not(.ph-lift){opacity:.63}
+#app #phStack.ph-editing .pro-balance-card{padding-inline:12px}
+#app #phStack.ph-editing .pro-action{min-width:0;padding-inline:12px!important}
+#app #phStack.ph-editing .pro-action b{overflow-wrap:anywhere}
+#phTools{
+ box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 42px 42px minmax(0,1fr);align-items:center;gap:5px;
+ position:fixed;z-index:61;bottom:calc(81px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ width:min(calc(100% - 24px),390px);padding:7px;background:var(--ps-surface);border-radius:19px;
+ box-shadow:0 7px 32px #001d325c,0 0 0 1px var(--ps-line)
+}
+#phTools.ph-low{bottom:calc(12px + env(safe-area-inset-bottom))}
+#phTools button,#piPanel #phReset{
+ display:flex;align-items:center;justify-content:center;gap:6px;border:0;min-height:42px;
+ padding:4px;border-radius:13px;background:var(--ps-control);color:var(--ps-control-text);
+ font:inherit;line-height:1.4;font-size:14px;font-weight:700;cursor:pointer
+}
+#phTools button>i,#piPanel #phReset i{font-size:19px;line-height:1}
+#phTools #phDone{background:#007a8c;color:white}
+#phTools #phCancel{background:transparent;color:var(--ps-text)}
+#phTools button:disabled,#piPanel #phReset:disabled{opacity:.42;cursor:default}
+#phTools button:focus-visible,#piPanel #phReset:focus-visible{outline:2px solid var(--ps-primary-strong);outline-offset:1px}
+#piPanel #phReset{width:100%;font-size:13px}
+#app.ph-ordering :is(#pcFloating,#piQuickWrap){display:none!important}
+@media(prefers-reduced-motion:no-preference){
+ #phStack.ph-editing .ph-part:not(.ph-lift) :is(.pro-balance-card,.pro-action,.home-area-card,.pro-pill,.pro-home-section-title){
+  animation:phWiggle .24s ease-in-out infinite alternate;transform-origin:50% 60%
+ }
+ #phStack.ph-editing .ph-part:not(.ph-lift) :is(.pro-action,.home-area-card,.pro-pill):nth-child(even){animation-delay:-.24s}
+ #phStack.ph-editing .ph-part:not(.ph-lift) :is(.pro-balance-card,.pro-home-section-title){--ph-tilt:.38deg}
+ @keyframes phWiggle{from{transform:rotate(calc(-1 * var(--ph-tilt,.73deg)))}to{transform:rotate(var(--ph-tilt,.73deg))}}
+}
+@media print{#phTools,#phStart,#app #phStack.ph-editing .ph-grip{display:none!important}}
+</style>
 </head>
 <body>
 <div id="bootProgress" class="boot-progress" role="progressbar" aria-label="Loading Prayinfo Pro" aria-valuetext="Loading"></div>
@@ -1965,6 +2040,9 @@ body:has(#proDialog[open]){overflow:hidden}
 
   <section id="pageHome" class="page active">
     <div class="pro-home-head"><div class="pro-kicker">Prayinfo Pro</div><h1 id="homeGreeting">Welcome</h1><p id="homeChurch">Prayer reports, members and church management in one place.</p></div>
+    <button id="phStart" type="button">Reorder Home</button>
+    <div id="phStack">
+      <div class="ph-part" data-part="summary">
     <div class="pro-balance-card">
       <div class="pro-balance-top">
         <div id="homeChurchSwitcher" class="pro-balance-church-switcher">
@@ -1983,6 +2061,9 @@ body:has(#proDialog[open]){overflow:hidden}
 <div id="piStats"></div>
       </div>
     </div>
+        <button type="button" class="ph-grip" aria-pressed="false" aria-keyshortcuts="ArrowUp ArrowDown Home End"></button>
+      </div>
+      <div class="ph-part" data-part="shortcuts">
     <div class="pro-grid">
       <button class="pro-action" data-go="formList"><i class="ri-file-list-3-line"></i><i aria-hidden="true" class="ri-file-list-3-line"></i><b>Forms</b><span>Create, edit and print prayer reports.</span></button>
       <button class="pro-action" data-go="members"><i class="ri-group-line"></i><i aria-hidden="true" class="ri-group-line"></i><b>Members</b><span>View and manage members by area.</span></button>
@@ -1990,14 +2071,23 @@ body:has(#proDialog[open]){overflow:hidden}
       <button class="pro-action admin-only" data-go="manager"><i class="ri-settings-3-line"></i><i aria-hidden="true" class="ri-settings-3-line"></i><b>Manage</b><span>Areas, users and church settings.</span></button>
 <div id="piGrid"></div>
     </div>
+        <button type="button" class="ph-grip" aria-pressed="false" aria-keyshortcuts="ArrowUp ArrowDown Home End"></button>
+      </div>
+      <div class="ph-part" data-part="areas">
     <div id="homeAreaCarouselSection" class="home-area-carousel-section hidden">
       <div class="home-area-carousel-title">Areas</div>
       <div id="homeAreaCarousel" class="home-area-carousel"></div>
     </div>
+        <button type="button" class="ph-grip" aria-pressed="false" aria-keyshortcuts="ArrowUp ArrowDown Home End"></button>
+      </div>
+      <div class="ph-part" data-part="members">
     <div id="homeEditorMemberCarouselSection" class="home-area-carousel-section editor-member-carousel-section hidden">
       <div class="home-area-carousel-title">Members</div>
       <div id="homeEditorMemberCarousel" class="home-area-carousel"></div>
     </div>
+        <button type="button" class="ph-grip" aria-pressed="false" aria-keyshortcuts="ArrowUp ArrowDown Home End"></button>
+      </div>
+      <div class="ph-part" data-part="quick">
     <div class="pro-pill-row">
       <button id="homeSwitchChurchBtn" class="pro-pill" type="button"><i class="ri-arrow-left-right-line"></i><span>Switch Church</span></button>
       <button class="pro-pill" data-go="pastor"><i class="ri-user-heart-line"></i><span>Pastor</span></button>
@@ -2005,7 +2095,20 @@ body:has(#proDialog[open]){overflow:hidden}
       <button id="homeGroupManagersBtn" class="pro-pill" data-go="groupManagers"><i class="ri-shield-user-line"></i><span>Group Managers</span></button>
       <button class="pro-pill" data-go="manageChurch"><i class="ri-community-line"></i><span>Church</span></button>
     </div>
+        <button type="button" class="ph-grip" aria-pressed="false" aria-keyshortcuts="ArrowUp ArrowDown Home End"></button>
+      </div>
+      <div class="ph-part" data-part="reports">
     <div class="pro-home-section-title">Reports & Management</div>
+        <button type="button" class="ph-grip" aria-pressed="false" aria-keyshortcuts="ArrowUp ArrowDown Home End"></button>
+      </div>
+    </div>
+    <div id="phTools" role="group" hidden>
+      <button type="button" id="phCancel">Cancel</button>
+      <button type="button" id="phUp"><i data-art="up" data-pi-ink="pro" aria-hidden="true"></i></button>
+      <button type="button" id="phDown"><i data-art="down" data-pi-ink="pro" aria-hidden="true"></i></button>
+      <button type="button" id="phDone">Done</button>
+      <span id="phAnnounce" role="status" aria-live="polite"></span>
+    </div>
   </section>
 
   <section id="pageFormList" class="page">
@@ -3650,6 +3753,7 @@ function updatePostSermonHeader(){
 let profileHeaderScrollQueued=false;
 function setProfileHeaderCompact(compact){document.querySelector(".ps-topbar")?.classList.toggle("profile-compact",!!compact)}
 function syncProfileHeaderWithScroll(){
+  if($('app').classList.contains('ph-ordering'))return;
   profileHeaderScrollQueued=false;
   const header=document.querySelector(".ps-topbar");
   if(!header)return;
@@ -3950,8 +4054,10 @@ const appearanceUI=(()=>{
  const cardLabels=new Map(catalog.flatMap(([,items])=>items.map(item=>[item[0],item])));
  const cardNames=Array.from(cardLabels.keys());
  const defaultTheme=appTheme,defaultRipple=rippleSize;
+ const homeIds=["summary","shortcuts","areas","members","quick","reports"];
  const defaults=()=>({
   layout:'pro',icons:'pro',iconColor:'theme',card:'fold',showDot:true,appLogo:defaultLogo,
+  homeOrder:homeIds.slice(),
   top:{style:'pro',visible:true,photo:true,logo:true,name:false,language:true,badge:true,role:true,scroll:'none',slots:['home','activity','formList'],enabled:[true,true,true]},
   bottom:{style:'pro',visible:true,labels:false,scroll:'none',slots:['home','members','form','manager','account']},
   cards:{slots:['formList','members','dashboard','manager']},
@@ -3997,6 +4103,10 @@ const appearanceUI=(()=>{
   if(['theme','teal'].includes(raw.iconColor))p.iconColor=raw.iconColor;
   if(cardNames.includes(raw.card))p.card=raw.card;
   if(typeof raw.showDot==='boolean')p.showDot=raw.showDot;
+  if(Array.isArray(raw.homeOrder)){
+   const known=raw.homeOrder.filter(id=>homeIds.includes(id));
+   p.homeOrder=[...new Set([...known,...homeIds])];
+  }
   if(validLogo(raw.appLogo))p.appLogo=raw.appLogo;
   if(typeof raw.theme==='string')p.theme=getThemeDefinition(raw.theme).id;
   if(Number.isFinite(raw.ripple))p.ripple=normalizeRippleSize(raw.ripple);
@@ -4114,10 +4224,264 @@ const appearanceUI=(()=>{
  $('pcBottomSwitch').onclick=()=>changeShortcut('bottom');
  $('pcDot').onclick=()=>changeShortcut('dot');
 
+
+ // Move the original groups, never clones. Save only section IDs with the user's appearance preferences.
+ const homeLayout=(()=>{
+  const page=$('pageHome'),stack=$('phStack'),tools=$('phTools'),start=$('phStart');
+  const parts=new Map(Array.from(stack.children,row=>[row.dataset.part,row]));
+  const grip=id=>parts.get(id).lastElementChild;
+  const shown=id=>!parts.get(id).hidden;
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const tweens=new Map();
+  let hold=null,edit=null,drag=null,blockClick=false;
+  const labels=()=>({
+   summary:L('Summary','សង្ខេប'),shortcuts:L('Shortcuts','ផ្លូវកាត់'),
+   areas:t('areas'),members:t('members'),quick:L('Quick actions','សកម្មភាពរហ័ស'),reports:t('reportsManagement')
+  });
+  function translate(){
+   const name=L('Reorder Home','រៀបលំដាប់ទំព័រដើម');
+   start.textContent=name;
+   tools.setAttribute('aria-label',name);
+   $('phCancel').textContent=L('Cancel','បោះបង់');
+   $('phDone').textContent=L('Done','រួចរាល់');
+   $('phUp').setAttribute('aria-label',L('Move up','រំកិលឡើង'));
+   $('phDown').setAttribute('aria-label',L('Move down','រំកិលចុះ'));
+   const names=labels();
+   for(const id of homeIds){
+    const title=L('Move ','រំកិល')+names[id];
+    grip(id).title=title;
+    grip(id).setAttribute('aria-label',title);
+   }
+  }
+  function stopTween(row){
+   tweens.get(row)?.cancel();
+   tweens.delete(row);
+  }
+  function place(order,animate=false){
+   const before=new Map();
+   if(animate&&!motion.matches){
+    for(const [id,row] of parts)if(shown(id)&&id!==drag?.id)before.set(row,row.getBoundingClientRect().top);
+   }
+   for(const [i,id] of order.entries()){
+    const row=parts.get(id);
+    if(stack.children[i]!==row)stack.insertBefore(row,stack.children[i]);
+   }
+   stack.classList.toggle('ph-sorted',!same(order,homeIds));
+   for(const [row,previousTop] of before){
+    stopTween(row);
+    const dy=previousTop-row.getBoundingClientRect().top;
+    if(dy&&row.animate)tweens.set(row,row.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:170,easing:'ease-out'}));
+   }
+  }
+  function select(id,focus=false){
+   const visible=edit.order.filter(shown),pos=visible.indexOf(id);
+   if(pos<0)return;
+   edit.selected=id;
+   for(const k of homeIds)grip(k).setAttribute('aria-pressed',String(k===id));
+   $('phUp').disabled=pos===0;
+   $('phDown').disabled=pos===visible.length-1;
+   $('phAnnounce').textContent=labels()[id]+` · ${pos+1} / ${visible.length}`;
+   if(focus)grip(id).focus({preventScroll:true});
+  }
+  function moveTo(index,keyboard=false){
+   const visible=edit.order.filter(shown),id=edit.selected,from=visible.indexOf(id);
+   if(from<0||index===from||index<0||index>=visible.length)return;
+   visible.splice(from,1);visible.splice(index,0,id);
+   // Inaccessible sections keep their slots if the user later changes roles.
+   let next=0;
+   edit.order=edit.order.map(old=>shown(old)?visible[next++]:old);
+   place(edit.order,true);
+   select(id,keyboard);
+   if(!drag)parts.get(id).scrollIntoView({block:'nearest',behavior:motion.matches?'instant':'smooth'});
+  }
+  function nudge(amount,keyboard=false){
+   if(edit&&!drag)moveTo(edit.order.filter(shown).indexOf(edit.selected)+amount,keyboard);
+  }
+  function eligible(){
+   return key&&user&&dataHydrated&&!draft&&!settingsOpen&&page.classList.contains('active')&&!page.classList.contains('home-loading')&&
+    !$('app').classList.contains('hidden')&&!document.hidden&&!document.querySelector('dialog[open],.editor-forms-overlay:not(.hidden),.form-list-preview-overlay:not(.hidden),.account-modal-overlay:not(.hidden)');
+  }
+  function beginOrder(id,keyboard=false){
+   if(edit||!eligible())return;
+   churchSwipeStartX=null;
+   $('notificationPopover').classList.add('hidden');$('piQuick').hidden=true;
+   reveal();
+   edit={key,order:current.homeOrder.slice(),origin:document.activeElement};
+   for(const [name,row] of parts){
+    const group=row.firstElementChild;
+    row.hidden=group.classList.contains('hidden')||(name==='quick'&&!group.querySelector('.pro-pill:not(.hidden)'));
+    group.inert=true;
+   }
+   top.inert=bottom.inert=true;
+   $('app').classList.add('ph-ordering');
+   stack.classList.add('ph-editing');
+   tools.classList.toggle('ph-low',!current.bottom.visible);
+   start.hidden=true;tools.hidden=false;
+   const active=id&&shown(id)?id:edit.order.find(shown);
+   select(active,keyboard);
+   parts.get(active).scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+  function cancelHold(){
+   if(hold)clearTimeout(hold.timer);
+   hold=null;
+  }
+  function finish(save=false){
+   cancelHold();
+   if(!edit)return;
+   endDrag(false);
+   if(save&&key&&key===edit.key&&user){
+    const next={...current,homeOrder:edit.order.slice()};
+    try{localStorage.setItem(key,JSON.stringify(next))}
+    catch{
+     proNotice('error',L('Could not save the layout','មិនអាចរក្សាទុកប្លង់បានទេ'),L('Allow site storage and try again.','សូមអនុញ្ញាតឱ្យផ្ទុកទិន្នន័យ រួចព្យាយាមម្ដងទៀត។'));
+     return;
+    }
+    current=next;
+   }
+   const {origin,selected}=edit;
+   edit=null;
+   stack.classList.remove('ph-editing');
+   for(const row of parts.values()){
+    stopTween(row);row.hidden=false;row.firstElementChild.inert=false;
+   }
+   top.inert=bottom.inert=false;
+   start.hidden=false;tools.hidden=true;
+   $('phAnnounce').textContent='';
+   $('app').classList.remove('ph-ordering');
+   place(current.homeOrder);
+   if(origin?.isConnected&&page.classList.contains('active'))origin.focus({preventScroll:true});
+   if(save)parts.get(selected).scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+  // Use the stable parent for pointer capture so moving a row never breaks the drag.
+  function beginDrag(e,part){
+   e.preventDefault();
+   const id=part.dataset.part;
+   stopTween(part);select(id);
+   const rect=part.getBoundingClientRect();
+   drag={id,row:part,pointer:e.pointerId,start:e.clientY,y:e.clientY,grab:e.clientY-rect.top,
+    original:edit.order.slice(),moving:false,frame:0};
+   try{stack.setPointerCapture(e.pointerId)}catch{ /* Window pointer listeners also track the drag. */ }
+  }
+  function positionDrag(){
+   const {id,row,y,grab}=drag;
+   const topY=stack.getBoundingClientRect().top;
+   const target=y-grab-topY;
+   const visible=edit.order.filter(shown);
+   const from=visible.indexOf(id);
+   const centre=target+row.offsetHeight/2;
+   let to=from;
+   const middle=name=>{
+    const item=parts.get(name);
+    return item.offsetTop+item.offsetHeight/2;
+   };
+   while(to>0&&centre<middle(visible[to-1]))to--;
+   while(to<visible.length-1&&centre>middle(visible[to+1]))to++;
+   if(to!==from)moveTo(to);
+   const clamped=Math.max(0,Math.min(target,stack.clientHeight-row.offsetHeight));
+   row.style.transform=`translateY(${clamped-row.offsetTop}px)`;
+  }
+  function frame(){
+   if(!drag)return;
+   drag.frame=0;
+   const high=Math.max(0,top.getBoundingClientRect().bottom)+42;
+   const low=tools.getBoundingClientRect().top-42;
+   const speed=drag.y<high?Math.max(-13,(drag.y-high)/3):drag.y>low?Math.min(13,(drag.y-low)/3):0;
+   const prev=window.scrollY;
+   if(speed)window.scrollBy({top:speed,behavior:'instant'});
+   positionDrag();
+   if(prev!==window.scrollY)drag.frame=requestAnimationFrame(frame);
+  }
+  function endDrag(revert){
+   if(!drag)return;
+   const {pointer,row,frame:pending,original,moving,id}=drag;
+   drag=null;
+   cancelAnimationFrame(pending);
+   if(stack.hasPointerCapture?.(pointer))stack.releasePointerCapture(pointer);
+   const y=row.getBoundingClientRect().top;
+   row.style.removeProperty('transform');
+   row.classList.remove('ph-lift');stack.classList.remove('ph-dragging');
+   if(revert){edit.order=original;place(original);select(id)}
+   if(moving&&!motion.matches&&row.animate){
+    const dy=y-row.getBoundingClientRect().top;
+    tweens.set(row,row.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:165,easing:'ease-out'}));
+   }
+  }
+  function down(e){
+   cancelHold();
+   if(!e.isPrimary||e.button!==0){if(drag)endDrag(true);return}
+   blockClick=false;
+   const part=e.target.closest('#phStack>.ph-part');
+   if(!part||part.hidden)return;
+   if(edit){
+    if(!drag&&e.target.closest('.ph-grip'))beginDrag(e,part);
+    return;
+   }
+   if(!eligible())return;
+   hold={pointer:e.pointerId,x:e.clientX,y:e.clientY,timer:setTimeout(()=>{
+    hold=null;
+    if(!eligible()||!part.firstElementChild.getClientRects().length)return;
+    blockClick=true;
+    beginOrder(part.dataset.part);
+   },5000)};
+  }
+  function move(e){
+   if(hold&&hold.pointer===e.pointerId&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10)cancelHold();
+   if(!drag||drag.pointer!==e.pointerId)return;
+   drag.y=e.clientY;
+   if(!drag.moving){
+    if(Math.abs(drag.y-drag.start)<4)return;
+    drag.moving=true;drag.row.classList.add('ph-lift');stack.classList.add('ph-dragging');
+   }
+   if(!drag.frame)drag.frame=requestAnimationFrame(frame);
+  }
+  function up(e){
+   if(hold?.pointer===e.pointerId)cancelHold();
+   if(!drag||drag.pointer!==e.pointerId)return;
+   if(drag.moving){drag.y=e.clientY;positionDrag()}
+   endDrag(false);
+  }
+  function interrupt(){cancelHold();endDrag(true)}
+  document.addEventListener('pointerdown',down,true);
+  window.addEventListener('pointermove',move,{capture:true,passive:true});
+  window.addEventListener('pointerup',up,true);
+  window.addEventListener('pointercancel',interrupt,true);
+  window.addEventListener('blur',interrupt);
+  window.addEventListener('pagehide',()=>finish());
+  document.addEventListener('visibilitychange',interrupt);
+  document.addEventListener('scroll',cancelHold,{capture:true,passive:true});
+  stack.addEventListener('lostpointercapture',e=>{if(e.target===stack&&drag?.pointer===e.pointerId)endDrag(true)});
+  stack.addEventListener('contextmenu',e=>{if(hold||edit)e.preventDefault()});
+  stack.addEventListener('dragstart',e=>e.preventDefault());
+  document.addEventListener('click',e=>{
+   if((blockClick&&e.detail!==0)||(edit&&stack.contains(e.target)&&!e.target.closest('.ph-grip'))){
+    e.preventDefault();e.stopImmediatePropagation();
+   }
+  },true);
+  stack.addEventListener('click',e=>{
+   if(edit&&e.target.closest('.ph-grip'))select(e.target.closest('.ph-part').dataset.part);
+  });
+  document.addEventListener('keydown',e=>{
+   cancelHold();blockClick=false;
+   if(!edit||document.querySelector('dialog[open]'))return;
+   if(e.key==='Escape'){e.preventDefault();finish();return}
+   if(!e.target.closest?.('.ph-grip')||!['ArrowUp','ArrowDown','Home','End'].includes(e.key)||drag)return;
+   e.preventDefault();select(e.target.closest('.ph-part').dataset.part);
+   if(e.key==='Home'||e.key==='End')moveTo(e.key==='Home'?0:edit.order.filter(shown).length-1,true);
+   else nudge(e.key==='ArrowUp'?-1:1,true);
+  });
+  start.onclick=()=>beginOrder(null,true);
+  $('phCancel').onclick=()=>finish();
+  $('phDone').onclick=()=>finish(true);
+  $('phUp').onclick=()=>nudge(-1);
+  $('phDown').onclick=()=>nudge(1);
+  return {cancel:()=>finish(),busy:()=>!!edit,translate,apply:()=>{if(!edit)place(current.homeOrder)}};
+ })();
+
  function refresh(){
   if(!key||!user)return;
   const p=current,head=p.top,foot=p.bottom;
   syncAccount(p);
+  homeLayout.translate();
   root.dataset.piLayout=p.layout;root.dataset.piIcons=p.icons;
   top.dataset.piStyle=head.style;bottom.dataset.piStyle=foot.style;
   const tops=slots(p,'top'),bots=slots(p,'bottom'),cards=slots(p,'cards');
@@ -4173,6 +4537,7 @@ const appearanceUI=(()=>{
  }
  function active(){
   const page=pageId();
+  if(page!=='home')homeLayout.cancel();
   document.querySelectorAll('.pi-tab,.ps-top-actions [data-pi-page]').forEach(el=>{
    const selected=(el.dataset.piGo||el.dataset.piPage)===page;
    el.classList.toggle('pi-current',selected&&(el.classList.contains('pi-tab')||top.dataset.piStyle==='pro'));
@@ -4184,7 +4549,7 @@ const appearanceUI=(()=>{
   for(const [k,el] of Object.entries(barNodes)){clearTimeout(timers[k]);el.classList.remove('pi-away')}
  }
  function scroll(e){
-  if(!key||settingsOpen||!$('notificationPopover').classList.contains('hidden')||document.body.classList.contains('paper-fullscreen'))return;
+  if(!key||homeLayout.busy()||settingsOpen||!$('notificationPopover').classList.contains('hidden')||document.body.classList.contains('paper-fullscreen'))return;
   if(e.target!==document&&!e.target.matches?.('#pageMembers,#memberAreaList,.member-area-browser,#memberWorkspacePanel,.page.active'))return;
   for(const [k,el] of Object.entries(barNodes)){
    const bar=current[k];
@@ -4211,9 +4576,11 @@ const appearanceUI=(()=>{
  function apply(){
   if(appTheme!==current.theme)setAppTheme(current.theme,false);
   if(rippleSize!==current.ripple)setRippleSize(current.ripple,false);
+  homeLayout.apply();
   displayLogo(current.appLogo);colorIcons();reveal();refresh();
  }
  function load(){
+  homeLayout.cancel();
   if(demo.open)demo.close();
   draft=null;key=user?.uid?'prayinfo3:appearance:v1:'+user.uid:'';
   let raw;
@@ -4258,7 +4625,10 @@ const appearanceUI=(()=>{
    heading(L('Interface','ផ្ទៃកម្មវិធី'))+segment('layout',p.layout)+
    heading(L('Icons','រូបតំណាង'))+segment('icons',p.icons,[['classic',classic()],['pro',L('Two-tone','ពីរពណ៌')]])+
    heading(L('Icon color','ពណ៌រូបតំណាង'))+segment('iconColor',p.iconColor,[['teal',L('Original Teal','ខៀវបៃតងដើម')],['theme',L('Follow Theme','តាមពណ៌រចនា')]])+
-   `<p>${L('New Pro starts with compact cards and two-tone icons. Customize each tab before saving.','Pro ថ្មីប្រើកាតតូច និងរូបតំណាងពីរពណ៌។ កំណត់ផ្ទាំងនីមួយៗមុនរក្សាទុក។')}</p>`;
+   `<p>${L('New Pro starts with compact cards and two-tone icons. Customize each tab before saving.','Pro ថ្មីប្រើកាតតូច និងរូបតំណាងពីរពណ៌។ កំណត់ផ្ទាំងនីមួយៗមុនរក្សាទុក។')}</p>`+
+   heading(L('Home layout','ប្លង់ទំព័រដើម'))+
+   `<p>${L('Hold a Home section for 5 seconds, then drag its handle to move it.','ចុចឱ្យជាប់លើផ្នែកមួយនៃទំព័រដើមរយៈពេល ៥ វិនាទី រួចអូសចំណុចទាញដើម្បីប្ដូរទីតាំង។')}</p>
+    <button id="phReset" type="button" ${same(p.homeOrder,homeIds)?'disabled':''}>${icon('restart-line','pro','recovery')}${L('Reset Home Layout','កំណត់ប្លង់ទំព័រដើមឡើងវិញ')}</button>`;
  }
  function navPanel(p,area){
   const isTop=area==='top',b=p[area],ink=b.style;
@@ -4398,6 +4768,7 @@ const appearanceUI=(()=>{
   }
  }
  function begin(open,section="style"){
+  if(open)homeLayout.cancel();
   if(open&&!draft){
    returnFocus=document.activeElement;
    resetGallery();logoFilter='all';logoEdited=false;draft=copy(current);tab=section;render(true);
@@ -4427,6 +4798,11 @@ const appearanceUI=(()=>{
  panel.onclick=e=>{
   const btn=e.target.closest('button');
   if(!draft||!btn)return;
+  if(tab==='style'&&btn.id==='phReset'){
+   draft.homeOrder=homeIds.slice();btn.disabled=true;
+   $('piMsg').textContent=L('Choose Save to restore the original order.','ចុចរក្សាទុកដើម្បីស្ដារលំដាប់ដើម។');
+   return;
+  }
   const {choice,value,cardPick,switch:k,move}=btn.dataset;
   if(tab==='logo'&&btn.dataset.logoFilter){filterLogos(btn.dataset.logoFilter);return}
   if(tab==='logo'&&btn.dataset.logoRestore!==undefined){restoreLogo();return}
@@ -4493,7 +4869,7 @@ const appearanceUI=(()=>{
   if(e.shiftKey&&e.target===nodes[0]){e.preventDefault();nodes.at(-1)?.focus()}
   else if(!e.shiftKey&&e.target===nodes.at(-1)){e.preventDefault();nodes[0]?.focus()}
  });
- return {load,begin,refresh,active,reveal,colorIcons,startLogoSession};
+ return {cancelHomeOrder:homeLayout.cancel,load,begin,refresh,active,reveal,colorIcons,startLogoSession};
 })();
 applyLanguage();
 
@@ -4542,6 +4918,7 @@ async function uploadProfileImage(event){
 }
 
 onAuthStateChanged(auth,async u=>{
+  appearanceUI.cancelHomeOrder();
   proDialogs.dismiss();
   appearanceUI.startLogoSession(u?.uid);
   $('piLogoNotice').textContent='';
@@ -6967,6 +7344,7 @@ renderAreaManager();
   function createRipple(event){
     if(event.pointerType==="mouse"&&event.button!==0)return;
     const target=event.target instanceof Element?event.target:null;
+    if(target?.closest('#phStack')&&(event.type==='pointerdown'||document.getElementById('app').classList.contains('ph-ordering')))return;
     const host=target?.closest(rippleSelector);
     if(!host||host.matches(":disabled")||host.getAttribute("aria-disabled")==="true")return;
     const rect=host.getBoundingClientRect();
@@ -6994,6 +7372,7 @@ renderAreaManager();
   }
 
   document.addEventListener("pointerdown",createRipple,{capture:true,passive:true});
+  document.addEventListener("click",e=>{if(e.detail&&e.target.closest?.("#phStack"))createRipple(e)},{capture:true,passive:true});
 })();
 ;(function(){
   async function clearActivityLogs(){
